@@ -504,5 +504,129 @@
       { "q": "新网站本来就在开发，一周内提前上线", "a": "prep", "why": "已经在做的项目被加速，不是从零开始" },
       { "q": "每天开新闻发布会，请记者进控制室", "a": "impr", "why": "透明策略是当天早上决定的" }
     ]
+  },
+  "disrupt": {
+    "title": "这是持续性技术（渐进 / 突破）还是颠覆性技术？",
+    "options": [
+      { "id": "inc", "label": "持续性 · 渐进 Incremental" },
+      { "id": "rad", "label": "持续性 · 突破 Radical" },
+      { "id": "dis", "label": "颠覆性 Disruptive" }
+    ],
+    "items": [
+      { "q": "薄膜磁头（thin-film heads）取代铁氧体磁头，8 英寸硬盘的记录密度更高", "a": "rad", "why": "换了一种底层技术，跳到新的 S 曲线；但改进的是主流客户本来就要的容量，所以仍是持续性（Slide 12、13）" },
+      { "q": "5.25 英寸硬盘：容量只有 10 MB、慢、每 MB 更贵，但小、轻、单价低，先卖给刚出现的 PC 厂商", "a": "dis", "why": "主流客户（小型机厂商）眼里更差，只有新兴市场看重它的体积和价格（Slide 15–18、24）" },
+      { "q": "同一种磁头工艺下，每年把记录密度提高一点", "a": "inc", "why": "沿着现有 S 曲线往上爬，底层技术没变（Slide 12）" },
+      { "q": "2007 年 Netflix「Watch Now」：约 1,000 部片子、低于 DVD 画质、只能在 Windows PC 上看", "a": "dis", "why": "在有线电视客户在乎的每一项上都更差，在位者理性地忽视它（附录 Slide 34）" },
+      { "q": "有线电视把模拟信号换成数字信号，频道更多、画质更好", "a": "rad", "why": "换了技术，但改进的是现有客户要的维度：频道和画质" },
+      { "q": "有线电视在套餐里加更多 HD 频道", "a": "inc", "why": "现有客户要求的「更多频道、更好画质」，沿原来的轨迹改进（附录 Slide 33）" },
+      { "q": "早期数码相机：像素低、画质不如胶片，但不用买胶卷、拍完马上能看", "a": "dis", "why": "主流摄影用户嫌画质差；先被看重方便和成本的新用户接受，再一路追上（课外例子）" },
+      { "q": "磁阻磁头（magneto-resistive heads）在 1990 年代取代薄膜磁头", "a": "rad", "why": "又一次换技术跳到新曲线，在位厂商照样跟上了（Slide 13）" },
+      { "q": "8 英寸硬盘厂把产品容量从 60 MB 做到 100 MB", "a": "inc", "why": "在原有技术上继续满足小型机客户要的更大容量" },
+      { "q": "最初写得不如专业文案、但几乎免费的 AI 写作工具，先被小商家和个人用来写商品描述", "a": "dis", "why": "低端市场先用起来、性能比主流方案差但便宜，是颠覆的典型起点（推断：能不能颠覆取决于它进步得够不够快）" }
+    ]
+  },
+  "disresp": {
+    "title": "这属于应对颠覆性技术的哪一种策略？",
+    "options": [
+      { "id": "internal", "label": "1 · 内部变革 Internal change" },
+      { "id": "sub", "label": "2 · 独立子公司 Independent subsidiary" },
+      { "id": "acq", "label": "3 · 收购 Acquisition" }
+    ],
+    "items": [
+      { "q": "Micropolis 离开 8 英寸的核心市场，整个公司转去做 5.25 英寸硬盘", "a": "internal", "why": "用原来的组织改流程和价值观，课件说这很难（Slide 28）" },
+      { "q": "Apple 收购 Siri", "a": "acq", "why": "买下正在做新技术的公司（Slide 30）" },
+      { "q": "IBM 在远离总部的地方设独立部门做个人电脑", "a": "sub", "why": "让新业务有自己的成本结构和决策（Slide 29）" },
+      { "q": "Google 收购 YouTube", "a": "acq", "why": "Slide 30" },
+      { "q": "Disney 另设一个独立的流媒体业务做 Disney+", "a": "sub", "why": "Slide 29；附录 Slide 40 显示它亏了几年才赚钱" },
+      { "q": "一家银行要求现有分行团队、按现有 KPI 去推一个低利润的手机银行业务", "a": "internal", "why": "在原组织内部做，新业务要和高利润的老业务争资源，这正是内部变革难的原因（推断）" },
+      { "q": "Google 收购 Waze 和 DeepMind", "a": "acq", "why": "Slide 30" },
+      { "q": "GM 让 Cruise 作为独立子公司开发自动驾驶", "a": "sub", "why": "Slide 29 的例子（课外：Cruise 原是 GM 2016 年收购的创业公司，之后作为子公司运营）" },
+      { "q": "Google 收购 Android", "a": "acq", "why": "Slide 30" }
+    ]
+  },
+  "secwhere": {
+    "title": "这个威胁落在哪个环节？（IT Security Slide 13）",
+    "options": [
+      { "id": "client", "label": "客户端 / 用户 Client" },
+      { "id": "comm", "label": "通信线路 Communication lines" },
+      { "id": "server", "label": "公司服务器 Corporate servers" },
+      { "id": "data", "label": "公司系统和数据 Systems & data" }
+    ],
+    "items": [
+      { "q": "员工用了「Password123」这样的弱密码", "a": "client", "why": "Stolen or weak credentials" },
+      { "q": "咖啡店公共 Wi-Fi 上，有人截获未加密的流量", "a": "comm", "why": "Tapping and sniffing" },
+      { "q": "官网被 DDoS 打垮，客户打不开", "a": "server", "why": "Denial-of-service attacks" },
+      { "q": "数据库里的客户余额被人改掉", "a": "data", "why": "Alteration of records" },
+      { "q": "员工误删了共享盘上的文件", "a": "client", "why": "User errors" },
+      { "q": "付款指令在传输途中被改了收款账号", "a": "comm", "why": "Message alteration / interception in transit" },
+      { "q": "服务器被植入蠕虫，在内网扩散", "a": "server", "why": "Malware, viruses, worms" },
+      { "q": "存储阵列的硬盘坏了，数据丢失", "a": "data", "why": "Hardware failure" },
+      { "q": "1.3 TB 的客户数据被整批复制带走", "a": "data", "why": "Theft or copying of data（例如 Ticketmaster）" },
+      { "q": "攻击者用从暗网买来的员工账号密码登录", "a": "client", "why": "Stolen credentials：用户这一端的漏洞" }
+    ]
+  },
+  "secaction": {
+    "title": "这是 Prevention、Detection、Remediation 还是 Assessment？（Slide 23）",
+    "options": [
+      { "id": "prev", "label": "1 · Prevention 预防" },
+      { "id": "det", "label": "2 · Detection 检测" },
+      { "id": "rem", "label": "3 · Remediation 补救" },
+      { "id": "ass", "label": "4 · Assessment 评估" }
+    ],
+    "items": [
+      { "q": "自动打补丁，在攻击者扫描之前堵上已知漏洞", "a": "prev", "why": "减少暴露面（Slide 17 PREVENT）" },
+      { "q": "用户行为分析发现一个账号凌晨三点下载了几万份文件", "a": "det", "why": "正在发生时发现可疑活动" },
+      { "q": "把被感染的服务器断网隔离，同时保留证据", "a": "rem", "why": "Contain：控制事件、为恢复做准备" },
+      { "q": "事故之后开复盘会，修改流程、找根本原因", "a": "ass", "why": "Review what worked, then improve；也是事件响应的 Learn" },
+      { "q": "所有员工登录都要多因素认证（MFA）", "a": "prev", "why": "在攻击落地之前挡住" },
+      { "q": "Breach & attack simulation 持续模拟攻击，证明控制真的有效", "a": "ass", "why": "Slide 17 的 TEST，测量控制是否起作用" },
+      { "q": "从干净的离线备份恢复系统", "a": "rem", "why": "Recover" },
+      { "q": "AI / ML 在海量日志里发现异常流量", "a": "det", "why": "Slide 17 DETECT" },
+      { "q": "SOAR 按剧本自动封掉可疑 IP 和账号", "a": "rem", "why": "自动化响应，控制事件" },
+      { "q": "请外部红队攻击自己，看能走多远", "a": "ass", "why": "测试和测量" },
+      { "q": "Zero Trust：每次请求都验证身份和设备、网络分段", "a": "prev", "why": "限制入侵者能走多远，主要是预防" },
+      { "q": "员工把一封可疑邮件报告给安全团队", "a": "det", "why": "人也是检测来源（Slide 26：staff reports）" }
+    ]
+  },
+  "zbcause": {
+    "title": "Zimmer Biomet：这个症状的根本原因属于哪一类？（假设的情景，用来练习区分）",
+    "options": [
+      { "id": "defect", "label": "软件缺陷 Software defect" },
+      { "id": "config", "label": "配置错误 Configuration" },
+      { "id": "data", "label": "数据不完整 / 不准确 Data" },
+      { "id": "iface", "label": "系统之间的接口 Interface" },
+      { "id": "process", "label": "流程设计不合适 Process design" },
+      { "id": "people", "label": "用户还不会用 User readiness" }
+    ],
+    "items": [
+      { "q": "仓库扫码出库后，SAP 里的库存没有扣减：仓库管理系统发给 SAP 的消息队列中断了", "a": "iface", "why": "两套系统都正常，断在它们之间的连接" },
+      { "q": "某些植入物的物料主数据缺少批次号，订单无法过账", "a": "data", "why": "迁移过来的数据不完整" },
+      { "q": "寄售库存的定价条件被设成了普通价目表，发票金额错误", "a": "config", "why": "软件能做到，设置错了" },
+      { "q": "客服分不清订单是「待信用审核」还是真的丢了，于是重复下单", "a": "people", "why": "案例原文就问过：客服能否区分「丢失的订单」和「延迟的更新」" },
+      { "q": "新流程要求手术器械包先回中心仓确认才能再发，而以前销售代表可以从车里的寄售库存直接补", "a": "process", "why": "系统按设计运行，但设计不符合他们服务医院的方式" },
+      { "q": "同样的操作在测试环境正常，在生产环境报错崩溃，软件厂商随后发布了补丁", "a": "defect", "why": "厂商的程序有错" },
+      { "q": "迁移过来的客户地址有重复，一张订单被发往两个地址", "a": "data", "why": "数据清理没做完" },
+      { "q": "切换期间财务人员手工补录交易，同一笔录了两次", "a": "people", "why": "案例原文：财务人员是否准备好核对切换期间产生的交易" },
+      { "q": "第三方物流公司的系统收不到 SAP 发出的发货指令", "a": "iface", "why": "外部接口失败；案例原文问过仓库人员在接口失败时能否恢复" },
+      { "q": "可用量检查（ATP）规则按普通商品设，没考虑手术套装必须整套齐全才能发", "a": "config", "why": "规则设置不符合业务，改配置即可（也可以争论属于流程设计）" }
+    ]
+  },
+  "zbopt": {
+    "title": "Zimmer Biomet：这条论据最支持哪个选项？",
+    "options": [
+      { "id": "fix", "label": "留在 SAP 上修复 Stabilize" },
+      { "id": "manual", "label": "临时手工流程 Workaround" },
+      { "id": "back", "label": "回滚旧系统 Roll back" }
+    ],
+    "items": [
+      { "q": "明天有一台膝关节置换手术，必须拿到特定尺寸的植入物", "a": "manual", "why": "最紧急的订单不能等系统修好" },
+      { "q": "旧系统大家都熟悉，流程原来跑得通", "a": "back", "why": "这是回滚唯一的强论据" },
+      { "q": "管理层估计对全年销售的影响不到 1%，问题是暂时的", "a": "fix", "why": "影响有限，没有必要放弃新平台" },
+      { "q": "多年投入的回报和遗留系统退役，只有在 SAP 上才能实现", "a": "fix", "why": "回滚会把转型清零" },
+      { "q": "诊断发现问题出在新系统的核心设计，短期修不好，而且错误正在流进财务报表", "a": "back", "why": "只有当根本原因无法在合理时间内修复、且损害在扩散时，回滚才值得" },
+      { "q": "优先订单先用电话和表格处理，等系统修好后再补录", "a": "manual", "why": "这就是 workaround 的定义" },
+      { "q": "技术团队已经定位到大部分是接口和数据问题，可以逐个修", "a": "fix", "why": "问题可修、可定位，就应该修" },
+      { "q": "切换才过了两天，旧系统的许可和接口都还在，切回去技术上可行", "a": "back", "why": "回滚的可行性随时间迅速下降，越早越容易" }
+    ]
   }
 }

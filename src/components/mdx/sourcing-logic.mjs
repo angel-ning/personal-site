@@ -126,6 +126,51 @@ export const OPTION_SETS = {
       { id: "mine", label: "我的权重", note: "风险和学习时间最重要，但也要尽快把财务并进全球系统。", weights: [3, 4, 4, 2, 4, 2] },
     ],
   },
+  zbgolive: {
+    title: "Zimmer Biomet 2024 年 7 月：上线还是再推迟",
+    source: "案例 The July Decision（分数是我的判断；「分阶段」是我加的第三个选项，案例只给了前两个）",
+    options: [
+      { id: "go", label: "7 月 4 日全北美上线" },
+      { id: "delay", label: "再推迟一次" },
+      { id: "phase", label: "分阶段上线（我加的）" },
+    ],
+    criteria: [
+      { id: "supply", label: "短期内医院和手术供货不受影响", scores: [2, 5, 4] },
+      { id: "value", label: "早日摆脱遗留系统、拿到 SAP 的收益", scores: [5, 1, 3] },
+      { id: "team", label: "项目团队和成本：不再拖下去", scores: [5, 1, 2] },
+      { id: "blast", label: "出问题时影响范围可控、容易退回", scores: [1, 4, 4] },
+      { id: "signal", label: "对内对外的信号：项目终于成了", scores: [4, 1, 3] },
+    ],
+    presets: [
+      { id: "equal", label: "同等重要", note: "作为起点：上线和分阶段很接近，推迟明显落后：一再推迟本身的代价（团队、成本、信号）已经很高。", weights: [2, 2, 2, 2, 2] },
+      { id: "ceo", label: "新 CEO 的压力", note: "接手时项目已经延期；董事会和团队都在等结果，项目人员快被耗尽。成本、团队、信号权重高：上线胜出，这大概就是实际做出的选择（推断）。", weights: [3, 4, 5, 1, 4] },
+      { id: "ops", label: "销售和运营负责人", note: "最怕的是医生找不到植入物：供货权重最高。推迟胜出；分阶段只差一点。", weights: [5, 1, 1, 3, 0] },
+      { id: "risk", label: "看重「出事能收得住」", note: "供货和影响范围都重要，但也不想无限拖：分阶段胜出。代价是新旧系统要并行一段时间，接口更多（案例没有讨论这个选项）。", weights: [4, 2, 1, 4, 1] },
+    ],
+  },
+  zbafter: {
+    title: "Zimmer Biomet 上线后：修复、手工绕过还是回滚",
+    source: "案例 Stabilize, Workaround or Roll Back?（分数是我的判断；「修复 + 受控绕过」是我建议的组合）",
+    options: [
+      { id: "fix", label: "留在 SAP 上边跑边修" },
+      { id: "manual", label: "主要靠临时手工流程" },
+      { id: "back", label: "回滚到旧系统" },
+      { id: "combo", label: "修复 + 只给优先订单开受控的手工通道" },
+    ],
+    criteria: [
+      { id: "supply", label: "手术要用的植入物和器械马上送到", scores: [2, 5, 2, 4] },
+      { id: "control", label: "库存和财务记录可信（不产生平行账）", scores: [4, 1, 1, 3] },
+      { id: "invest", label: "保住多年的转型投入", scores: [5, 3, 1, 5] },
+      { id: "exec", label: "这个动作本身不会制造新问题", scores: [3, 3, 1, 3] },
+      { id: "cause", label: "能找出并解决根本原因", scores: [4, 1, 1, 4] },
+    ],
+    presets: [
+      { id: "equal", label: "同等重要", note: "作为起点：组合方案领先，回滚在几乎每一项上都不占优。", weights: [2, 2, 2, 2, 2] },
+      { id: "sales", label: "一线销售", note: "只关心明天手术能不能做：手工流程胜出。代价被留给了财务和以后。", weights: [5, 0, 1, 1, 0] },
+      { id: "cfo", label: "CFO / 审计", note: "最怕库存和收入记不准、季报出错：留在 SAP 上修复胜出，组合方案接近。", weights: [1, 5, 3, 2, 3] },
+      { id: "ceo", label: "Tornos（我的推断）", note: "既要供货又要找到根因、守住投入：组合方案胜出。和实际做法一致：成立专门团队保护优先订单、稳定履约，没有回滚。", weights: [4, 3, 3, 2, 4] },
+    ],
+  },
   hydro: {
     title: "Norsk Hydro：遭到勒索后怎么应对",
     source: "案例 p.2–9（分数是我的判断）",

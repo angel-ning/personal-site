@@ -64,6 +64,7 @@ import { CALLERS as CRM_CALLERS, ROUTE_STEPS as CRM_STEPS, routeFor as crmRoute,
 import { MODELS as CLOUD_MODELS, STACK as CLOUD_STACK, KITCHEN as CLOUD_KITCHEN, ELASTIC_PRESETS, elasticity, elasticityVerdict, TCO_PRESETS, tco, fmtUsd as cloudUsd } from "../../src/components/mdx/cloud-logic.mjs";
 import { OPTION_SETS, weightedScores, PROVIDERS, quoteRow, LAYER_PRESETS, layerCase, CAPACITY_PRESETS, capacityMix, capacityVerdict, fmtEur as sourcingEur } from "../../src/components/mdx/sourcing-logic.mjs";
 import { TCO_PRESETS as HCM_PRESETS, tcoRows as hcmRows, fmtCad, BAND_LABEL as HCM_BAND } from "../../src/components/mdx/hcm-tco-logic.mjs";
+import { TRAJ_PRESETS, trajectories, trajVerdict, ROSI_PRESETS, rosi, fmtUsd as rosiUsd, fmtPct as rosiPct } from "../../src/components/mdx/disrupt-logic.mjs";
 import { FPA_PRESETS, fpa, DELPHI_PRESETS, DELPHI_ESTIMATORS, delphi, RFC_CASES, iccpPath, HRBPS_PRESETS, hrbpsWhatIf, RANSOM_PRESETS, ransomCompare, fmtM as fmtRansomM, fmtUsd as fmtProjUsd } from "../../src/components/mdx/project-logic.mjs";
 import { businessCase as crmCase, CASE_PRESETS as CRM_PRESETS, fmtUsdK as crmUsd } from "../../src/components/mdx/crm-case-logic.mjs";
 import { FLOW_PRESETS as OTIS_PRESETS, whoKnows as otisWhoKnows, flowSvg as otisFlowSvg, toStaticSvg as otisStatic, STAKEHOLDERS as OTIS_ROLES, ATTITUDE as OTIS_ATT } from "../../src/components/mdx/otis-logic.mjs";
@@ -1028,6 +1029,32 @@ const components = {
           para(text(capacityVerdict(p.split, p.portable, r))),
         ];
       }),
+    ];
+  },
+  DisruptionLab() {
+    const mb = (v) => (v === null ? "—" : v >= 100 ? Math.round(v).toLocaleString("en-US") : v.toFixed(1));
+    const pick = [1978, 1980, 1982, 1984, 1986, 1988, 1990];
+    return [
+      note("（网页版此处可以拖动四条线的年增长率和起点，看 5.25 英寸硬盘什么时候「够」小型机用；起点是从 Slide 19 的图上目测的假设，下面是三个预设）"),
+      ...TRAJ_PRESETS.flatMap((p) => {
+        const r = trajectories(p.x);
+        const v = trajVerdict(r);
+        return [
+          para(strong(p.label), text(`：${p.note}`)),
+          table(["容量 MB", ...pick.map(String)], r.lines.map((l) => [`${l.label}（${l.g}% / 年）`, ...pick.map((y) => mb(l.values[r.years.indexOf(y)]))])),
+          para(strong(v.head), text(`。${v.body}`)),
+        ];
+      }),
+    ];
+  },
+  RosiLab() {
+    return [
+      note("（网页版此处可以改停机损失、ARO 区间、措施成本和有效性；下面是三个预设的结果）"),
+      table(["预设", "SLE", "ALE", "避免的损失", "控制成本", "ROSI", "ARO 区间对应的 ROSI", "回本的 ARO"], ROSI_PRESETS.map((p) => {
+        const r = rosi(p.x);
+        return [p.label, rosiUsd(r.sle), `${rosiUsd(r.ale)}（ARO ${p.x.aro}）`, `${rosiUsd(r.avoided)}（${p.x.effect}%）`, rosiUsd(p.x.control), strong(rosiPct(r.rosi)), `${p.x.aroLow} → ${rosiPct(r.low)}；${p.x.aroHigh} → ${rosiPct(r.high)}`, r.breakEvenAro.toFixed(3)];
+      })),
+      ...ROSI_PRESETS.map((p) => para(strong(p.label), text(`：${p.note}`))),
     ];
   },
   HcmTcoLab() {
