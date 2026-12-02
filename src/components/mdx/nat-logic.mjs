@@ -88,6 +88,20 @@ export const NAT_PRESETS = [
   },
 ];
 
+// Lab 6 worksheet: PCA 10.10.10.2 behind router Gateway (outside S0/0/0 = 200.2.2.18), PCB 172.16.1.2 behind ISP.
+// The worksheet pings, so the "port" is the ICMP query ID (Lab 6 p.9); PCC is my extra host to show sharing.
+const LAB6_HOSTS = [
+  { id: "PCA", ip: "10.10.10.2", port: 1 },
+  { id: "PCC（假设）", ip: "10.10.10.3", port: 2 },
+];
+const LAB6_SERVERS = [{ id: "PCB", ip: "172.16.1.2", port: 1 }];
+NAT_PRESETS.push(
+  { id: "lab6s", lab: true, label: "Lab 6 Step 4：Static 199.99.9.33", source: "Lab 6 worksheet", mode: "static", hosts: LAB6_HOSTS.slice(0, 1), servers: LAB6_SERVERS, pool: ["199.99.9.33"] },
+  { id: "lab6d", lab: true, label: "Lab 6 Step 5：Dynamic nat-pool .40–.62", source: "Lab 6 worksheet", mode: "dynamic", hosts: LAB6_HOSTS, servers: LAB6_SERVERS, pool: range("199.99.9.", 40, 62) },
+  { id: "lab6p", lab: true, label: "Lab 6 Step 7：PAT 用 S0/0/0 的 200.2.2.18", source: "Lab 6 worksheet", mode: "pat", hosts: LAB6_HOSTS, servers: LAB6_SERVERS, pool: ["200.2.2.18"] },
+  { id: "lab6pp", lab: true, label: "Lab 6 Step 9：PAT pool .1–.12", source: "Lab 6 worksheet", mode: "pat", hosts: LAB6_HOSTS, servers: LAB6_SERVERS, pool: range("199.99.9.", 1, 12) },
+);
+
 export const presetById = (id) => NAT_PRESETS.find((p) => p.id === id) ?? NAT_PRESETS[0];
 
 /** Starting table: static NAT is configured in advance (Slide 19 "static map created"); dynamic / PAT start empty (Slide 18 "before first packet"). */
@@ -263,6 +277,27 @@ export const NAT_SCRIPTS = [
     mode: "static",
     title: "Slide 15：外部用户访问 http://179.9.8.10",
     steps: [{ op: "in", serverId: "外部用户", toIp: "179.9.8.10", dport: 80 }],
+  },
+  {
+    preset: "lab6s",
+    mode: "static",
+    lab: true,
+    title: "Lab 6 Step 4：Static NAT，PCA ping PCB，再从外面连 199.99.9.33",
+    steps: [{ op: "out", hostId: "PCA", serverId: "PCB" }, { op: "reply" }, { op: "in", serverId: "PCB", toIp: "199.99.9.33", dport: 80 }],
+  },
+  {
+    preset: "lab6d",
+    mode: "dynamic",
+    lab: true,
+    title: "Lab 6 Step 5：Dynamic NAT，从 nat-pool 先到先得",
+    steps: [{ op: "out", hostId: "PCA", serverId: "PCB" }, { op: "reply" }, { op: "out", hostId: "PCC（假设）", serverId: "PCB" }],
+  },
+  {
+    preset: "lab6p",
+    mode: "pat",
+    lab: true,
+    title: "Lab 6 Step 7：PAT overload 出接口地址 200.2.2.18",
+    steps: [{ op: "out", hostId: "PCA", serverId: "PCB" }, { op: "reply" }, { op: "out", hostId: "PCC（假设）", serverId: "PCB" }],
   },
 ];
 

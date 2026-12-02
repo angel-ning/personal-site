@@ -333,6 +333,24 @@ const SLIDE38_PACKETS = [
   { src: "8.8.8.8", dst: "172.16.4.13", label: "外部 8.8.8.8 → 服务器" },
 ];
 
+// Lab 4 worksheet: PC1 — R1 G0/0 … S0/0/0 ═ S0/0/0 R2 G0/0 — PC2. R2's serial carries the link network so a
+// ping that R1 sources from 10.0.0.1 enters the walk at R2 S0/0/0.
+const LAB4_TOPO = {
+  label: "Lab 4 worksheet",
+  routers: [
+    { name: "R1", ifaces: [{ name: "G0/0", net: "192.168.1.0", prefix: 24 }, { name: "S0/0/0", peer: "R2" }] },
+    { name: "R2", ifaces: [{ name: "G0/0", net: "192.168.2.0", prefix: 24 }, { name: "S0/0/0", net: "10.0.0.0", prefix: 30, peer: "R1" }] },
+  ],
+};
+const LAB4_HOSTS = { "192.168.1.2": "PC1", "192.168.1.3": "PC1 改成 .3", "192.168.1.77": "PC1 改成 .77", "192.168.2.2": "PC2", "10.0.0.1": "R1（S0/0/0）" };
+const LAB4_PACKETS = [
+  { src: "192.168.1.2", dst: "192.168.2.2", proto: "icmp", label: "PC1 ping PC2" },
+  { src: "192.168.1.2", dst: "192.168.2.2", proto: "tcp", sport: 49152, dport: 80, label: "PC1 → PC2 网页（tcp 80）" },
+  { src: "192.168.1.3", dst: "192.168.2.2", proto: "icmp", label: "PC1 改成 192.168.1.3 再 ping" },
+  { src: "192.168.1.77", dst: "192.168.2.2", proto: "icmp", label: "PC1 改成 192.168.1.77 再 ping" },
+  { src: "10.0.0.1", dst: "192.168.2.2", proto: "icmp", label: "R1 ping PC2（源 10.0.0.1）" },
+];
+
 export const ACL_PRESETS = [
   {
     id: "board3a",
@@ -435,6 +453,36 @@ export const ACL_PRESETS = [
     hosts: BOARD_HOSTS,
     apply: [{ router: "A", iface: "E1", dir: "in" }],
     packets: BOARD_PACKETS,
+  },
+  {
+    id: "lab4std",
+    label: "Step 4：Standard ACL 1，R2 G0/0 out",
+    note: "挡 PC1（host 192.168.1.2）去 192.168.2.0/24 的所有流量；standard 放在离目的地近的 R2。",
+    acl: "access-list 1 deny host 192.168.1.2\naccess-list 1 permit any",
+    topo: LAB4_TOPO,
+    hosts: LAB4_HOSTS,
+    apply: [{ router: "R2", iface: "G0/0", dir: "out" }],
+    packets: LAB4_PACKETS,
+  },
+  {
+    id: "lab4ext101",
+    label: "Step 5：Extended ACL 101，R1 G0/0 in",
+    note: "只挡 PC1 → PC2 的 ping（ICMP），其他放行；extended 放在离源近的 R1。",
+    acl: "access-list 101 deny icmp host 192.168.1.2 host 192.168.2.2\naccess-list 101 permit ip any any",
+    topo: LAB4_TOPO,
+    hosts: LAB4_HOSTS,
+    apply: [{ router: "R1", iface: "G0/0", dir: "in" }],
+    packets: LAB4_PACKETS,
+  },
+  {
+    id: "lab4ext102",
+    label: "Step 5 后半：Extended ACL 102（整个网段）",
+    note: "worksheet 原文写 192.168.1.2 0.0.0.255，通配符的 0 位只比前三段，效果等于 192.168.1.0 0.0.0.255。",
+    acl: "access-list 102 deny icmp 192.168.1.2 0.0.0.255 192.168.2.2 0.0.0.255\naccess-list 102 permit ip any any",
+    topo: LAB4_TOPO,
+    hosts: LAB4_HOSTS,
+    apply: [{ router: "R1", iface: "G0/0", dir: "in" }],
+    packets: LAB4_PACKETS,
   },
 ];
 

@@ -292,5 +292,74 @@
       { "q": "3 台主机", "a": "29", "why": "/30 只有 2 个可用地址，不够 → /29" },
       { "q": "15 台主机", "a": "27", "why": "2^4 − 2 = 14 差 1 台 → 5 位 host → /27" }
     ]
+  },
+  "climode": {
+    "title": "这条命令要在哪个模式下输入？（Lab 1 p.13 · worksheet Step 4）",
+    "options": [
+      { "id": "user", "label": "User EXEC  Router>" },
+      { "id": "priv", "label": "Privileged EXEC  Router#" },
+      { "id": "global", "label": "Global config  Router(config)#" },
+      { "id": "intf", "label": "Interface / 子模式  (config-if)# 等" }
+    ],
+    "items": [
+      { "q": "hostname R1", "a": "global", "why": "Step 5：给整台路由器改名，在全局配置模式" },
+      { "q": "show ip route", "a": "priv", "why": "show 命令在 Router# 下输入（Step 9）" },
+      { "q": "ip address 192.168.1.1 255.255.255.0", "a": "intf", "why": "先 interface g0/0 进入接口模式，再配地址（Step 6）" },
+      { "q": "enable", "a": "user", "why": "从 Router> 进入 Router# 的命令" },
+      { "q": "ip route 192.168.3.0 255.255.255.0 192.168.2.2", "a": "global", "why": "静态路由属于整台路由器的配置（Step 10）" },
+      { "q": "no shutdown", "a": "intf", "why": "打开某一个接口" },
+      { "q": "configure terminal", "a": "priv", "why": "从 Router# 进入 Router(config)#" },
+      { "q": "erase startup-config 和 reload", "a": "priv", "why": "Step 15：在 Privileged EXEC 模式下清配置、重启" },
+      { "q": "access-list 1 deny host 192.168.1.2", "a": "global", "why": "Lab 4：ACL 在全局模式下写" },
+      { "q": "ip access-group 1 out", "a": "intf", "why": "Lab 4：把 ACL 挂到接口上，要先进接口" },
+      { "q": "network 192.168.1.0（在 router rip / router eigrp 下面）", "a": "intf", "why": "这是 router 子模式 Router(config-router)#，和接口模式一样是从全局模式再进一层" },
+      { "q": "switchport mode trunk", "a": "intf", "why": "Lab 5：交换机端口的配置" },
+      { "q": "ip nat inside source static 10.10.10.2 199.99.9.33", "a": "global", "why": "Lab 6：NAT 映射是全局配置；ip nat inside / outside 才在接口下" },
+      { "q": "show vlan brief", "a": "priv", "why": "Lab 5：S1# show vlan brief" }
+    ]
+  },
+  "ifstatus": {
+    "title": "show ip interface brief 会显示什么？（Lab 1 worksheet Step 7）",
+    "options": [
+      { "id": "uu", "label": "up / up" },
+      { "id": "ad", "label": "administratively down / down" },
+      { "id": "dd", "label": "down / down" },
+      { "id": "ud", "label": "up / down" }
+    ],
+    "items": [
+      { "q": "配了 IP 地址，但忘了输入 no shutdown", "a": "ad", "why": "The no shutdown command has not been set on the interface" },
+      { "q": "R1 的 S0/0 已经 no shutdown，R2 那一端还没配", "a": "dd", "why": "Another router interface not configured yet" },
+      { "q": "两端都配好，网线也对", "a": "uu", "why": "Both layer 1 and 2 are working properly" },
+      { "q": "线没插好 / 用错了线", "a": "dd", "why": "There is a cable issue" },
+      { "q": "物理层正常，但两端的二层协议（例如串口封装）不一致", "a": "ud", "why": "There is a protocol issue（课外例子：一端 HDLC，一端 PPP）" },
+      { "q": "管理员故意输入了 shutdown", "a": "ad", "why": "shutdown 就是管理性关闭" },
+      { "q": "PC 已开机、网卡正常，路由器 G0/0 no shutdown", "a": "uu", "why": "一层二层都通" }
+    ]
+  },
+  "labverify": {
+    "title": "想确认这件事，用哪条命令？（Lab 1–6）",
+    "options": [
+      { "id": "brief", "label": "show ip interface brief" },
+      { "id": "route", "label": "show ip route" },
+      { "id": "proto", "label": "show ip protocols" },
+      { "id": "nbr", "label": "show ip eigrp neighbors / topology" },
+      { "id": "acl", "label": "show access-lists" },
+      { "id": "vlan", "label": "show vlan brief / show interfaces trunk" },
+      { "id": "nat", "label": "show ip nat translations" }
+    ],
+    "items": [
+      { "q": "接口名叫 G0/0 还是 Fa0/0？地址配对了吗？是不是 up/up？", "a": "brief", "why": "Lab 1 Step 6–7" },
+      { "q": "静态路由有没有加进路由表", "a": "route", "why": "Lab 1 Step 11：S 开头的条目" },
+      { "q": "EIGRP 的 AS 号、通告了哪些网络、从谁那里学到路由", "a": "proto", "why": "Lab 3 Step 3" },
+      { "q": "R1 和 R2、R3 有没有建立邻居关系", "a": "nbr", "why": "Lab 3 Step 4：show ip eigrp neighbors" },
+      { "q": "每条 ACL 语句被匹配了多少次", "a": "acl", "why": "Lab 4 Step 4：统计 matches，可以 clear access-list counters" },
+      { "q": "Fa0/3 是不是 trunk、放行了哪些 VLAN", "a": "vlan", "why": "Lab 5 Step 5：show interface trunk" },
+      { "q": "PCA 被翻译成了哪个公网地址", "a": "nat", "why": "Lab 6 每一步最后都用它" },
+      { "q": "successor 和 feasible successor 是谁、FD 和 RD 是多少", "a": "nbr", "why": "Lab 3 Step 5、7：show ip eigrp topology" },
+      { "q": "D 开头的路由的下一跳 (via) 是谁", "a": "route", "why": "Lab 3 Step 6–7" },
+      { "q": "PC1、PC2 的端口有没有分进 VLAN 10、20", "a": "vlan", "why": "Lab 5 Step 3：show vlan brief" },
+      { "q": "子接口 G0/0.10、G0/0.20 是否 up、地址对不对", "a": "brief", "why": "Lab 5 Step 6" },
+      { "q": "RIP 的版本、计时器、在哪些接口收发", "a": "proto", "why": "Lab 2、Lab 4 Step 2" }
+    ]
   }
 }

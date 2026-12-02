@@ -41,7 +41,11 @@ function PairCell({ before, after, side }: { before: Pair; after: Pair | null; s
 
 // Slides 14–24 + board p.1: an inside network behind a NAT router. Pick static / dynamic / PAT, send packets out,
 // let the server reply, or try to connect in from outside, and watch the translation table and what gets rewritten.
-export function NatLab({ preset: start = "board" }: { preset?: string }) {
+export function NatLab({ preset, presets }: { preset?: string; presets?: string }) {
+  // `presets="a,b"` limits the buttons (the first one opens); without it the lab-page presets stay hidden.
+  const only = presets?.split(",").map((x) => x.trim());
+  const shown = (NAT_PRESETS as { id: string; lab?: boolean }[]).filter((x) => (only ? only.includes(x.id) : !x.lab));
+  const start = preset ?? only?.[0] ?? "board";
   const [pid, setPid] = useState(start);
   const p = presetById(pid) as Preset;
   const [mode, setMode] = useState(p.mode);
@@ -108,7 +112,7 @@ export function NatLab({ preset: start = "board" }: { preset?: string }) {
       </div>
 
       <div className="lab-controls">
-        {NAT_PRESETS.map((x) => (
+        {(NAT_PRESETS as typeof NAT_PRESETS).filter((x) => shown.some((y) => y.id === x.id)).map((x) => (
           <button key={x.id} type="button" className={`lab-btn ${pid === x.id ? "lab-btn-on" : ""}`} onClick={() => choosePreset(x.id)}>
             {x.label}
           </button>

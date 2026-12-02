@@ -58,6 +58,7 @@ import { EIGRP_PRESETS, dual as eigrpDual, failover as eigrpFailover, ROLE_LABEL
 import { ACL_PRESETS, runPreset as runAclPreset, WILDCARD_PRESETS, ipToInt, intToIp, wcCompare, wcSummary, prefixToMask as aclPrefixToMask, maskToWildcard, rangeToWildcard } from "../../src/components/mdx/acl-logic.mjs";
 import { VLAN_PRESETS, emptyState as vlanEmpty, sendVlan, routerTable as vlanRouterTable, TRUNK_PRESETS, TRUNK_MODES, sendTrunk, interSwitchLinks } from "../../src/components/mdx/vlan-logic.mjs";
 import { PREFIX_SETS, longestMatch } from "../../src/components/mdx/prefix-logic.mjs";
+import { L1_PRESETS, L1_ROUTE_OPTIONS, l1Ping, l1Table, L3_PRESETS, eigrpView, L5_PRESETS, l5Ping, l5Config } from "../../src/components/mdx/lab-net-logic.mjs";
 import { VLSM_PRESETS, presetReqs, vlsmAllocate, twoStep, fixedCompare, SUMMARY_PRESETS, parseNets, summarize } from "../../src/components/mdx/vlsm-logic.mjs";
 import { NAT_SCRIPTS, runScript as runNatScript, entryLocal as natLocal, entryGlobal as natGlobal, fmtPair as natPair } from "../../src/components/mdx/nat-logic.mjs";
 import { upgradeCost as zaraCost, networkTradeoff as zaraNet, UPGRADE_PRESETS as ZARA_PRESETS, fmtEur } from "../../src/components/mdx/zara-logic.mjs";
@@ -1307,11 +1308,13 @@ const components = {
       }),
     ];
   },
-  NatLab() {
+  NatLab(_node, a) {
     const TYPE = { static: "静态", dynamic: "动态", pat: "PAT" };
+    const only = a.presets ? String(a.presets).split(",").map((x) => x.trim()) : null;
+    const scripts = NAT_SCRIPTS.filter((sc) => (only ? only.includes(sc.preset) : !sc.lab));
     return [
       note("（网页版此处可交互：选 Static / Dynamic / PAT，让内部主机往外发包、对方回包、外面主动连进来，看 NAT 表和被改掉的字段；下面是几个预设的结果）"),
-      ...NAT_SCRIPTS.flatMap((sc) => {
+      ...scripts.flatMap((sc) => {
         const r = runNatScript(sc);
         return [
           para(strong(sc.title)),
@@ -1331,6 +1334,45 @@ const components = {
         const r = longestMatch(S.routes, d);
         return [d, { type: "inlineCode", value: r.destBin }, r.rows.filter((x) => x.hit).map((x) => `${x.id} (/${x.prefix})`).join("、") || "—", strong(r.winner ?? "丢弃")];
       })),
+    ];
+  },
+  StaticPingLab() {
+    const opt = (id) => L1_ROUTE_OPTIONS.find((o) => o.id === id).label;
+    const rows = L1_PRESETS.map((p) => {
+      const r = l1Ping(p.s, p.from, p.to);
+      const hops = [...r.req.hops, ...(r.rep ? r.rep.hops : [])];
+      return [p.label, `R1：${opt(p.s.routes.R1)}；R2：${opt(p.s.routes.R2)}`, `${p.from} → ${p.to}`, strong(r.result), r.ok ? "去程、回程都通" : hops[hops.length - 1]];
+    });
+    const t = l1Table(L1_PRESETS[2].s, "R1");
+    return [
+      note("（网页版此处可以给 R1、R2 选静态 / 默认路由、开关接口、改网关和防火墙，看 show ip route 和 ping 的去程、回程；下面是预设的结果）"),
+      table(["情景", "路由", "ping", "结果", "在哪一步断"], rows),
+      para(strong("Step 10 之后 R1# show ip route")),
+      { type: "code", lang: "text", value: [t.head, "", ...t.rows.map((x) => x.text)].join("\n") },
+    ];
+  },
+  EigrpMetricLab() {
+    const ROLE = { successor: "Successor", fs: "Feasible successor", none: "—" };
+    return [
+      note("（网页版此处可以改三条链路的带宽、断开链路、换一台路由器看；下面是 worksheet 三个步骤时 R1 的拓扑表。假设 Packet Tracer 默认：串口延迟 20,000 µs，FastEthernet 100,000 kbps / 100 µs）"),
+      ...L3_PRESETS.flatMap((p) => [
+        para(strong(p.label)),
+        table(["目的网络", "经过", "总距离", "RD", "角色"], eigrpView("R1", p.bw, p.down).filter((v) => !v.connected).flatMap((v) => (v.unreachable ? [[v.label, "—", "—", "—", "不可达"]] : v.cands.map((c) => [v.label, `${c.via} via ${c.nbIp}`, c.total.toLocaleString("en-US"), c.rd.toLocaleString("en-US"), c.role === "successor" ? strong(ROLE[c.role]) : ROLE[c.role]])))),
+      ]),
+    ];
+  },
+  InterVlanLab() {
+    return [
+      note("（网页版此处可以切换 legacy / router-on-a-stick、勾选常见的配错，看每一段的 VLAN 标签、MAC 和 IP；下面是预设的结果）"),
+      ...L5_PRESETS.flatMap((p) => {
+        const r = l5Ping(p.mode, p.faults);
+        const c = l5Config(p.mode, p.faults);
+        return [
+          para(strong(p.label), text(`：${r.ok ? "ping 成功。" : `在 ${r.where} 断了。`}${r.why}`)),
+          ...(p.faults.length ? [] : [{ type: "code", lang: "text", value: [...c.sw, "", ...c.r].join("\n") }]),
+          table(["方向", "这一段", "VLAN 标签", "MAC (S → D)", "IP (S → D)"], [...r.req, ...r.rep].map((x) => [x.dir, x.to ? `${x.from} → ${x.to}` : x.from, x.tag || "—", x.mac || "—", x.ip])),
+        ];
+      }),
     ];
   },
   VlsmLab() {
