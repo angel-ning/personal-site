@@ -244,5 +244,53 @@
       { "q": "Internet 上的人很难追踪到包的原始源地址（loss of end-to-end IP traceability）", "a": "none", "why": "Slide 25 列为 NAT Benefits：所有 NAT 都隐藏内部地址" },
       { "q": "不用 PAT 的话，同时上网的主机数最多 = 池子里的地址数", "a": "dynamic", "why": "Slide 23 最后一条：Without PAT, NAT can concurrently support only the number of hosts defined in the NAT pool" }
     ]
+  },
+  "classless": {
+    "title": "Slide 21–22：classful 还是 classless？",
+    "options": [
+      { "id": "classful", "label": "Classful" },
+      { "id": "classless", "label": "Classless" }
+    ],
+    "items": [
+      { "q": "RIP-1", "a": "classful", "why": "Slide 22：RIP-1 Classless = No，不发掩码，不支持 VLSM 和汇总" },
+      { "q": "EIGRP", "a": "classless", "why": "Slide 22：Classless = Yes，更新里带掩码，支持 VLSM 和 route summarization（第 3 周）" },
+      { "q": "OSPF", "a": "classless", "why": "Slide 22；Slide 3 也把 OSPF 列在支持 VLSM 的协议里" },
+      { "q": "路由更新里只有 32 位地址，不带子网掩码 / 前缀长度", "a": "classful", "why": "Slide 14：classless 协议才 carry the prefix length (subnet mask) with the 32-bit address" },
+      { "q": "RIP-2", "a": "classless", "why": "Slide 22：RIP-2 三项都是 Yes（第 2 周：V2 = V1 + 带掩码）" },
+      { "q": "IGRP", "a": "classful", "why": "Slide 21：Classful routing protocols (RIPv1, IGRP) cannot do VLSM" },
+      { "q": "按 A、B、C 类的边界做路由决定、发路由更新", "a": "classful", "why": "Slide 21：make routing decisions and send routing updates according to Class A, B, and C constructs" },
+      { "q": "可以把 200.199.48.0/24 – 51.0/24 汇总成一条 200.199.48.0/22 发给邻居", "a": "classless", "why": "Slide 17：Route summarization, or supernetting is only possible if classless routing protocols are used" },
+      { "q": "Integrated IS-IS", "a": "classless", "why": "Slide 3：VLSM is supported by OSPF, Integrated IS-IS, EIGRP, RIP v2 and static routing" },
+      { "q": "同一个大网里一部分子网 /27、一部分 /30，路由器会把掩码弄错", "a": "classful", "why": "classful 协议假设同一个 major network 里掩码都一样，所以 cannot do VLSM（Slide 21）" },
+      { "q": "Slide 21 说在现实中 close to becoming irrelevant 的那一类", "a": "classful", "why": "Slide 21：In the real world, classful routing protocols are close to becoming irrelevant" },
+      { "q": "Work independently of Class A, B, and C addresses", "a": "classless", "why": "Slide 21 原文" }
+    ]
+  },
+  "vlsmmask": {
+    "title": "VLSM：这个网络要用多长的前缀？（每个子网主机数 = 2^h − 2）",
+    "options": [
+      { "id": "25", "label": "/25" },
+      { "id": "26", "label": "/26" },
+      { "id": "27", "label": "/27" },
+      { "id": "28", "label": "/28" },
+      { "id": "29", "label": "/29" },
+      { "id": "30", "label": "/30" }
+    ],
+    "items": [
+      { "q": "Perth 的 LAN：60 台主机", "a": "26", "why": "Slide 12：2^6 − 2 = 62 ≥ 60 → 6 位 host → /26" },
+      { "q": "两台路由器之间的串行线（point-to-point）", "a": "30", "why": "只要 2 个地址：2^2 − 2 = 2 → /30（Slide 4、13）" },
+      { "q": "KL 的 LAN：28 台主机", "a": "27", "why": "Slide 12：2^5 − 2 = 30 ≥ 28 → /27" },
+      { "q": "Sydney 的 LAN：12 台主机", "a": "28", "why": "Slide 12：2^4 − 2 = 14 ≥ 12 → /28" },
+      { "q": "一个 100 台主机的 LAN", "a": "25", "why": "2^7 − 2 = 126 ≥ 100；2^6 − 2 = 62 不够" },
+      { "q": "一个 6 台主机的 LAN", "a": "29", "why": "2^3 − 2 = 6，正好够 → /29" },
+      { "q": "31 台主机", "a": "26", "why": "2^5 − 2 = 30 差 1 台，只能用 6 位 host → /26（别忘了减 2）" },
+      { "q": "Slides 4–6 里每个 LAN 30 台主机", "a": "27", "why": "2^5 − 2 = 30 → /27" },
+      { "q": "5 台主机", "a": "29", "why": "2^3 − 2 = 6 ≥ 5；/30 只有 2 个可用地址" },
+      { "q": "62 台主机（板书 supp2 p.2 的 B、C、D、E）", "a": "26", "why": "2^6 − 2 = 62 → /26（Slide 9：26-Bit Mask (62 Hosts)）" },
+      { "q": "14 台主机", "a": "28", "why": "2^4 − 2 = 14，正好 → /28" },
+      { "q": "126 台主机", "a": "25", "why": "2^7 − 2 = 126 → /25" },
+      { "q": "3 台主机", "a": "29", "why": "/30 只有 2 个可用地址，不够 → /29" },
+      { "q": "15 台主机", "a": "27", "why": "2^4 − 2 = 14 差 1 台 → 5 位 host → /27" }
+    ]
   }
 }

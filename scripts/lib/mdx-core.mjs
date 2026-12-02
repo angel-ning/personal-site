@@ -58,6 +58,7 @@ import { EIGRP_PRESETS, dual as eigrpDual, failover as eigrpFailover, ROLE_LABEL
 import { ACL_PRESETS, runPreset as runAclPreset, WILDCARD_PRESETS, ipToInt, intToIp, wcCompare, wcSummary, prefixToMask as aclPrefixToMask, maskToWildcard, rangeToWildcard } from "../../src/components/mdx/acl-logic.mjs";
 import { VLAN_PRESETS, emptyState as vlanEmpty, sendVlan, routerTable as vlanRouterTable, TRUNK_PRESETS, TRUNK_MODES, sendTrunk, interSwitchLinks } from "../../src/components/mdx/vlan-logic.mjs";
 import { PREFIX_SETS, longestMatch } from "../../src/components/mdx/prefix-logic.mjs";
+import { VLSM_PRESETS, presetReqs, vlsmAllocate, twoStep, fixedCompare, SUMMARY_PRESETS, parseNets, summarize } from "../../src/components/mdx/vlsm-logic.mjs";
 import { NAT_SCRIPTS, runScript as runNatScript, entryLocal as natLocal, entryGlobal as natGlobal, fmtPair as natPair } from "../../src/components/mdx/nat-logic.mjs";
 import { upgradeCost as zaraCost, networkTradeoff as zaraNet, UPGRADE_PRESETS as ZARA_PRESETS, fmtEur } from "../../src/components/mdx/zara-logic.mjs";
 import { CALLERS as CRM_CALLERS, ROUTE_STEPS as CRM_STEPS, routeFor as crmRoute, routeNote as crmRouteNote } from "../../src/components/mdx/crm-logic.mjs";
@@ -1331,6 +1332,35 @@ const components = {
         return [d, { type: "inlineCode", value: r.destBin }, r.rows.filter((x) => x.hit).map((x) => `${x.id} (/${x.prefix})`).join("、") || "—", strong(r.winner ?? "丢弃")];
       })),
     ];
+  },
+  VlsmLab() {
+    const blocks = VLSM_PRESETS.flatMap((x) => {
+      const r = vlsmAllocate(x.base, x.prefix, presetReqs(x));
+      const f = fixedCompare(x.base, x.prefix, presetReqs(x));
+      const out = [
+        para(strong(`${x.label}`)),
+        para(text(x.note)),
+        para(text("① 最大优先，逐个分配：")),
+        table(["网络", "需要", "Network / 前缀", "掩码", "主机范围", "Broadcast"], r.rows.map((z) => [z.name, String(z.hosts), strong(`${z.network}/${z.prefix}`), z.mask, `${z.first} – ${z.last}`, z.broadcast])),
+        para(text(`用掉 ${r.used} / ${r.total} 个地址；还空着：${r.free.map((b) => `${b.network}/${b.prefix}`).join("、") || "无"}。` + (f.fits ? `全部用 /${f.prefix} 的话要浪费 ${f.wasted} 个地址。` : `全部用同一个 /${f.prefix} 只切得出 ${f.subnets} 个子网，不够 ${f.needed} 个网络用。`))),
+      ];
+      if (x.pick != null) {
+        const t = twoStep(x.base, x.prefix, x.lans, x.links, x.pick);
+        out.push(
+          para(text(`② 课件做法：先全部按 /${t.p1} 切开（${t.count} 个子网），LAN 用前 ${x.lans.length} 个，再把 subnet ${x.pick} = ${t.parent.network}/${t.p1} 切成 /30：`)),
+          table(["sub-subnet", "Network/30", "两端接口", "给谁"], t.sub.map((z) => [String(z.index), strong(`${z.network}/30`), `${z.first}, ${z.last}`, z.ends ? `${z.use}（${z.ends.join(" · ")}）` : "空闲"])),
+        );
+      }
+      return out;
+    });
+    return [note("（网页版此处可以改地址块、增删 LAN 和串行线、切换「最大优先」和「先定长再细分」两种做法；下面是课件三个例子的结果）"), ...blocks];
+  },
+  SummaryLab() {
+    const rows = SUMMARY_PRESETS.map((x) => {
+      const s = summarize(parseNets(x.text).nets);
+      return [x.label, x.text.split(" ").join("、"), strong(s.summary), s.mask, s.exact ? "正好" : `多包了 ${s.missing.length} 个 /${s.unit}`];
+    });
+    return [note("（网页版此处可以输入任意几条网络，逐位看公共高位；下表是课件例子的结果）"), table(["例子", "要汇总的网络", "汇总路由", "掩码", "范围是否正好"], rows)];
   },
   RoutingSortQuiz(_node, a) {
     const set = routingQuiz[a.set] ?? routingQuiz.route;

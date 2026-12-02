@@ -69,5 +69,42 @@
       { "q": "传感器把加密密钥明文存在本地存储里", "a": "perc", "why": "unprotected cryptographic keys / local storage = Device 层" },
       { "q": "设备数据上传到的云存储桶被设成公开可读", "a": "app", "why": "insecure cloud storage = Processing & Application 层" }
     ]
+  },
+  "trad": {
+    "title": "这句话描述的是传统异常检测，还是 AI 驱动的异常检测？（Slide 3–7）",
+    "options": [
+      { "id": "trad", "label": "Traditional" },
+      { "id": "ai", "label": "AI-driven" }
+    ],
+    "items": [
+      { "q": "用 if-then 逻辑和预先设好的统计阈值判断", "a": "trad", "why": "Slide 6 Detection Method：Rule-Based" },
+      { "q": "自学习引擎自动定义并不断细化「正常」的样子", "a": "ai", "why": "Slide 6 Baselining：Autonomous" },
+      { "q": "公司改成 24 小时轮班后，系统自己调整，不用人工重新校准", "a": "ai", "why": "Slide 5：continuous autonomous baselining，self-corrects and adapts in real-time" },
+      { "q": "每周一早上的流量高峰都被当成异常报警", "a": "trad", "why": "Slide 7：a traditional system might flag a spike in traffic every Monday morning" },
+      { "q": "能分清「不一样」(different) 和「危险」(dangerous)", "a": "ai", "why": "Slide 6 Accuracy：Contextual Accuracy" },
+      { "q": "主要对付以前见过、可以预测的攻击", "a": "trad", "why": "Slide 6 Threat Capability：Known Threats；signature-based（Slide 3）" },
+      { "q": "能发现 zero-day 和 Living off the Land 攻击", "a": "ai", "why": "Slide 6 Threat Capability：Predictive" },
+      { "q": "维护规则要花大量人力，业务一变规则就过时（model drift）", "a": "trad", "why": "Slide 5、6：Labor-Intensive，Static" },
+      { "q": "把「权限被小改」和「随后一个小的加密外连」串成一个攻击故事", "a": "ai", "why": "Slide 5：AI acts as a master storyteller，connect the dots" },
+      { "q": "把相关信号聚成一个 high-fidelity incident，降低告警噪音", "a": "ai", "why": "Slide 11：clustering related signals into a single, high-fidelity incident" }
+    ]
+  },
+  "vpn": {
+    "title": "这一条属于传统 VPN，还是 ZTNA？（Slide 21–24）",
+    "options": [
+      { "id": "vpn", "label": "Traditional VPN / castle-and-moat" },
+      { "id": "zt", "label": "ZTNA" }
+    ],
+    "items": [
+      { "q": "连上以后可以访问整个网段 / 子网", "a": "vpn", "why": "Slide 24 Access Scope：Network-Wide Access" },
+      { "q": "用户直接连到某一个应用，其他资源全部看不见", "a": "zt", "why": "Slide 24 Access Scope：Application-Level Access" },
+      { "q": "在公司网络里面的人和设备就是可信的", "a": "vpn", "why": "Slide 21：castle-and-moat；Slide 24 Trust Model：Implicit Trust" },
+      { "q": "每个请求都要重新验证身份、设备健康和位置", "a": "zt", "why": "Slide 24：Explicit Trust，Dynamic security signals" },
+      { "q": "只看用户名密码，或简单的 IP / 证书匹配", "a": "vpn", "why": "Slide 24 Security Signals：Static" },
+      { "q": "攻击者进来以后可以自由扫描、跳到其他设备", "a": "vpn", "why": "Slide 24 Lateral Movement：High Risk" },
+      { "q": "短期 token，登录地点突然换了国家就要求再做一次 MFA", "a": "zt", "why": "Slide 23：Continuous Authentication & Dynamic Risk Evaluation，step-up MFA" },
+      { "q": "内部应用不监听公网 IP，外面扫描不到", "a": "zt", "why": "Slide 23：Application Darkening & Hidden Infrastructure" },
+      { "q": "Never trust, always verify", "a": "zt", "why": "Slide 21：ZTNA 的基本原则" }
+    ]
   }
 }
