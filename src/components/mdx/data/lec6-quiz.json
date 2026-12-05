@@ -1,0 +1,154 @@
+{
+  "rrs": {
+    "title": "这份证据的问题出在 Relevant、Reliable 还是 Sufficient？（Slide 5）",
+    "options": [
+      { "id": "relevant", "label": "Relevant（证据回答的不是这个说法）" },
+      { "id": "reliable", "label": "Reliable（来源或处理过程不可信）" },
+      { "id": "sufficient", "label": "Sufficient（覆盖的事件 / 期间不够）" }
+    ],
+    "items": [
+      { "q": "用「请求进了 Human Agent 队列」的记录，证明「Human Agent 完成了处理」", "a": "relevant", "why": "Slide 5 的原例：到达队列 ≠ 处理完成，证据和说法对不上" },
+      { "q": "把同一个请求的 10 份副本当成 10 条独立证据", "a": "sufficient", "why": "10 copies ≠ different events：份数多不等于覆盖的事件多" },
+      { "q": "从分析师个人电脑上一份来历不明、没有修改记录的 Excel 里取数", "a": "reliable", "why": "来源和处理过程都追不回去（没有 provenance），不能信任" },
+      { "q": "只检查了英语请求，就支持「三种语言的路由都符合政策」", "a": "sufficient", "why": "证据相关，但只覆盖一个语言组，覆盖面不够" },
+      { "q": "AI 会议摘要写着「副本 30 天后删除」，而原始访谈说「应该删了，但没查过」", "a": "reliable", "why": "处理过程（AI 摘要）改变了原意；要回到批准的原始记录" },
+      { "q": "用「政策规定 30 天删除」证明供应商实际删除了副本", "a": "relevant", "why": "政策只证明有规则（design），回答不了「实际删了没有」（operation）" },
+      { "q": "一次 walkthrough 显示一条例外请求先到了 Human Agent，就说「例外总是先到人工」", "a": "sufficient", "why": "一次走查覆盖一个事件，不能说明整个审计期间每一次都这样（Slide 9）" },
+      { "q": "导出文件和登记册行数都是 1,000，就当作导出可靠", "a": "reliable", "why": "行数相等掩盖了 10 条重复和 10 条缺失；记录的处理过程没被核实" },
+      { "q": "只用审计期第一周的记录支持整个审计期的说法", "a": "sufficient", "why": "期间覆盖不够：Do we cover enough events and periods?" }
+    ]
+  },
+  "prov": {
+    "title": "这一步属于 provenance 链的哪一环？（Slide 6）",
+    "options": [
+      { "id": "source", "label": "Authorised source（授权的来源）" },
+      { "id": "prep", "label": "Documented preparation（记录准备过程）" },
+      { "id": "checked", "label": "Checked working evidence（核对过的工作证据）" },
+      { "id": "finding", "label": "Supported finding（有支持的发现）" }
+    ],
+    "items": [
+      { "q": "记下数据来自哪个系统、谁提供的、用的是哪个 snapshot、覆盖哪几天", "a": "source", "why": "Identity and origin + Version and period" },
+      { "q": "记录合并 retry 时保留了哪一次尝试、为什么", "a": "prep", "why": "Joins and adjustments：怎样处理重复、缺失和不一致都要写下来" },
+      { "q": "把导出里的请求 ID 和登记册逐个比对，找出缺失、多出、重复的", "a": "checked", "why": "Match records" },
+      { "q": "写明测试的规则和结果，链接到 workpaper，并说明证据不能证明什么", "a": "finding", "why": "Criterion and result + Evidence link and limits" },
+      { "q": "保存原始文件的哈希值，之后用同样的方法重算比较", "a": "source", "why": "File hash 证明文件后来没被改；但哈希相同不能证明来源本身正确或完整" },
+      { "q": "记录删掉了哪些字段、过滤掉了哪些记录、为什么", "a": "prep", "why": "Fields and filters" },
+      { "q": "按期间和语言核对小计，差异解释清楚再用", "a": "checked", "why": "Reconcile key totals" },
+      { "q": "保留重建工作副本需要的每一步、规则和版本", "a": "prep", "why": "Change history" }
+    ]
+  },
+  "dq": {
+    "title": "这是哪一项数据质量问题？（Slide 12）",
+    "options": [
+      { "id": "accuracy", "label": "Accuracy（值不对）" },
+      { "id": "uniqueness", "label": "Uniqueness（重复）" },
+      { "id": "completeness", "label": "Completeness（缺记录）" },
+      { "id": "validity", "label": "Validity（不是允许的值）" }
+    ],
+    "items": [
+      { "q": "来源金额 80，审计副本里是 800", "a": "accuracy", "why": "副本的值和来源不一致" },
+      { "q": "登记册有 Event 103，副本里没有", "a": "completeness", "why": "比较两份 ID 清单才找得到" },
+      { "q": "Event 102 在副本里出现两次", "a": "uniqueness", "why": "同一事件被算了两次" },
+      { "q": "路由字段写着「unknown code」", "a": "validity", "why": "允许的路由只有 Human Agent 和 AI Assistant" },
+      { "q": "导出 1,000 行里只有 990 个不同的请求 ID", "a": "uniqueness", "why": "10 行重复了已有的请求" },
+      { "q": "语言字段出现「FR」，而服务只支持英语、粤语、普通话", "a": "validity", "why": "值不在允许的代码表里" },
+      { "q": "同一个请求的两次 retry 被当成两条请求", "a": "uniqueness", "why": "一个请求出现了两次；还要记录保留哪一次" },
+      { "q": "副本里的时间戳都比来源晚 8 小时（时区转换出错）", "a": "accuracy", "why": "值存在、格式合法，但和来源不一致" },
+      { "q": "登记的 10 条请求不在导出里", "a": "completeness", "why": "The export is missing 10 requests" }
+    ]
+  },
+  "role": {
+    "title": "这件事由谁做？（Slide 18）",
+    "options": [
+      { "id": "mgmt", "label": "管理层（Management owns controls）" },
+      { "id": "audit", "label": "审计（Audit checks independently）" },
+      { "id": "threat", "label": "有自我复核威胁：先披露，再安排独立复核" }
+    ],
+    "items": [
+      { "q": "选择并实施新的粤语路由控制", "a": "mgmt", "why": "Chooses · implements · operates" },
+      { "q": "独立测试修正后的路由，并报告发现", "a": "audit", "why": "Tests evidence · reports findings" },
+      { "q": "决定是否让更多顾客使用这个服务", "a": "mgmt", "why": "Decides who can use the service" },
+      { "q": "审计员上个月帮 Service Director 设计了新的路由规则，现在要审这条规则", "a": "threat", "why": "审自己做过的东西：Disclose → independent review → escalate unresolved threats" },
+      { "q": "核实管理层报告的整改是否真的完成", "a": "audit", "why": "Verifies the response" },
+      { "q": "给这项 action 指定 owner 和目标日期", "a": "mgmt", "why": "action 由管理层负责（Action · owner · Target date）" },
+      { "q": "在事先约定的范围内，建议一个控制目标", "a": "audit", "why": "Audit advice: agree scope and deliverables；审计可以建议 control objective，但不选择、不实施控制" },
+      { "q": "审计员写了修正版本的测试脚本，现在要用自己的脚本验证这次修正", "a": "threat", "why": "复核自己的工作，独立性受威胁：披露并由别人复核" },
+      { "q": "日常监控转人工比例、处理告警", "a": "mgmt", "why": "Continuous monitoring 是管理层运营的一部分（Slide 24）" }
+    ]
+  },
+  "close": {
+    "title": "这项整改 action 现在应该怎么处理？（Slide 19）",
+    "options": [
+      { "id": "open", "label": "Keep open（保持 open）" },
+      { "id": "close", "label": "Close（可以关闭）" },
+      { "id": "reassess", "label": "Reassess（重新评估）" }
+    ],
+    "items": [
+      { "q": "ticket 标为 Done，但没有任何部署证据", "a": "open", "why": "Done 是管理层报告的状态；Evidence missing → keep open" },
+      { "q": "修正后服务换了新的模型版本", "a": "reassess", "why": "Significant service change → reassess：之前的测试不代表现在的服务" },
+      { "q": "部署、重测（原失败 + 新风险）和足够的后续运行记录都核实了，满足约定的条件", "a": "close", "why": "Close only when agreed conditions are met" },
+      { "q": "重测时又有 2 条粤语例外先拿到了 AI 建议", "a": "open", "why": "Tests fail → keep open" },
+      { "q": "修正后只有 2 天的运行记录，约定要 30 天", "a": "open", "why": "Later operation：Enough later records 还不满足" },
+      { "q": "验证进行到一半，服务加了第四种语言", "a": "reassess", "why": "重大变更：新语言有自己的路由风险，要重新定范围" },
+      { "q": "粤语重测通过了，但没测英语和普通话有没有被改坏", "a": "open", "why": "Retesting 包括 Failures + new risks" }
+    ]
+  },
+  "maturity": {
+    "title": "这是 AI 成熟度模型的哪一级？（Slide 23 · 发票对订单）",
+    "options": [
+      { "id": "task", "label": "Task automation" },
+      { "id": "assisted", "label": "AI-assisted automation" },
+      { "id": "agentic", "label": "Agentic automation" },
+      { "id": "connected", "label": "Connected agents" }
+    ],
+    "items": [
+      { "q": "发票号和订单号完全相同就自动配对", "a": "task", "why": "固定规则，匹配精确 ID" },
+      { "q": "一个 agent 收集 Alderbrook 的路由记录、对照政策、列出不符合的请求", "a": "agentic", "why": "Gather records, run checks and flag exceptions" },
+      { "q": "发票号模糊（OCR 读出「#4?」）时，AI 建议最可能是 #42，等人确认", "a": "assisted", "why": "Suggest a match when the ID is unclear" },
+      { "q": "检测 agent 把标出的可疑记录和证据交给另一个 review agent 起草 workpaper", "a": "connected", "why": "Send flagged records and evidence to a review agent" },
+      { "q": "Excel 里用 VLOOKUP 按 ID 精确查找", "a": "task", "why": "确定性的规则，没有 AI 判断" },
+      { "q": "agent 每晚取新记录、跑一组测试、生成例外清单给审计员", "a": "agentic", "why": "自己完成取数 → 检查 → 标例外这一串工作" },
+      { "q": "AI 读一张扫描的发票，提示「金额可能是 1,200」，审计员对照原件确认", "a": "assisted", "why": "AI 给建议，人判断；还要核对关键字段和原件（Slide 8）" },
+      { "q": "一个 agent 汇总证据后交给另一个 agent 检查引用，再交给第三个 agent 排版", "a": "connected", "why": "多个 agent 之间的交接：要定义权限、交接和复核" },
+      { "q": "一个 agent 读合同、找出付款条款、和付款记录比对并标出不一致", "a": "agentic", "why": "单个 agent 完成整串检查" }
+    ]
+  },
+  "cam": {
+    "title": "这是传统审计、持续审计还是持续监控？（Slide 24）",
+    "options": [
+      { "id": "trad", "label": "Traditional audit（内审 · 固定项目）" },
+      { "id": "ca", "label": "Continuous auditing（内审 · 独立重复测试）" },
+      { "id": "cm", "label": "Continuous monitoring（管理层 · 运营监督）" }
+    ],
+    "items": [
+      { "q": "内审每年一次，审查过去 12 个月的路由记录，调查例外", "a": "trad", "why": "Review a defined period. Investigate exceptions." },
+      { "q": "Service Director 的仪表盘：粤语转人工比例低于阈值就告警", "a": "cm", "why": "管理层运行流程时看指标、回应告警" },
+      { "q": "内审每周对新记录自动跑独立测试，并复核例外", "a": "ca", "why": "Run recurring tests on fresh records. Review exceptions." },
+      { "q": "挑战：问题可能在审计期结束后才出现", "a": "trad", "why": "传统审计的局限" },
+      { "q": "挑战：要验证数据 feed 和测试规则，管理误报和变更", "a": "ca", "why": "持续审计的挑战" },
+      { "q": "客服主管值班时处理「队列等待超过 30 分钟」的告警", "a": "cm", "why": "Respond to alerts：由运营的人负责" },
+      { "q": "好处：可以更深入地了解背景", "a": "trad", "why": "Allows deeper review of context" },
+      { "q": "挑战：要设阈值、指定响应人、跟踪没处理的告警", "a": "cm", "why": "持续监控的挑战" },
+      { "q": "好处：让风险更早引起审计的注意", "a": "ca", "why": "Brings risks to audit's attention sooner" },
+      { "q": "Customer Operations 每天自动检查有没有超过 30 天还没删的翻译副本", "a": "cm", "why": "管理层自己的运营检查（不是审计的独立测试）" }
+    ]
+  },
+  "bias": {
+    "title": "偏差从 audit agent 的哪一段进来？（Slide 25）",
+    "options": [
+      { "id": "input", "label": "Input（输入）" },
+      { "id": "analysis", "label": "Analysis（分析）" },
+      { "id": "review", "label": "Review and reporting（复核与报告）" }
+    ],
+    "items": [
+      { "q": "agent 的测试集里没有任何粤语例外请求", "a": "input", "why": "Language groups or difficult cases are missing" },
+      { "q": "一份语气很肯定的 AI 草稿，让复核人没有打开原始证据", "a": "review", "why": "A confident draft can mislead" },
+      { "q": "判断「是否例外」的阈值对普通话的措辞更敏感", "a": "analysis", "why": "Thresholds favour one group" },
+      { "q": "报告只写了「整体 95% 合规」，没写粤语是 75%", "a": "review", "why": "An average can hide group differences" },
+      { "q": "导出时漏掉了深夜时段的请求", "a": "input", "why": "某些记录和群体不在数据里" },
+      { "q": "训练 agent 的标签由只懂英语的人标注", "a": "analysis", "why": "Labels favour one group" },
+      { "q": "检查方法：把 agent 标出和漏掉的案例，和独立复核过的例子比较", "a": "analysis", "why": "这是 Analysis 阶段的 What to check" },
+      { "q": "检查方法：看哪些记录和群体不在数据里", "a": "input", "why": "这是 Input 阶段的 What to check" }
+    ]
+  }
+}

@@ -88,6 +88,7 @@ import { ACC_PRESETS, METHODS as ACC_METHODS, confusion as accConfusion, pct as 
 import { CHANGE_PRESETS, CHANGES as CI_CHANGES, STATUS as CI_STATUS, assessChange } from "../../src/components/mdx/change-impact-logic.mjs";
 import { ACTIONS as AL_ACTIONS, CALLERS as AL_CALLERS, DESIGNS as AL_DESIGNS, GATE_CASES, RELEASE_CHECKS, RESTART_ITEMS, SCORE_PRESETS, TIMELINE as AL_TIMELINE, evaluateCall, evaluateScores } from "../../src/components/mdx/alder-logic.mjs";
 import { CLAIM_LEVELS as AU_LEVELS, CLAIM_PRESETS as AU_CLAIMS, METHODS as AU_METHODS, ROUTE_CASES as AU_ROUTES, SAMPLE_CHECKS as AU_CHECKS, ASSUMED_ERROR as AU_ERR, STRATA as AU_STRATA, checkResult as auCheck, drawSample as auDraw, evaluateClaim as auClaim, pct as auPct, routeOutcome as auOutcome, routeSummary as auRoutes } from "../../src/components/mdx/audit-logic.mjs";
+import { CLOSURE_FLAGS as EV_FLAGS, CLOSURE_ITEMS as EV_CLOSE, DQ_DIMS as EV_DIMS, EXPORT_CHECKS as EV_EXPORT, FINDING_FIELDS as EV_FIELDS, GROUPINGS as EV_GROUPS, PROFILE_PRESETS as EV_PROFILE, PROFILE_SOURCE as EV_SOURCE, closureStatus as evClose, exportRate as evRate, groupBy as evGroup, pct as evPct, profile as evProfile } from "../../src/components/mdx/evidence-logic.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const readJson = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
 const osi = readJson("src/components/mdx/data/osi.json");
@@ -117,6 +118,7 @@ const privacyQuiz = readJson("src/components/mdx/data/privacy-quiz.json");
 const lifecycleQuiz = readJson("src/components/mdx/data/lifecycle-quiz.json");
 const lec4Quiz = readJson("src/components/mdx/data/lec4-quiz.json");
 const lec5Quiz = readJson("src/components/mdx/data/lec5-quiz.json");
+const lec6Quiz = readJson("src/components/mdx/data/lec6-quiz.json");
 const note = (t) => para({ type: "emphasis", children: [text(t)] });
 const relTable = (r) => table(r.cols, r.rows.map((row) => row.map(String)));
 
@@ -1844,6 +1846,63 @@ const components = {
       out.push(para(text(`只用授权内的证据：${all.result}。${all.why}`)));
     }
     return out;
+  },
+  Lec6SortQuiz(_node, a) {
+    const set = lec6Quiz[a.set] ?? lec6Quiz.rrs;
+    const label = (id) => set.options.find((o) => o.id === id).label;
+    return [note(`（网页版此处是点选练习：${set.title}；下表是全部题目和答案）`), table(["情景", "答案", "理由"], set.items.map((it) => [it.q, strong(label(it.a)), it.why]))];
+  },
+  DataProfileLab() {
+    const out = [note("（网页版此处可以改审计副本的 ID、金额、路由，加 / 删行，看四项检查怎么变；下表是两个预设的结果）"), para(text(`来源登记册：${EV_SOURCE.map((s) => `${s.id}（${s.amount}${s.assumed ? "，假设" : ""}）`).join(" · ")}；允许的路由：Human Agent / AI Assistant。`))];
+    for (const k of Object.keys(EV_PROFILE)) {
+      const p = EV_PROFILE[k];
+      const r = evProfile(p.rows);
+      out.push(para(strong(p.label)));
+      out.push(table(["Event", "金额", "路由", "问题"], p.rows.map((x, i) => [String(x.id), String(x.amount), x.route || "（空）", r.rowIssues[i].map((y) => y.why).join("；") || "—"])));
+      out.push(para(text(EV_DIMS.map((d) => `${d.label}：${r.byDim[d.id].length ? r.byDim[d.id].map((y) => y.why).join("；") : "✓"}`).join("　") + "。"), strong(r.verdict)));
+    }
+    return out;
+  },
+  ExportReconcileLab() {
+    const dupOnly = evRate({ m: 0, d: 10 });
+    const best = evRate({ m: 10, d: 10 });
+    const worst = (380 - 10) / 400;
+    return [
+      note("（网页版此处可以逐项运行检查，并用两个滑块假设缺失 / 重复的行属于哪个期间）"),
+      table(["检查", "结果", "说明"], EV_EXPORT.map((c) => [c.label, c.result, c.lesson])),
+      para(text(`敏感度（假设）：行数始终是 1,000，但如果缺失的 10 条都是改后的失败、重复的 10 行都是改后的合规请求，导出算出的改后合规率是 ${evPct(best.rate)}；只有重复没有缺失时是 ${evPct(dupOnly.rate)}；反过来（缺失的是改后合规、重复的是改后失败）低到 ${evPct(worst)}。修正后的真实结果是 380 / 400 = 95.0%。`)),
+    ];
+  },
+  GroupBreakdownLab() {
+    const out = [note("（网页版此处可以切换四种分组，看同一批 400 条的合规率）")];
+    for (const g of EV_GROUPS) {
+      const r = evGroup(g.id);
+      out.push(para(strong(g.label)));
+      out.push(table(["组", "合规 / 请求", "合规率"], r.rows.map((x) => [x.name, `${x.ok} / ${x.n}`, evPct(x.rate)])));
+      out.push(para(text(r.msg)));
+    }
+    return out;
+  },
+  FindingBuilderLab() {
+    return [
+      note("（网页版此处每栏选一句话，看有没有越过证据；下表列出全部选项和判断）"),
+      table(["栏目", "选项", "判断"], EV_FIELDS.flatMap((f) => f.options.map((o) => [f.label, o.text, `${o.ok ? "✓ 有证据支持" : "✗ 越过证据"}：${o.why}`]))),
+    ];
+  },
+  ActionClosureLab() {
+    const cases = [
+      { label: "只有 ticket = Done", have: [], flags: [] },
+      { label: "部署 + 重测原失败", have: ["deploy", "retest"], flags: [] },
+      { label: "四项证据齐全", have: EV_CLOSE.map((i) => i.id), flags: [] },
+      { label: "四项齐全，但重测仍有失败", have: EV_CLOSE.map((i) => i.id), flags: ["fail"] },
+      { label: "期间换了模型", have: ["deploy", "retest"], flags: ["change"] },
+    ];
+    return [
+      note("（网页版此处可以勾选审计核实了哪些证据、是否有失败 / 重大变更 / 自我复核，看 action 能否关闭）"),
+      table(["阶段", "证据"], EV_CLOSE.map((i) => [i.group, i.label])),
+      table(["情形", "结果", "理由"], cases.map((c) => { const r = evClose(c.have, c.flags); return [c.label, strong(r.status), r.why]; })),
+      para(text(`另外，「${EV_FLAGS.find((f) => f.id === "selfreview").label}」时：${evClose([], ["selfreview"]).notes[0]}`)),
+    ];
   },
   LifecycleSortQuiz(_node, a) {
     const set = lifecycleQuiz[a.set] ?? lifecycleQuiz.quality;
