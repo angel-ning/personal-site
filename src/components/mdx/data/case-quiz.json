@@ -628,5 +628,71 @@
       { "q": "技术团队已经定位到大部分是接口和数据问题，可以逐个修", "a": "fix", "why": "问题可修、可定位，就应该修" },
       { "q": "切换才过了两天，旧系统的许可和接口都还在，切回去技术上可行", "a": "back", "why": "回滚的可行性随时间迅速下降，越早越容易" }
     ]
+  },
+  "wrapfw": {
+    "title": "期末新短案例：先拿出哪个框架？",
+    "options": [
+      { "id": "invest", "label": "Business model → IT alignment（要不要投资）" },
+      { "id": "scpp", "label": "Structure / Complexity / People / Process（实施挑战）" },
+      { "id": "source", "label": "外包六步 · TCO · 退路" },
+      { "id": "iccp", "label": "项目三阶段 · 估算 · 变更控制（ICCP）" },
+      { "id": "risk", "label": "ALE / ROSI · 成熟度阶梯" },
+      { "id": "christ", "label": "Christensen 三个问题" }
+    ],
+    "items": [
+      { "q": "物流公司在考虑：客户集成交给一家 SaaS 供应商，还是自己开发一层中间层", "a": "source", "why": "交出去还是自己做、依赖谁、怎么退出：外包题（Method）" },
+      { "q": "连锁超市 CEO 想把门店旧收银系统全部换成带 AI 推荐的新系统，问你值不值得", "a": "invest", "why": "「值不值得」是 To IT or not to IT：先看商业模式和现有 IT 是否已经够用（Zara）" },
+      { "q": "董事会问明年 50 万美元的安全预算该怎么花", "a": "risk", "why": "按风险分配：算 ALE，先补成熟度阶梯的第一级" },
+      { "q": "银行已经决定用统一的贷款审批系统取代各分行的手工审批，问会遇到哪些困难", "a": "scpp", "why": "系统已经决定要上，问挑战：OTISLINE 型" },
+      { "q": "航空公司在评估要不要把几十个云和 AI 供应商减少为三家战略伙伴", "a": "source", "why": "供应商组合和议价：Cathay 的 Smartsourcing" },
+      { "q": "律所的大客户对一家只卖低价 AI 合同审阅工具的初创公司不感兴趣，合伙人认为没有威胁", "a": "christ", "why": "「最好的客户不要」正是颠覆的信号：用三个问题判断" },
+      { "q": "HR 系统已经延期 4 个月，用户每周都提新需求，项目经理全都答应了", "a": "iccp", "why": "范围蔓延、没有变更流程：HRBPS" },
+      { "q": "工厂上线 MES 系统后，车间主任失去了排产的决定权，问实施上的挑战", "a": "scpp", "why": "决策权从车间转到系统：Structure，再讲由此产生的 People 阻力" },
+      { "q": "制造商的勒索软件演练发现，备份从来没做过恢复测试", "a": "risk", "why": "第一级「经过测试的备份」缺失：先补基础（Hydro 能拒付靠的就是备份）" },
+      { "q": "小型连锁咖啡店考虑要不要做会员 App，门店和收银目前都运作良好", "a": "invest", "why": "先问 Right problem：现有模式有没有一个 App 才能解决的问题" },
+      { "q": "项目只靠项目经理一个人凭经验估算，结果原计划严重偏低", "a": "iccp", "why": "估算方法：至少两种（Delphi、FPA、经验）互相校验" },
+      { "q": "医院想把排班系统交给托管服务商，又担心以后换不了供应商", "a": "source", "why": "lock-in 和 exit strategy：签约时就要谈数据和退出" }
+    ]
+  },
+  "bmwom": {
+    "title": "BMW：这属于哪个阶段？",
+    "options": [
+      { "id": "sq", "label": "AI 之前 / 早期分散试验" },
+      { "id": "om1", "label": "Operating Model 1.0" },
+      { "id": "om2", "label": "Operating Model 2.0" }
+    ],
+    "items": [
+      { "q": "Offer Analyst 把一份供应商报价的数字化从约 20 分钟降到 30 秒以内，采购员复核后自己在 ERP 里做后续步骤", "a": "om1", "why": "copilot：加速单个任务，人仍对后续流程负责" },
+      { "q": "先把询价到签约的整条流程画出来，删掉多余的审批和交接，再决定 agent 放在哪里", "a": "om2", "why": "remove → optimize → automate：automation-last" },
+      { "q": "采购员一边开着 50 页的供应商 PDF，一边把价格手工抄进表格", "a": "sq", "why": "「human middleware」：AI 之前的做法" },
+      { "q": "衡量标准是端到端的周期、成本和「数十亿」的灵活性成本", "a": "om2", "why": "Martin：不是效率，是根本的业务影响" },
+      { "q": "Tender Assistant 几分钟生成 RFP 草稿，之后仍用邮件和表格发给供应商、追踪回复", "a": "om1", "why": "一步变快了，前后仍是手工、顺序的流程：intelligent islands" },
+      { "q": "多个 agent 并行跑数百份租赁报价，原来 30–45 分钟、几个人接力的工作约半分钟完成", "a": "om2", "why": "跨系统、跨部门的多步流程由 agent 执行（validation 实验）" },
+      { "q": "各部门各自试验大语言模型，重复开发相似的文档摘要小工具", "a": "sq", "why": "2023 年分散试验，促使 BMW 建统一的内部平台" },
+      { "q": "员工在内部平台上做了 12,000 多个 AI 小应用，但大多自己用、不共享", "a": "om1", "why": "采用很广，规模化不了：Angebrandt 说的 intelligent islands" },
+      { "q": "间接采购的目标：约一半的流程完全自主运行", "a": "om2", "why": "Ganser 对 2.0 的设想" },
+      { "q": "衡量标准是每个用户每周省下几个小时、数据录入错误减少", "a": "om1", "why": "价值逻辑是个人生产力" },
+      { "q": "管理者带领员工和 agent 组成的混合团队，出现流程设计师、agent 运营等新角色", "a": "om2", "why": "类比 1960 年代车身车间的机器人：新角色出现" },
+      { "q": "「如果要规模化，就不能是可选的，要写死在流程里」", "a": "om2", "why": "Ganser 指出 1.0 的局限，推动走向 2.0" }
+    ]
+  },
+  "lillidil": {
+    "title": "McKinsey：这一点支持哪种 Lilli 策略？",
+    "options": [
+      { "id": "internal", "label": "加码内部（Double down on internal）" },
+      { "id": "commercial", "label": "选择性商业化（Selective commercialization）" }
+    ],
+    "items": [
+      { "q": "订阅或按用量收费，在咨询费之外多一条收入", "a": "commercial", "why": "New revenue streams" },
+      { "q": "客户看不到工具，大家仍然认为优势来自 McKinsey 的人和方法", "a": "internal", "why": "Sustained competitive edge" },
+      { "q": "担心客户觉得价值主要在 Lilli，就不再需要顾问团队", "a": "internal", "why": "商业化的风险：IP commoditization" },
+      { "q": "和客户共建方案，嵌进客户的日常运营，提高黏性和客户终身价值", "a": "commercial", "why": "Deeper client integration" },
+      { "q": "减少客户端误用、数据泄露和监管的复杂度", "a": "internal", "why": "Simpler risk management" },
+      { "q": "Fortune 100 客户主动问能不能授权或共同开发", "a": "commercial", "why": "外部需求在增长" },
+      { "q": "担心和技术供应商、系统集成商正面竞争，伤害现有合作关系", "a": "internal", "why": "商业化的风险：channel conflict" },
+      { "q": "用自己「rewired」的经历证明能帮客户做 AI 转型", "a": "commercial", "why": "Proof point for AI transformations" },
+      { "q": "「工具」和「建议」界线清楚，客户关系不混淆", "a": "internal", "why": "Clear role separation" },
+      { "q": "担心 McKinsey 看起来像一家软件公司，品牌变得模糊", "a": "internal", "why": "商业化的风险：brand ambiguity" }
+    ]
   }
 }

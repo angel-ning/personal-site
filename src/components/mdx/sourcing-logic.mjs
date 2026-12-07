@@ -194,6 +194,53 @@ export const OPTION_SETS = {
       { id: "small", label: "一家没有备份的小医院", note: "恢复速度权重最高，但只要还在乎一点合规和再被勒索，付钱仍然不赢。真正逼医院付钱的是没有备份：那改变的是「短期恢复」这一行的分数（试试把付赎金改成 5、两个拒付改成 1），不是权重。", weights: [5, 1, 1, 1, 1, 0] },
     ],
   },
+  // ISOM 5100 week 7.
+  bmw: {
+    title: "BMW 2025 年 4 月：继续 1.0、全面 2.0，还是先做一条灯塔价值流",
+    source: "案例 p.9–11（分数是我的判断；「灯塔价值流」是我加的第三个选项，案例只给了前两个）",
+    options: [
+      { id: "om1", label: "继续扩展 1.0（流程不动）" },
+      { id: "om2", label: "现在全面推进 2.0" },
+      { id: "lighthouse", label: "先重新设计一两条价值流（我加的）" },
+    ],
+    criteria: [
+      { id: "impact", label: "业务影响：周期、成本、灵活性成本", scores: [2, 5, 4] },
+      { id: "nk", label: "不和 Neue Klasse 抢管理层和工程资源", scores: [5, 1, 4] },
+      { id: "risk", label: "执行风险低（技术未成熟、没有先例）", scores: [5, 1, 3] },
+      { id: "learn", label: "积累能力、不落后于对手", scores: [2, 5, 4] },
+      { id: "people", label: "员工和管理者接受得了", scores: [5, 2, 3] },
+      { id: "revers", label: "能分阶段、发现不对可以停", scores: [5, 2, 4] },
+    ],
+    presets: [
+      { id: "equal", label: "同等重要", note: "作为起点：1.0 略领先灯塔方案，全面 2.0 明显落后：它在风险、资源和可逆性上都最差。", weights: [2, 2, 2, 2, 2, 2] },
+      { id: "martin", label: "Nicolai Martin（采购董事）", note: "「这只是开始」「不是效率，是根本的业务影响」：影响和领先的权重最高。全面 2.0 胜出，灯塔方案只差一点。", weights: [5, 1, 1, 5, 1, 1] },
+      { id: "nk", label: "Neue Klasse 负责人 / CFO（我的推断）", note: "最大的一笔投资正在上市，管理精力和工程资源已经很紧；GenAI 的企业级回报证据不足。继续 1.0 胜出。", weights: [2, 5, 4, 1, 2, 3] },
+      { id: "mine", label: "我的权重", note: "影响和学习重要，但不能拖累 Neue Klasse，也要能在证据不足时停下：灯塔方案胜出。", weights: [4, 3, 2, 4, 2, 2] },
+    ],
+  },
+  lilli: {
+    title: "McKinsey 2026 年：Lilli 留在内部、选择性商业化，还是嵌进咨询项目交付",
+    source: "案例 The Decision（分数是我的判断；第三个选项是我把两种策略组合后的版本）",
+    options: [
+      { id: "internal", label: "加码内部（个案给客户有限访问）" },
+      { id: "commercial", label: "选择性商业化（外部版本、可共同品牌）" },
+      { id: "embedded", label: "内部为主 + 嵌进咨询项目交付，不卖独立软件（我加的）" },
+    ],
+    criteria: [
+      { id: "position", label: "守住「价值在人和判断」的定位，不被商品化", scores: [5, 2, 4] },
+      { id: "revenue", label: "新收入和客户黏性", scores: [1, 5, 3] },
+      { id: "risk", label: "数据、合规、渠道冲突风险小", scores: [5, 2, 4] },
+      { id: "proof", label: "证明自己有 AI 转型能力", scores: [3, 5, 4] },
+      { id: "focus", label: "不分散产品团队、不拖累内部采用", scores: [5, 2, 3] },
+      { id: "pressure", label: "回应客户「我自己用 AI 就行」的压力", scores: [2, 4, 4] },
+    ],
+    presets: [
+      { id: "equal", label: "同等重要", note: "作为起点：嵌进项目交付的组合方案略领先，两种纯策略接近。", weights: [2, 2, 2, 2, 2, 2] },
+      { id: "growth", label: "主张对外的 Lilli 支持者", note: "产品已经成熟，Fortune 100 客户在问授权：新收入和证明能力权重最高，选择性商业化胜出。", weights: [1, 5, 1, 4, 1, 3] },
+      { id: "brand", label: "守护品牌的资深合伙人", note: "担心客户把 Lilli 当成主要价值来源、和技术伙伴产生渠道冲突：加码内部胜出。", weights: [5, 1, 4, 1, 2, 1] },
+      { id: "mine", label: "我的权重", note: "定位和客户压力都要顾：把 Lilli 的能力放进项目里交付，收入仍然按咨询结果收，组合方案胜出。", weights: [4, 2, 3, 3, 2, 4] },
+    ],
+  },
 };
 
 export function weightedScores(set, weights, scores = set.criteria.map((c) => c.scores)) {

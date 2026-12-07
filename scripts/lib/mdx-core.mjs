@@ -67,6 +67,7 @@ import { MODELS as CLOUD_MODELS, STACK as CLOUD_STACK, KITCHEN as CLOUD_KITCHEN,
 import { OPTION_SETS, weightedScores, PROVIDERS, quoteRow, LAYER_PRESETS, layerCase, CAPACITY_PRESETS, capacityMix, capacityVerdict, fmtEur as sourcingEur } from "../../src/components/mdx/sourcing-logic.mjs";
 import { TCO_PRESETS as HCM_PRESETS, tcoRows as hcmRows, fmtCad, BAND_LABEL as HCM_BAND } from "../../src/components/mdx/hcm-tco-logic.mjs";
 import { TRAJ_PRESETS, trajectories, trajVerdict, ROSI_PRESETS, rosi, fmtUsd as rosiUsd, fmtPct as rosiPct } from "../../src/components/mdx/disrupt-logic.mjs";
+import { FLOW_MODELS, FLOW_STEPS, FLOW_DEFAULT, flowTotals, flowVerdict, pctChange as wrapPct, fmtInt as wrapInt, fmtSigned as wrapSigned, LEV_PRESETS, leverage, leverageVerdict, fmtUsdK as wrapUsdK, fmtPct1 as wrapPct1, EXAM_TYPES } from "../../src/components/mdx/wrapup-logic.mjs";
 import { FPA_PRESETS, fpa, DELPHI_PRESETS, DELPHI_ESTIMATORS, delphi, RFC_CASES, iccpPath, HRBPS_PRESETS, hrbpsWhatIf, RANSOM_PRESETS, ransomCompare, fmtM as fmtRansomM, fmtUsd as fmtProjUsd } from "../../src/components/mdx/project-logic.mjs";
 import { businessCase as crmCase, CASE_PRESETS as CRM_PRESETS, fmtUsdK as crmUsd } from "../../src/components/mdx/crm-case-logic.mjs";
 import { FLOW_PRESETS as OTIS_PRESETS, whoKnows as otisWhoKnows, flowSvg as otisFlowSvg, toStaticSvg as otisStatic, STAKEHOLDERS as OTIS_ROLES, ATTITUDE as OTIS_ATT } from "../../src/components/mdx/otis-logic.mjs";
@@ -1059,6 +1060,58 @@ const components = {
         return [p.label, rosiUsd(r.sle), `${rosiUsd(r.ale)}（ARO ${p.x.aro}）`, `${rosiUsd(r.avoided)}（${p.x.effect}%）`, rosiUsd(p.x.control), strong(rosiPct(r.rosi)), `${p.x.aroLow} → ${rosiPct(r.low)}；${p.x.aroHigh} → ${rosiPct(r.high)}`, r.breakEvenAro.toFixed(3)];
       })),
       ...ROSI_PRESETS.map((p) => para(strong(p.label), text(`：${p.note}`))),
+    ];
+  },
+  FlowEconomicsLab() {
+    const totals = FLOW_MODELS.map((m) => flowTotals(m.steps, FLOW_DEFAULT));
+    const base = totals[0];
+    return [
+      note("（网页版此处可以自己改每一步的处理时间、等待时间和质量，看周期和工时怎么变；下面是 Exhibit 8 三个模式的结果。有效处理时间 = PT ÷ Q，每年按 2,000 次、每个全职员工 1,600 小时（假设）折算）"),
+      table(["步骤", ...FLOW_MODELS.map((m) => `${m.label}：PT 分钟 / WT 天 / Q`)], FLOW_STEPS.map((s, i) => [s, ...FLOW_MODELS.map((m) => `${wrapInt(m.steps[i].pt)} / ${m.steps[i].wt} / ${m.steps[i].q}%`)])),
+      table(["每次询价", ...FLOW_MODELS.map((m) => m.label)], [
+        ["有效处理时间", ...totals.map((t, i) => `${t.effHours.toFixed(1)} 小时${i ? `（${wrapSigned(wrapPct(t.eff, base.eff))}）` : ""}`)],
+        ["等待时间合计（周期）", ...totals.map((t, i) => `${t.wt} 天${i ? `（${wrapSigned(wrapPct(t.wt, base.wt))}）` : ""}`)],
+        ["等得最久的步骤", ...totals.map((t) => FLOW_STEPS[t.bottleneck])],
+        ["每年工时", ...totals.map((t) => `${wrapInt(t.yearHours)} 小时`)],
+        ["约合全职人数（假设）", ...totals.map((t) => t.fte.toFixed(0))],
+      ]),
+      ...FLOW_MODELS.slice(1).map((m, k) => {
+        const v = flowVerdict(totals[k + 1], base);
+        return para(strong(`${m.label} vs 现状：${v.head}`), text(`。${v.body}`));
+      }),
+    ];
+  },
+  LeverageLab() {
+    const rows = [
+      ["收入", (s) => wrapUsdK(s.rev)],
+      ["交付成本", (s) => wrapUsdK(s.cost)],
+      ["利润", (s) => wrapUsdK(s.profit)],
+      ["利润率", (s) => wrapPct1(s.margin)],
+      ["初级工时：研究起草 / 判断型", (s) => `${wrapInt(s.grunt)} / ${wrapInt(s.judgment)}`],
+    ];
+    const first = leverage(LEV_PRESETS[0].x);
+    return [
+      note("（网页版此处可以切换收费方式、拖动 Lilli 省下的时间、投回分析的比例和客户压价；一个示意项目，除「研究和综合时间 −30%」外都是假设：初级 2,000 小时、合伙人和项目经理 500 小时、工具费 $20k，固定费用 = 不用 Lilli 时的小时收入）"),
+      table(["情景", "不用 Lilli", ...LEV_PRESETS.map((p) => p.label)], rows.map(([label, f]) => [label, f(first.base), ...LEV_PRESETS.map((p) => f(leverage(p.x).now))])),
+      ...LEV_PRESETS.map((p) => {
+        const v = leverageVerdict(leverage(p.x));
+        return para(strong(p.label), text(`：${v.head}。${p.note}`));
+      }),
+    ];
+  },
+  ExamPlanner() {
+    return [
+      note("（网页版此处是按题型点选的速查器；下面是全部内容）"),
+      table(["题型", "题目信号", "框架", "答题顺序", "引用的案例", "常见丢分点"], EXAM_TYPES.map((t) => [
+        strong(`${t.label}（${t.module}）`),
+        t.signals,
+        t.framework,
+        t.steps.map((s, i) => `${i + 1}. ${s}`).join("；"),
+        t.cases.map(([c, why]) => `${c}：${why}`).join("；"),
+        t.pitfalls,
+      ])),
+      para(strong("英文开头模板")),
+      table(["题型", "Template"], EXAM_TYPES.map((t) => [t.label, t.template])),
     ];
   },
   HcmTcoLab() {
