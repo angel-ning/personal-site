@@ -1395,169 +1395,193 @@ Rexel 的经验：要比较、共享的东西统一，要贴近市场的放给�
 
 ### 10.12 🔴 讨论题详解：颠覆、引入和抵触、工作和组织 / Discussion Questions in Depth
 
-三道常见的讨论题，每题先中文、后英文。英文部分可以直接改写成考试答案。分析是我的解答，不是课堂答案；推断已标出。
+每一点先写一句中文，偏解释：为什么这么说、对应案例的哪里；下面一句英文，可以直接写进考试答案。分析是我的解答，不是课堂答案；推断已标出。  
+*Each point gives a Chinese explanation first, followed by an English sentence you can use directly in an exam answer.*
 
-| # | 中文题目                                  | English question                                                                             |
-| - | ------------------------------------- | -------------------------------------------------------------------------------------------- |
-| 1 | 像 Lilli 这样的生成式 AI 工具是颠覆性技术吗？如果是，对谁而言？ | Is a generative AI tool such as Lilli a disruptive technology? If so, to whom?               |
-| 2 | McKinsey 采取了哪些步骤把 Lilli 引入公司？怎样处理抵触？  | What steps did McKinsey take to bring Lilli into the firm, and how did it handle resistance? |
-| 3 | 生成式 AI 怎样改变工作的性质？组织结构怎样变化？            | How does GenAI change the nature of work? How does the organisational structure change?      |
+1. 像 Lilli 这样的生成式 AI 工具是颠覆性技术吗？如果是，对谁而言？  
+   *Is a generative AI tool such as Lilli a disruptive technology? If so, to whom?*
+2. McKinsey 采取了哪些步骤把 Lilli 引入公司？怎样处理抵触？  
+   *What steps did McKinsey take to bring Lilli into the firm, and how did it handle resistance?*
+3. 生成式 AI 怎样改变工作的性质？组织结构怎样变化？  
+   *How does GenAI change the nature of work? How does the organisational structure change?*
 
 #### 10.12.1 Lilli 是颠覆性技术吗？对谁？ / Is Lilli a Disruptive Technology, and to Whom?
 
-**中文**
+**结论 / Short answer**
 
-**结论**：**Lilli 本身对 McKinsey 是持续性创新**；**通用的生成式 AI 对咨询业的商业模式（金字塔 + 按人头和工时收费）有潜在的颠覆性**，但还没有颠覆最高层的战略判断。
+要分两层看：Lilli 这个工具本身是帮 McKinsey 把现有业务做得更好的「持续性创新」；真正有颠覆性的是外面那些通用的生成式 AI，它们威胁的是咨询公司靠初级顾问工时赚钱的商业模式。  
+*Lilli itself is a sustaining innovation for McKinsey, but general-purpose generative AI is potentially disruptive to the consulting business model built on the leveraged pyramid and billing for people's time.*
 
-**先用第 6 周 Christensen 的标准**：颠覆性技术 ① 在主流客户今天看重的指标上**更差**；② 在别的维度上**更好**（更便宜、更简单、更方便）；③ 从**低端或新市场**起步；④ **进步速度快于**主流客户需求的增长。
+最高层的战略判断和客户关系，目前还没有被替代。  
+*It has not yet disrupted top-level strategic judgment or client relationships.*
 
-- **Lilli → 持续性创新**：它让 McKinsey 更好地服务现有的最好客户：研究更快、公司知识用得更充分、材料质量更高。在位者采用持续性创新很快，所以 McKinsey 从演示到上线不到一年。
-- **通用 GenAI → 对咨询业是颠覆性的**：ChatGPT、Claude、Cursor 这类现成工具符合四个特征：在专有知识和判断上不如 McKinsey；但便宜、随时可用；从咨询工作的**低端**（桌面研究、综合、基准对比、幻灯片初稿）开始；进步极快（Exhibit 1：从几十年到几周）。案例里的证据：客户自己的战略团队已经在用这些工具，并开始问「我们到底需要顾问做什么」；2025 年 7 月公司内部开放通用大模型后，Lilli 在不需要公司知识的任务上使用量下降。
+**先用 Christensen 的四个标准（第 6 周）/ Christensen's test (Week 6)**
 
-| 对谁                     | 为什么                                                |
-| ---------------------- | -------------------------------------------------- |
-| **咨询公司的商业模式**          | 利润来自杠杆：大量按小时收费的初级顾问。GenAI 正好砍掉这些工时，而客户知道工作变便宜后会压价  |
-| **初级顾问**               | 被自动化的正是他们的任务（媒体：「传统上由初级员工做的」工作），以及他们学会这份工作的方式（学徒制） |
-| **McKinsey 原来的知识管理方式** | Lilli 取代了 KNOW 的关键词搜索和靠人脉找隐性知识：McKinsey 颠覆了自己的系统   |
-| **低端的研究和分析服务商**（推断）    | 基准、研究摘要、做幻灯片变得在内部就能便宜完成                            |
-| **还没有被颠覆**             | 董事会级的判断、客户关系、实施和变革领导                               |
-| **客户**                 | 是受益者：分析更便宜，对顾问的议价能力更强                              |
+1. 在主流客户今天最看重的指标上表现更差，所以一开始不被在位者重视。  
+   *It performs worse on what mainstream customers value today.*
+2. 但在别的维度上更好，比如更便宜、更简单、随时可用。  
+   *It is better on other dimensions, such as being cheaper, simpler or more convenient.*
+3. 它从低端或新市场切入，而不是正面去抢在位者最好的客户。  
+   *It enters through low-end or new markets.*
+4. 它进步的速度比主流客户需求增长的速度快，终有一天变得「够好」。  
+   *It improves faster than mainstream customers' needs grow.*
 
-**考试要点**：颠覆是**相对于商业模式**而言的，不是相对于技术。如果 McKinsey 对外卖 Lilli，等于**加速**自己低端工作被颠覆；Christensen 会说主动自我蚕食好过等客户的 AI 来吃，但前提是 McKinsey 要把价值和收费**往上移**：洞察、实施、结果。
+**为什么 Lilli 是持续性的 / Why Lilli is sustaining**
 
-**English**
+Lilli 服务的是 McKinsey 现有的最好客户，让研究更快、公司知识用得更全、材料质量更高，这正是在位者最擅长、也最愿意投资的那种创新。  
+*Lilli helps McKinsey serve its existing best customers better, with faster research, fuller use of the firm's knowledge and higher-quality work, which is exactly the kind of innovation incumbents adopt readily.*
 
-**Short answer:** Lilli itself is a **sustaining** innovation for McKinsey. Generative AI as a whole is **potentially disruptive to the consulting business model**, the leveraged pyramid and billing by people's time, although it has not yet disrupted top-level strategic advice.
+所以 McKinsey 从演示到上线不到一年，委员会在不知道成本的情况下就批准了。  
+*That is why McKinsey moved from demo to launch in under a year, with approval given before the cost was known.*
 
-**Christensen's test (Week 6).** A disruptive technology (1) performs *worse* on what mainstream customers value today; (2) is *better* on other dimensions, such as being cheaper, simpler or more convenient; (3) starts in low-end or new markets; and (4) improves faster than mainstream customers' needs grow.
+**为什么通用 GenAI 对咨询业是颠覆性的 / Why general GenAI is disruptive to consulting**
 
-- **Lilli is sustaining.** McKinsey built it to serve its existing best customers better: faster research, fuller use of the firm's own knowledge and higher-quality decks. Incumbents adopt sustaining innovations quickly, and McKinsey went from a demo to launch in under a year.
-- **General-purpose GenAI is disruptive to consultants.** Off-the-shelf tools such as ChatGPT, Claude and Cursor fit the pattern. They are worse than McKinsey on proprietary knowledge and judgment, but far cheaper and always available; they start at the low end of consulting work (desk research, synthesis, benchmarking and first-draft slides); and they improve very fast, as Exhibit 1's timeline shows, moving from decades to weeks between advances. The case gives evidence: clients' own strategy teams already use these tools and ask what exactly they need consultants for, and once McKinsey made general LLMs available in July 2025, Lilli usage fell for tasks that did not need the firm's knowledge.
+ChatGPT、Claude、Cursor 这类工具没有 McKinsey 的专有知识和判断，在主流客户眼里「不够好」，这对应第 1 个标准。  
+*Off-the-shelf tools such as ChatGPT, Claude and Cursor lack McKinsey's proprietary knowledge and judgment, so mainstream clients see them as inferior.*
 
-| To whom                                                     | Why                                                                                                                                                                     |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **The consulting business model**                           | Profit comes from leverage, with many juniors billed by the hour. GenAI cuts exactly those hours, and clients will push prices down once they know the work is cheaper. |
-| **Junior consultants**                                      | Their tasks are being automated, along with the way they learned the job.                                                                                               |
-| **McKinsey's old knowledge function**                       | Lilli replaced keyword search on KNOW and reliance on personal networks: McKinsey disrupted its own system.                                                             |
-| **Lower-tier research and analytics providers** (inference) | Benchmarking, research summaries and slide production become cheap to do in-house.                                                                                      |
-| **Not yet disrupted**                                       | Board-level judgment, client relationships, implementation and change leadership.                                                                                       |
-| **Clients**                                                 | They benefit: cheaper analysis and more bargaining power over consultants.                                                                                              |
+但它们便宜得多、随时可用，客户自己的战略团队就能直接用，这对应第 2 个标准。  
+*But they are far cheaper and available to clients' own strategy teams at any time.*
 
-**Exam point:** disruption is relative to a **business model**, not to a technology. Selling Lilli externally would accelerate the disruption of McKinsey's own low-end work. Christensen would argue that cannibalising yourself beats waiting for clients' AI to do it, provided the firm moves its value and its pricing up towards insight, implementation and outcomes.
+它们先吃掉的是咨询工作的低端：桌面研究、综合、基准对比、幻灯片初稿，这对应第 3 个标准。  
+*They start at the low end of consulting work: desk research, synthesis, benchmarking and first-draft slides.*
+
+Exhibit 1 显示 AI 进步的间隔从几十年缩短到几周，这对应第 4 个标准。  
+*They are improving extremely fast; Exhibit 1 shows the gap between advances shrinking from decades to weeks.*
+
+案例里已经能看到效果：客户开始问「我们到底需要顾问做什么」。  
+*The case already shows the effect: clients have begun to ask what exactly they need consultants for.*
+
+还有一个更直接的证据：2025 年 7 月公司内部开放通用大模型后，Lilli 在不需要公司知识的任务上使用量下降，说明通用能力已经不稀缺了。  
+*More directly, once McKinsey made general LLMs available in July 2025, Lilli usage fell for tasks that did not need the firm's knowledge, showing that generic capability is no longer scarce.*
+
+**对谁是颠覆性的 / To whom**
+
+1. 咨询公司的商业模式：利润来自大量按小时收费的初级顾问，GenAI 正好砍掉这些工时，客户知道之后还会压价。  
+   *The consulting business model, because profit comes from many juniors billed by the hour, and GenAI cuts exactly those hours while clients push prices down.*
+2. 初级顾问：被自动化的正是他们的工作，也是他们以前学会这份工作的方式（学徒制）。  
+   *Junior consultants, whose tasks are being automated along with the way they used to learn the job.*
+3. McKinsey 原来的知识管理方式：Lilli 取代了 KNOW 的关键词搜索和「靠人脉找隐性知识」，等于 McKinsey 颠覆了自己的系统。  
+   *McKinsey's old knowledge function, since Lilli replaced keyword search on KNOW and reliance on personal networks; the firm disrupted its own system.*
+4. 低端的研究和分析服务商（推断）：基准、研究摘要、做幻灯片在客户内部就能便宜地完成。  
+   *Lower-tier research and analytics providers (inference), as benchmarking, research summaries and slide production become cheap to do in-house.*
+
+客户不是受害者，而是受益者：分析更便宜，对顾问的议价能力更强。  
+*Clients are not disrupted but benefit, gaining cheaper analysis and more bargaining power over consultants.*
+
+**考试要点 / Exam point**
+
+颠覆是相对于商业模式说的，不是相对于技术本身：同一个 AI，对按工时收费的公司是威胁，对按结果收费的公司可能是机会。  
+*Disruption is relative to a business model, not to a technology.*
+
+如果 McKinsey 把 Lilli 卖给客户，等于加速自己的低端工作被替代。  
+*Selling Lilli externally would accelerate the disruption of McKinsey's own low-end work.*
+
+Christensen 会说，主动蚕食自己好过等客户的 AI 来吃，但前提是 McKinsey 把价值和收费往上移，走向洞察、实施和结果。  
+*Christensen would argue that cannibalising yourself beats waiting for clients' AI to do it, provided the firm moves its value and pricing up towards insight, implementation and outcomes.*
 
 #### 10.12.2 McKinsey 怎样引入 Lilli、怎样处理抵触？ / How McKinsey Brought Lilli In and Handled Resistance
 
-**中文**
+**引入的步骤 / Steps**
 
-**引入的步骤**：
+1. 起点是业务问题而不是技术：2022 年 10 月领导层请 Erik Roth 审查知识系统，因为知识散在 40 多个平台，内部连官网的内容都找不到。  
+   *McKinsey started from a business problem, not the technology: in October 2022 Erik Roth was asked to review knowledge systems spread across more than 40 platforms.*
+2. 找到高层支持者：Roth 本来不想做，是 Homayoun Hatami 说服了他，之后在最高层力挺这件事。  
+   *It secured a senior sponsor: Homayoun Hatami persuaded a reluctant Roth and championed the work at the top.*
+3. 组一个小的跨职能创始团队、各管一块：Roth 带队，Lakner 管产品，Mondlock 管工程，Hudelson 加入；目标只有两个词，获取和激活。  
+   *A small cross-functional founding team of Roth, Lakner, Mondlock and Hudelson built the prototype around two words, access and activation.*
+4. 用演示而不是备忘录说服委员会：先让合伙人亲眼看到效果，再把它定义成生死存亡的问题。  
+   *The team sold the vision with a live demo rather than a memo and framed the moment as existential: shape the technology or be shaped by it.*
+5. 先把信任做出来：答案锚定在内部文件上，附引用，加验证流程和护栏，尽量不出错。  
+   *It built for trust by grounding answers in internal documents (RAG), with citations, validation workflows and guardrails against hallucination.*
+6. 按用户的痛点设计功能：用旅程图找出大家最烦的环节，所以先做了提示库、做 PPT、会议准备。  
+   *It designed around user pain points found through journey maps, such as a prompt library, Lilli for PowerPoint and meeting preparation.*
+7. 发布隆重但姿态谦逊：在 Cambridge College 向约 3,500 名团队负责人做苹果式发布，但传达的是「我们也不确定会怎样，你们来一起塑造」。  
+   *It launched at Cambridge College to about 3,500 team leaders with an Apple-style demo but a humble message: you will help shape the future.*
+8. 分批开放：约三个月里每批 2,000–3,000 人，既保护系统稳定，又让人觉得稀缺、想要。  
+   *Access was rolled out in waves of 2,000–3,000 users over about three months, protecting stability and creating a sense of scarcity.*
+9. 培养推广者：alpha 小组最多 50 人负责快速反馈；beta 约 3,500 人自愿加入、界面上有徽章、不参与就会被移出。  
+   *An alpha group of up to 50 users and an opt-in beta group of about 3,500, marked by a visible badge, became internal champions.*
+10. 把变革管理做进产品，而且当成多年的事：产品内教程、安全的默认设置，再加一个专门的「采用和赋能」工作流。  
+    *Change management was built into the product and treated as a multi-year shift, with a dedicated adoption-and-enablement workstream led by Harry Schiff and Friederike Hoferer.*
+11. 外部大模型还没批准时，把 Lilli 定为公司授权的 GenAI 练习场，员工在里面熟悉 AI。  
+    *Lilli was positioned as the firm's authorised tool for learning GenAI while external LLMs were still being vetted.*
+12. 衡量并不断改：不只看多少人用，还看用得多深，据此给落后的业务线和地区补支持；界面至少大改了三次。  
+    *The team measured engagement as well as adoption through "RAGOps" dashboards, targeted lagging practices and regions, and went through at least three major UI iterations.*
 
-1. **从业务问题出发，不是从技术出发**：2022 年 10 月，领导层请 Erik Roth 审查知识系统。知识分散在 40 多个平台，内部连 McKinsey.com 的内容都找不到。
-2. **找到高层支持者**：Homayoun Hatami 说服了不情愿的 Roth，之后在公司最高层支持这项工作。
-3. **组建小型跨职能创始团队**：Roth、Lakner（产品）、Mondlock（工程）、Hudelson，围绕 *access* 和 *activation* 两个词。
-4. **用演示而不是备忘录推销愿景**：把这一刻定义为「生死存亡」：要么塑造技术，要么被它塑造。委员会在不知道成本和时间的情况下批准。
-5. **为信任而设计**：把答案锚定在内部文件上（RAG），加引用、验证流程和检索护栏，压低幻觉。
-6. **围绕用户痛点设计**：用户旅程图带来提示库（减少「提示焦虑」）、Lilli for PowerPoint、会议准备、Team Spaces。
-7. **隆重但谦逊的发布**：在 Cambridge College 向约 3,500 名团队负责人做苹果式发布，信息是「我们还不确切知道它会怎样影响我们，你们将帮助塑造未来」。
-8. **分批开放**：约三个月里每批 2,000–3,000 人，保护系统稳定，同时制造稀缺感。
-9. **培养推广者**：alpha 组最多 50 人做「主动学习循环」；beta 组约 3,500 人自愿加入、有可见徽章、不参与会被移出。
-10. **把变革管理做进产品**：产品内教程、安全默认；外加一个多年的「采用和赋能」工作流（12 个之一），由 Harry Schiff 和 Friederike Hoferer 领导。
-11. **定位为公司授权的 GenAI 培训工具**：外部大模型还在审查时，Lilli 是员工熟悉 GenAI 的合规入口。
-12. **衡量和迭代**：RAGOps 和仪表板追踪参与度而不只是用户数，有针对性地支持落后的业务线和地区；至少三次大的界面迭代。
+**抵触从哪里来、怎样处理 / Resistance and responses**
 
-**抵触来自哪里、怎样处理**：
+- 资深合伙人本来就怀疑，一次明显的错误答案就能让他们反感好几个月；所以团队把准确性放在第一位，同时让一些资深合伙人成为大家看得见的重度用户。  
+  *Sceptical senior partners, who could be put off for months by one wrong answer, were won over by accuracy first and by visible senior power users such as Roth.*
+- 有些员工看不出它和自己的工作有什么关系；所以用提示库、模板和针对真实痛点的功能，让第一次用就有收获。  
+  *Staff who could not see its relevance were given prompt templates and features aimed at real pain points.*
+- 员工担心被取代；领导一直把 Lilli 说成人的「超能力」，而不是判断的替代品。  
+  *Fear of replacement was addressed by framing Lilli as a "superpower" for people, not a substitute for judgment.*
+- 有人觉得是上面强加的；所以发布信息强调大家一起参与，beta 也是自愿加入。  
+  *The sense of top-down imposition was reduced by participatory messaging and an opt-in beta.*
+- 习惯的惯性；用徽章和分批开放制造好奇和稀缺，让同事之间互相带动。  
+  *Inertia was overcome through social proof and scarcity: badges, waves and peer curiosity.*
+- 领导担心大家过度依赖、产出变浅；所以把问题从「有没有用」改成「用得好不好」，强调 Lilli 是需要人监督的合作者。  
+  *Leaders' concern about over-reliance was handled by shifting the question from "are you using it?" to "are you using it well?"*
+- 风险和受监管行业的业务线担心数据和合规；这一点还没有解决，这些业务线仍然谨慎。  
+  *Data and compliance concerns in risk and regulated-industry practices remain unresolved.*
 
-| 抵触的来源                     | McKinsey 的做法                                                      |
-| ------------------------- | ----------------------------------------------------------------- |
-| 怀疑的资深合伙人：一次错误的答案就能让人反感几个月 | 准确性优先（引用、反幻觉）；一些资深合伙人成为看得见的重度用户（Lige Sun 故事里 Roth 用 Lilli 归纳五个主题） |
-| 员工看不出和自己工作的关系             | 提示库、模板、针对真实痛点的功能                                                  |
-| 担心被取代                     | 把 Lilli 定位为人的「超能力」，不是判断的替代品                                       |
-| 觉得是上面强加的                  | 参与式的信息（「你们来塑造未来」）、自愿加入的 beta                                      |
-| 惯性                        | 社会认同和稀缺感：徽章、分批、同事的好奇                                              |
-| 过度依赖、产出浅薄（领导对质量的担心）       | 问题从「有没有用」变成「用得好不好」（Aamer Baig 在会议开头的提问）；强调 Lilli 是需要人监督的合作者       |
-| 风险和受监管行业业务线的数据、合规顾虑       | **还没解决**，这些业务线仍然谨慎                                                |
+**评价 / Assessment**
 
-**评价**：McKinsey 靠的是**拉力而不是推力**：信任、易用、社会认同，没有强制。这很好地解决了「**愿不愿意试**」的抵触（92% 用过）。但根植于**激励和结构**的抵触还没解决：要不要强制、要不要写进绩效和晋升、受监管业务线的合规、收费方式。用 OTISLINE 的 Structure / Complexity / People / Process 来看，People 和 Process 做得好，**Structure 是没完成的部分**；用 Rexel 的「强制 vs 自然推动」来看，McKinsey 目前选择了自然推动。
+McKinsey 用的是「拉」而不是「推」：靠信任、好用和同事之间的影响，而不是强制。  
+*McKinsey relied on pull rather than push: trust, ease of use and social proof, with no mandate.*
 
-**English**
+这很好地解决了「愿不愿意试」的问题，所以 92% 的人都用过。  
+*This overcame resistance to trying Lilli, which is why 92% of colleagues have used it.*
 
-**Steps:**
+但来自激励和结构的抵触还在：要不要强制、要不要写进绩效和晋升、受监管的业务线怎样合规、收费方式怎样改。  
+*Resistance rooted in incentives and structure remains: mandates, evaluations and promotion, compliance in regulated practices, and pricing.*
 
-1. **Started from a business problem, not the technology.** In October 2022 leadership asked Erik Roth to review the firm's knowledge systems; knowledge was spread across more than 40 platforms, and consultants could not even find McKinsey.com content internally.
-2. **Secured a senior sponsor.** Homayoun Hatami persuaded a reluctant Roth and championed the work at the top of the firm.
-3. **Formed a small cross-functional founding team:** Roth, Lakner (product), Mondlock (engineering) and Hudelson, built around two words, *access* and *activation*.
-4. **Sold the vision with a demo, not a memo,** framing the moment as existential: shape the technology or be shaped by it. The council approved without knowing the cost or the timeline.
-5. **Built for trust:** answers grounded in internal documents (RAG), with citations, validation workflows and retrieval guardrails to limit hallucinations.
-6. **Designed around user pain points:** journey maps led to a prompt library (to reduce "prompt anxiety"), Lilli for PowerPoint, meeting preparation and Team Spaces.
-7. **Launched with a big but humble event:** an Apple-style unveiling to about 3,500 team leaders at Cambridge College, with the message that nobody yet knew exactly how it would affect the firm and that they would help shape the future.
-8. **Rolled out in phases:** waves of 2,000–3,000 users over about three months protected stability and created scarcity.
-9. **Cultivated champions:** an alpha group of up to 50 users fed "active learning loops"; a beta group of about 3,500 opted in, wore a visible badge and could be removed if they did not engage.
-10. **Built change management into the product,** with in-tool tutorials and safe defaults, plus a multi-year adoption-and-enablement workstream (one of 12) led by Harry Schiff and Friederike Hoferer.
-11. **Positioned Lilli as the firm's authorised GenAI training tool** while external LLMs were still being vetted.
-12. **Measured and iterated:** "RAGOps" and dashboards tracked engagement as well as user numbers and guided targeted support for lagging practices and regions; there were at least three major UI iterations.
-
-**Resistance and how it was handled:**
-
-| Source of resistance                                                           | Response                                                                                                                                                                   |
-| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sceptical senior partners: one wrong answer could put a partner off for months | Accuracy first (citations, anti-hallucination work); some senior partners became visible power users, as in the Lige Sun story                                             |
-| Staff who could not see how it applied to their work                           | Prompt library, templates and features aimed at real pain points                                                                                                           |
-| Fear of being replaced                                                         | Framing Lilli as a "superpower" for people, not a substitute for judgment                                                                                                  |
-| A sense of top-down imposition                                                 | Participatory messaging and an opt-in beta                                                                                                                                 |
-| Inertia                                                                        | Social proof and scarcity: badges, waves, peer curiosity                                                                                                                   |
-| Over-reliance and shallow work (leaders' concern about quality)                | Shifting the question from "are you using it?" to "are you using it well?" (Aamer Baig's meeting questions); presenting Lilli as a collaborator that needs human oversight |
-| Data and compliance concerns in risk and regulated-industry practices          | **Not yet resolved;** these practices remain cautious                                                                                                                      |
-
-**Assessment:** McKinsey relied on **pull, not push**: trust, ease of use and social proof, with no mandate. This overcame resistance to *trying* Lilli very well, since 92% have used it. Resistance rooted in **incentives and structure** remains open: whether to mandate use or build it into evaluations and promotion, compliance in regulated practices, and billing. In terms of the Structure / Complexity / People / Process framework, McKinsey handled People and Process well; Structure is the unfinished part.
+用 OTISLINE 的四个维度来看，People 和 Process 做得好，Structure 还没做完；用 Rexel 的话说，McKinsey 目前选的是自然推动而不是强制。  
+*In OTISLINE's terms, McKinsey handled People and Process well but Structure is unfinished; in Rexel's terms, it has so far chosen organic adoption over mandate.*
 
 #### 10.12.3 生成式 AI 怎样改变工作和组织结构？ / How GenAI Changes Work and Organisational Structure
 
-**中文**
+**工作性质的变化 / How the nature of work changes**
 
-**工作性质的变化**：
+- 时间从「找资料、排版、写初稿」转到「想清楚问题、分析、核对、和客户交流」，案例里项目的每个阶段都是这样。  
+  *Work shifts from searching, formatting and first drafts towards framing problems, analysis, validation and client interaction.*
+- 一个人能做的事大大增加：有位顾问一个周末就做出了以前一个团队要几周的交互式方案。  
+  *Output per person rises sharply: one consultant built an interactive proposal over a weekend that used to take a team weeks.*
+- 人从「作者」变成「编辑和把关人」，会检查 AI 的产出成了核心技能。  
+  *People move from author to editor and supervisor, so checking AI output becomes a core skill.*
+- 员工开始自己造工具：McKinsey 员工建了 2 万多个 agent，BMW 员工建了 1.2 万多个应用。  
+  *Employees build their own tools: more than 20,000 agents at McKinsey and more than 12,000 apps at BMW.*
+- 知识变得更平等：以前隐性知识要靠认识对的人，现在人人都能查到，资历带来的信息优势变小了（推断）。  
+  *Knowledge becomes more democratic, so seniority loses some of its information advantage (inference).*
+- 在 BMW，变化从单个任务扩展到整条流程：agent 跨系统跑完多步工作，人只处理例外和关键决策；租赁报价从几个人 30–45 分钟降到约半分钟。  
+  *At BMW the change extends from tasks to flows: agents run multi-step processes across systems while people handle exceptions and key decisions.*
+- 风险是技能退化：学徒以前靠做重活学会思考，而这些重活正在被自动化。  
+  *The risk is deskilling, because apprentices used to learn through the grunt work that is now automated.*
 
-- **从「做」转向「判断」**：时间从搜索、排版、初稿转向构建问题、分析、验证和客户互动（案例里项目周期的每个阶段都是这样）。
-- **每个人的产出大增**：一位顾问一个周末做出以前一个团队要几周的交互式方案。
-- **从作者变成编辑和监督者**：检查 AI 的产出成为核心技能，所以「用得好」比「用了」重要。
-- **员工自己造工具**：McKinsey 员工建了 2 万多个 agent，BMW 员工建了 1.2 万多个应用。
-- **知识更平等**：隐性知识不再依赖你认识谁，资历带来的信息优势变小（推断）。
-- **从任务转向流程（BMW）**：agent 跨系统执行多步流程，人处理例外和决策点，而不是手工传递工作。租赁报价原来要几个人 30–45 分钟，agent 约半分钟。
-- **风险是技能退化**：学徒以前靠做重活学习，而这些工作正在被自动化。
+**组织结构的变化 / How organisational structure changes**
 
-**组织结构的变化**：
+- 金字塔变形：每位合伙人带的初级顾问变少，团队形状按项目调整，领导层讲的是「最小可行组织」。有评论者把新形状叫作「钻石形」（➕ 课外）。  
+  *The pyramid changes shape, with fewer juniors per partner and team shapes that flex by engagement.*
+- 出现新角色：McKinsey 有 agent 构建者、提示架构师、验证专员；BMW 有流程设计师、agent 运营和监控岗位，就像车间引入机器人后出现了 PLC 维护工程师。  
+  *New roles appear, such as agent builders and validation specialists at McKinsey and process designers and agent operators at BMW.*
+- 管理者带的是「人 + agent」的混合团队。  
+  *Managers lead blended teams of people and agents.*
+- 审批和交接被删掉之后，协调层变少，责任从各职能部门转到端到端价值流的负责人身上。  
+  *As approvals and handoffs are removed, coordination layers shrink and ownership shifts from functional silos to end-to-end value streams.*
+- 治理要回答新问题：agent 的产出归谁、出错谁负责、绩效和晋升怎样计算 AI 带来的生产力、怎样留审计记录和人工接管。  
+  *Governance must answer new questions: who owns agent outputs, who is accountable for errors, and how evaluations and promotion reflect AI-enabled productivity.*
+- 两家公司都是「一个中央平台 + 各处自己搭用例」，这就是 Rexel 的逻辑：核心统一，细节放给各单位。  
+  *Both firms combine one governed central platform with locally built use cases, Rexel's logic of standardising the core and localising the details.*
+- 人才梯队要重新设计：做重活的初级顾问少了，未来的合伙人从哪里学？要学会和 AI 一起思考，就像 Lige Sun 的故事。  
+  *The talent pipeline must be redesigned so that juniors learn to think with AI, as the Lige Sun story shows.*
 
-- **金字塔变形**：每位合伙人带的初级顾问变少，团队形状按项目调整，领导层谈到「最小可行组织」。（➕ 课外：有评论者把新形状描述为「钻石形」：中间层多、底层少。）
-- **新角色**：McKinsey 的 agent 构建者、提示架构师、验证专员；BMW 的流程设计师、agent 运营、监控职能。就像车身车间：机器人取代焊工之后，出现了 PLC 维护工程师。
-- **人机混合团队**：管理者同时管人和 agent。
-- **协调层减少**：审批和交接被删掉后（BMW 2.0），责任从职能部门转向端到端的价值流负责人。
-- **新的治理问题**：谁拥有 agent 的产出、出错谁负责；绩效和晋升怎样反映 AI 带来的生产力；审计记录和人工接管。
-- **中央平台 + 本地使用**：两家都用一个受管控的平台，用例在各处本地搭建（Lilli 的 Team Spaces、BMW 的内部平台）。这就是 Rexel 的逻辑：核心统一，细节放给各单位。
-- **人才梯队要重新设计**：做重活的初级顾问变少，未来的合伙人在哪里学？初级顾问要学会**和 AI 一起思考**（Lige Sun 的故事）。
+**一句话 / In one line**
 
-**一句话**：GenAI 先改变**任务**；只有公司同时改变**结构**（角色、流程、治理、商业模式），价值才会出现。这就是「采用 ≠ 影响」，也是 BMW 和 McKinsey 两个案例的共同教训。
+GenAI 先改变的是任务；只有公司同时改变角色、流程、治理和商业模式，价值才会真正出现。  
+*GenAI changes tasks first, but value appears only when the firm also changes its roles, processes, governance and business model.*
 
-**English**
-
-**How the nature of work changes:**
-
-- **From doing to judging.** Time moves away from search, formatting and first drafts towards framing, analysis, validation and client interaction, at every stage of the engagement lifecycle described in the case.
-- **Much more output per person.** One consultant built an interactive proposal over a weekend that used to take a team weeks.
-- **From author to editor and supervisor.** Checking AI output becomes a core skill, which is why using the tool well matters more than using it at all.
-- **Workers build their own tools.** McKinsey staff built more than 20,000 agents; BMW staff built more than 12,000 apps.
-- **Knowledge becomes more democratic.** Tacit knowledge no longer depends on whom you know, so seniority loses some of its information advantage (inference).
-- **From tasks to flows (BMW).** Agents run multi-step processes across systems while people handle exceptions and decision points instead of passing work along by hand; a leasing quote fell from 30–45 minutes across several employees to about half a minute.
-- **The risk is deskilling.** Apprentices learned by doing the grunt work that is now being automated.
-
-**How organisational structure changes:**
-
-- **The pyramid changes shape.** There are fewer juniors per partner, team shapes flex by engagement, and leadership talks of "minimum viable organizations". Some commentators describe the new shape as a diamond (outside the case).
-- **New roles appear:** agent builders, prompt architects and validation specialists at McKinsey; process designers, agent operators and monitoring roles at BMW, much as robots in the body shop created PLC maintenance engineers.
-- **Blended human–AI teams.** Managers supervise people and agents together.
-- **Fewer coordination layers.** When approvals and handoffs are removed, as in BMW's Operating Model 2.0, ownership shifts from functional silos to end-to-end value streams.
-- **New governance questions:** who owns agent outputs and is accountable for errors, how evaluations and promotion reflect AI-enabled productivity, and how audit trails and human override work.
-- **A central platform with local use.** Both firms run one governed platform on which units build their own use cases (Lilli's Team Spaces, BMW's internal platform), Rexel's logic of standardising the core and letting units adapt the details.
-- **The talent pipeline must be redesigned.** With fewer juniors doing grunt work, the firm must decide where future partners will learn; juniors must learn to think *with* AI, as the Lige Sun story shows.
-
-**In one line:** GenAI changes the *tasks* first, but value appears only when the firm also changes its *structure*: roles, processes, governance and the business model. Adoption is not impact, which is the common lesson of the BMW and McKinsey cases.
+这就是「采用 ≠ 影响」，也是 BMW 和 McKinsey 两个案例共同的教训。  
+*Adoption is not impact, which is the common lesson of the BMW and McKinsey cases.*
 
 ---
 
