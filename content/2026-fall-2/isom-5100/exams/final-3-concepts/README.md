@@ -3,18 +3,18 @@ title:
   en: "Final Review · Concepts Explained, Lecture by Lecture (ISOM 5100)"
   zh: "期末总复习 · 概念全解析：每讲每个概念 + 相关案例（ISOM 5100）"
 summary:
-  en: "Every concept in the course, organised by lecture. Each concept gets its meaning, the key points to remember, the class cases that illustrate it and how, how to use it in an exam answer, and where it sits in the weekly notes and the slides. A concept index at the top and a case-to-concept index at the bottom let you look things up in both directions."
-  zh: "整门课的所有概念，按讲排列。每个概念写清：是什么、要点、相关的课上案例（以及案例怎样体现这个概念）、考试怎么用、在笔记和课件的哪里。开头有概念索引，最后有「案例 → 概念」反查表，两个方向都能查。"
+  en: "Every concept in the course, organised by lecture. Each concept gets its meaning, the key points to remember, the class cases that illustrate it and how, and how to use it in an exam answer. A concept index at the top and a case-to-concept index at the bottom let you look things up in both directions."
+  zh: "整门课的所有概念，按讲排列。每个概念写清：是什么、要点、相关的课上案例（以及案例怎样体现这个概念）、考试怎么用。开头有概念索引，最后有「案例 → 概念」反查表，两个方向都能查。"
 date: 2026-12-12
 tags: [FinalReview, Concepts, Frameworks, Cases]
 ---
 # ISOM 5100 期末 · 概念全解析
 
-**这一页按「概念」组织**：每一讲有哪些概念，每个概念是什么、要记住哪几点、哪个案例体现了它、考试怎么用、在哪里能找到原始内容。
+**这一页按「概念」组织**：每一讲有哪些概念，每个概念是什么、要记住哪几点、哪个案例体现了它、考试怎么用。
 
 > 和其他复习页的分工：[Cheat Sheet](../final-1-cheatsheet/) 按**题型**组织（看到题目怎么答、英文标准段落）；这一页按**概念**组织（每个知识点讲清楚、连到案例）；[短案例练习](../final-2-drills/) 用来动手写。
 >
-> 标记：🔴 必考核心 · 🟡 需要理解 · 🟢 了解即可；【课堂】= 老师课件（含案例讨论课件）的结论；【我】= 我的分析或推断。「在哪里」一栏的「W1 §4」指[第 1 周笔记](../../lectures/week-01/)第 4 节。
+> 标记：🔴 必考核心 · 🟡 需要理解 · 🟢 了解即可；【课堂】= 老师课件（含案例讨论课件）的结论；【我】= 我的分析或推断。
 
 ## 本页大纲
 
@@ -56,7 +56,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | ① 经理的四个角色：定方向（IT 和战略连起来、投多少、集中还是分散）· 定需求和取舍（服务水平、自建 / 购买 / 外包、可接受的风险）· 推动实施和变革（发起人、管理相关方、重新设计流程和激励）· 对结果负责（衡量价值、长期治理）。② 【课堂】实施中的问题是**组织的，不是技术的**；去想清楚这些问题**不是技术团队的工作**。③ 经理需要对技术有基本的把握，加上一套分析 IT 决策的方法 |
 | 相关案例  | **OTISLINE**：技术上很简单，实施却像「公司内部爆了一颗定时炸弹」（裁员、抵触、组织变扁，都没被预料到）· **Zara**：CEO 以前是 IT 经理，业务和 IT 说同一种语言                                                                                                        |
 | 考试怎么用 | 任何题的开头或结尾都可以用：*This is a business decision, not a technical one.*                                                                                                                                      |
-| 在哪里   | W1 §1、§3；*Information Strategy & Management.pdf* Slide 3；*Otis.pptx* Slides 7–8                                                                                                                        |
 
 ### 1.2 🟡 IT 的成本、风险和失败率
 
@@ -66,7 +65,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 全球每年 IT 支出约 **$5.5T**（2025）；约占企业资本支出 **30%**；**80%** 的 IT 项目被认为失败（Gartner 2023）；成功的 20% 能成为竞争优势（Coca-Cola、IKEA、FedEx）。成本高、投入收不回、风险高，像赌轮盘。课件结论：*We are not very good at managing IT*，失败主要是**管理**问题。「失败」= 超预算、延期、没带来预期价值或被放弃 |
 | 相关案例  | 失败例子：苏宁 + 家乐福、Nike、Revlon、McDonald's、DiDi（Slide 10）                                                                                                                                                                        |
 | 考试怎么用 | 论述题开头说明问题的重要性                                                                                                                                                                                                              |
-| 在哪里   | W1 §1；Slides 5–15                                                                                                                                                                                                          |
 
 ### 1.3 🔴 Structure / Complexity / People / Process（实施挑战四维框架）
 
@@ -76,7 +74,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | ① Structure 讲「组织**变了**什么」（决策权、汇报线、信息流、层级），People 讲「谁**因此**抵触、为什么」，不要混。② Complexity 不只是系统复杂，还要看**这家公司的技术基础**（Otis 以前几乎不用技术）。③ 最后要加对策：经理而不是 IT 部门处理这些问题               |
 | 相关案例  | **OTISLINE**（【课堂】Structure：层级压缩、更扁平；Complexity：Otis 不懂技术；People：重新培训、branch 抵触、裁员；Process：callback 集中派工和报告、信息流变成 top-down）· Rexel、Zimmer、BMW 的 People 维度            |
 | 考试怎么用 | 【课堂】*Otis.pptx* Slide 9 明说：期末会出类似 OTIS 的短案例，要求用这四维找实施挑战。四个小标题直接当答案结构                                                                                                |
-| 在哪里   | W1 §5；*Otis.pptx* Slides 4、9、11；Cheat Sheet Q1                                                                                                                      |
 
 ### 1.4 🔴 信息流向、透明度和信息不对称
 
@@ -86,7 +83,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 【课堂】Pre-OTISLINE：**不透明**、bottom-up，mid-level 不在现场、无法核实报告；Post：**透明**、top-down，数据不经过 branch。系统把「谁知道什么」改了，就改了权力                                                          |
 | 相关案例  | **OTISLINE**：超额报修自动上报（一个月 3 次以上 → district manager；90 天 8 次以上 → regional VP；严重 → 区域总裁）                                                                                 |
 | 考试怎么用 | 解释**为什么**透明会带来抵触：*Those who benefited from opacity will resist transparency.*                                                                                          |
-| 在哪里   | W1 §4.2–4.3                                                                                                                                                            |
 
 ### 1.5 🔴 谁受益、谁付出（变革阻力）
 
@@ -96,7 +92,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 先列相关方，再问每一方失去什么：控制权、信息、工作、自主、熟悉的流程。抵触的人不一定是「坏人」：好的 branch 也会被监视、也要承担转换成本                                                             |
 | 相关案例  | **OTISLINE**（【课堂】不喜欢的人：差的 branch、中层、好的 branch、部分客户）· **Rexel**（好处在集团、成本在国家 → 用条件换同意）· **BMW**（中层失去地盘、员工怕被替代）· **McKinsey**（资深合伙人的怀疑） |
 | 考试怎么用 | People 维度和治理题的核心句：*The benefits go to \[the group], while the costs fall on \[the countries].*                                       |
-| 在哪里   | W1 §4.4；W2 §8.5                                                                                                                      |
 
 ### 1.6 🔴 商业模式和 IT alignment
 
@@ -106,7 +101,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | Zara 的商业模式：速度、稀缺感、按需求生产（先少量试产，看订单再加或停），代替预测和广告。IT 支持它的方式：店长用 PDA 每周两次下单、每天上传销售数据。选读的结论：Zara 的模式**很大程度上因为**极简 IT 才成功 |
 | 相关案例  | **Zara**（IT 支出约收入 0.5%，美国零售业平均约 2%；IT 员工不到 0.5%，同行 2.4%）                                                            |
 | 考试怎么用 | 「要不要投资」题的第一步：先写商业模式，再写 IT 是否已经支持它                                                                                   |
-| 在哪里   | W1 §6.2–6.3；*ZARA.pptx*；选读 *Do You Have Too Much IT?*                                                               |
 
 ### 1.7 🔴 To IT or not to IT：Features ≠ value
 
@@ -116,7 +110,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | ① Zara 三条 takeaway：**Features ≠ value · Simple isn't bad · Standardization without ERP**。② 选读的五条原则：IT 辅助判断而不替代判断 · 计算机化要标准化、有针对性（**Occam's Law of IT：as many as you must, as few as you may**）· 技术项目从内部发起（inside-out，不看展会和媒体）· 以流程为中心 · 业务和 IT 全面对齐。③ 【课堂】业务运转良好时问：升级有**额外**价值吗？不升级的风险？能缓解吗？业务出问题时问：有没有 IT 解法？怎样在解决问题和抓机会之间排序？ |
 | 相关案例  | **Zara**（【课堂】什么都没改，业绩更好，但不能说是因果）· **LearnSphere**（业务出问题时的反面）· **CO7**（技术代替不了清楚的流程）                                                                                                                                                                                                                                             |
 | 考试怎么用 | 反驳「升级 / 买新系统」：*Features are not value; IT should be as much as you must and as little as you may.*                                                                                                                                                                                                                             |
-| 在哪里   | W1 §6.7、§7；*LearnSphere.pptx* Slide 21；Cheat Sheet Q2                                                                                                                                                                                                                                                                          |
 
 ### 1.8 🟡 应急计划（Contingency plan）
 
@@ -126,7 +119,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 建议后面加一句「如果……就……」，让「不升级」不等于「不管」                        |
 | 相关案例  | **Zara**：DOS 停止支持时怎么办，提前规划移植、囤备件、新店用新 POS             |
 | 考试怎么用 | 建议段的最后一句：*If \[risk], \[Company] can \[contingency].* |
-| 在哪里   | W1 §6.6、§7.2                                          |
 
 ### 1.9 🟡 企业软件和信息孤岛
 
@@ -136,7 +128,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 孤岛的后果：重复录入、数据不一致、没人看到全局。新的孤岛也会出现（Composable ERP 没有标准接口和统一数据定义时）                                      |
 | 相关案例  | **LearnSphere**（学员数据分散在 7 个系统）· **CO7**（Payworks、Odoo、Excel 之间没有接口）· **Rexel**（8 个 ATS + Excel）      |
 | 考试怎么用 | Process 维度、诊断题：*Data is split across \[N] systems, so no one sees the whole \[customer / employee].* |
-| 在哪里   | W1 §8.2；W4 §2.1                                                                                      |
 
 ### 1.10 🟡 CRM（客户关系管理）
 
@@ -146,7 +137,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 三个模块：Marketing（lead nurturing、lead scoring）· Sales（sales force automation、pipeline）· Service（降低 churn）。新趋势：agentic AI 在 CRM 里直接执行动作 |
 | 相关案例  | **LearnSphere**（供应商的功能清单：统一学员档案、参与提醒、顾问任务、校友活动、企业报表）                                                                                |
 | 考试怎么用 | 判断 CRM 能解决哪类问题：只有「跟进分散、看不到全貌」这类                                                                                                     |
-| 在哪里   | W1 §8.3–8.5；*Customer relationship management.pdf*                                                                                  |
 
 ### 1.11 🔴 CRM（和大系统）为什么失败
 
@@ -156,7 +146,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | **六个失败原因**：当成技术项目 · 用户不用（weak adoption）· 数据质量差 · 流程没有重新设计 · 没有高层负责人 · 期望不现实。**四个挑战**：Right scope（**从窄开始**）· Hype vs reality · Integration · Slow return |
 | 相关案例  | **LearnSphere**：六个原因几乎全中，所以【课堂】结论是现阶段不上 CRM                                                                                                             |
 | 考试怎么用 | 任何「买个系统解决问题」的题都可以套这六条                                                                                                                                   |
-| 在哪里   | W1 §8.6；Slides 19–20、26–28                                                                                                                              |
 
 ---
 
@@ -172,7 +161,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 电力类比：工厂以前自己发电，后来从电网买电；计算也从「自己买服务器」变成「向云买容量」 |
 | 相关案例  | **37signals**（反方向：把部分 workload 搬回自有硬件）      |
 | 考试怎么用 | 论述题的第一句定义                                   |
-| 在哪里   | W2 §2.1；*Cloud Computing.pptx* Slides 7–8   |
 
 ### 2.2 🔴 Elasticity（弹性）
 
@@ -182,7 +170,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 相关概念：Scalability（量变时跟得上，Uber）· Agility（做新事情不用先买设备，Brooks Brothers）。**需求波动越大，弹性越值钱；需求稳定，就是在为用不上的弹性付溢价** |
 | 相关案例  | **37signals**：HEY 上线 3 周 30 万人注册（预测 6 个月 3 万），云的弹性救了它；成熟后需求稳定，弹性的溢价就不划算了                               |
 | 考试怎么用 | 判断某个 workload 该不该上云的第一个问题：*How predictable is its demand?*                                             |
-| 在哪里   | W2 §2.2；Slides 9–10                                                                                    |
 
 ### 2.3 🟡 云的好处：Cost · Customization · Computing power
 
@@ -192,7 +179,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | **Cost**：capex → opex，前期不用大笔投资，按用量付费 · **Customization**：按需组合服务 · **Computing power**：能用到自己买不起的算力（例如 AI 训练） |
 | 相关案例  | **Cohere**（GPU 算力）· **CO7**（SaaS 不需要 IT 团队）                                                                 |
 | 考试怎么用 | 论述题列利弊                                                                                                      |
-| 在哪里   | W2 §2.3；Slides 11–12                                                                                        |
 
 ### 2.4 🔴 云的风险和 Shared responsibility
 
@@ -202,7 +188,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 风险：**loss of control** · **security**（**shared responsibility**：供应商保护平台，客户保护数据和配置）· **data location / sovereignty**（法规规定数据可以放在哪个国家）· **availability**（宕机）· **connectivity** · **vendor lock-in**（专有服务越用越多，越难走） |
 | 相关案例  | **37signals**（离开云后安全、备份、恢复都变成自己的事）· **Cohere**（受监管客户的合规要求）· **Cathay**（依赖平台）                                                                                                                                   |
 | 考试怎么用 | 风险段：逐条对应案例的事实                                                                                                                                                                                                  |
-| 在哪里   | W2 §2.4；Slide 13                                                                                                                                                                                               |
 
 ### 2.5 🔴 服务模型：IaaS / PaaS / SaaS
 
@@ -212,7 +197,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | **Moving up the stack trades control for speed**：越往上越快、越省心，但越不能改。SaaS **只能配置、不能改代码**。判断：这是差异化来源吗？我们有能力自己管吗？                        |
 | 相关案例  | **Rexel**（SmartRecruiters 是 SaaS，国家经理担心本地需求做不到）· **Method**（VONZU 是 SaaS，战略能力被锁在别人平台上）· **CO7**（Odoo Online 是 SaaS，Odoo.sh 是 PaaS） |
 | 考试怎么用 | 论述题「SaaS vs 自建」；Rexel 型题的 Complexity                                                                                               |
-| 在哪里   | W2 §3；Slides 15–19                                                                                                                 |
 
 ### 2.6 🔴 部署模型：Private / Public / Community / Hybrid
 
@@ -222,7 +206,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | **Public**：弹性、capex → opex、快；但控制少、数据驻留、宕机、lock-in，稳定需求长期贵。**Private**：控制、合规、性能可预测，稳定大规模时便宜；但自己投资运维、弹性有限。**Community**：同类机构分摊成本、满足行业合规；要共同治理。**Hybrid**：按 workload 放置、高峰溢出；最复杂。Flexera 2026：**73% 用 hybrid**。HKSAR 政府：敏感 → 自有私有云；中等 → 外包私有云；一般 → 公有云 |
 | 相关案例  | **37signals**（出云后变成 hybrid：应用自有、文件留在 S3）· **Cathay**（多云）                                                                                                                                                                                            |
 | 考试怎么用 | 【指南样题四】论述题。结论：*The real decision is per workload.*                                                                                                                                                                                                  |
-| 在哪里   | W2 §4；Slides 20–24；Cheat Sheet Q13                                                                                                                                                                                                                  |
 
 ### 2.7 🔴 Workload 和 Workload fit
 
@@ -232,7 +215,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 【课堂】二维图（需求可预测性 × 内部运维能力）：可预测 + 能运维 = **Ownership candidate** · 可预测 + 不能运维 = **Managed hosting** · 不可预测 + 能运维 = **Cloud for flexibility** · 不可预测 + 不能运维 = **Cloud for necessity**（典型早期创业公司）。**产品成熟后，合适的位置会变** |
 | 相关案例  | **37signals**（HEY 刚上线 → flexibility；Basecamp、HEY 现在、老应用 → ownership）· **Cohere**（训练放 GPU 云、受监管推理放大平台）                                                                                                        |
 | 考试怎么用 | 云题的核心结构：逐个 workload 归类                                                                                                                                                                                       |
-| 在哪里   | W2 §1、§7.3、§7.9；*37 Signals.pptx* Slides 5–6                                                                                                                                                                 |
 
 ### 2.8 🟡 选云供应商的十个因素
 
@@ -242,7 +224,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | Service offerings · Performance & reliability（SLA）· Security & compliance · **Cost & pricing model（TCO，不是标价）** · Scalability & flexibility · Support & service · Reputation & stability（供应商倒闭怎么办）· Geographic footprint（数据驻留）· Ecosystem & partners · **Exit strategy（数据和 workload 能不能带走）**。最容易被忽略：TCO 和退出 |
 | 相关案例  | **Cohere**（CoreWeave 的财务风险 = Reputation & stability）· **Method**（退出）                                                                                                                                                                                                                                       |
 | 考试怎么用 | 选供应商题的评估标准                                                                                                                                                                                                                                                                                                 |
-| 在哪里   | W2 §6.1；Slide 29                                                                                                                                                                                                                                                                                           |
 
 ### 2.9 🟡 定价模型
 
@@ -252,7 +233,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | **承诺越多越便宜，也越不能改主意**。Egress（数据传出费）是出云的隐藏成本                           |
 | 相关案例  | **37signals**（云承诺合同到期后才省下钱；S3 用到四年合同结束）· **Cohere**（take-or-pay）    |
 | 考试怎么用 | 成本段：说明承诺和灵活性的取舍                                                     |
-| 在哪里   | W2 §6.2；Slides 30、36                                                |
 
 ### 2.10 🔴 TCO（总拥有成本）和回本
 
@@ -262,7 +242,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 自有硬件要算：服务器（含备用容量）、迁移（含并行运行）、机房、电力、网络、支持、**运维人员**、备份和灾备。【课堂】**年度净节省 = 省掉的云费用 − 自有硬件运行成本 − 保留的云费用**；**回本期 = 一次性投入 ÷ 年度净节省**。人员成本常常是决定性变量    |
 | 相关案例  | **37signals**（示意：净节省 $1.55M/年，一次性 $850K，约 7 个月回本；实际云账单 $3.2M → $1.3M）· **CO7**（三年 TCO：小的许可费可能藏着大的换平台成本）· **LearnSphere**（回本从 2.7 年到永远不回本） |
 | 考试怎么用 | 任何「哪个便宜」的题：写出公式和假设                                                                                                                        |
-| 在哪里   | W2 §6.3、§7.4、§7.9；W4 §7.6、§7.11                                                                                                           |
 
 ### 2.11 🟡 市场集中和 Vendor lock-in
 
@@ -272,7 +251,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 买家议价能力弱、锁定风险高、一家宕机影响一片；好处是大供应商稳定。应对：设计时考虑可移植性（容器、开源）、签约时谈退出条款、multi-cloud / hybrid、用承诺换折扣、保留「真的可以走」的筹码 |
 | 相关案例  | **37signals**（能走本身就是筹码）· **Cathay**（vendor holdup）· **Method**                                         |
 | 考试怎么用 | 外包和云题的「留退路」段                                                                                           |
-| 在哪里   | W2 §6.4；Slide 32                                                                                       |
 
 ### 2.12 🟢 技术趋势
 
@@ -282,7 +260,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 专门化的供应商可以在某类 workload 上打败综合大云                                                                                                                                  |
 | 相关案例  | **Cohere**（CoreWeave 就是 neocloud）· **37signals**（容器化让出云更快）                                                                                                     |
 | 考试怎么用 | 背景知识                                                                                                                                                           |
-| 在哪里   | W2 §5；Slides 25–27                                                                                                                                             |
 
 ### 2.13 🔴 IT 治理（IT governance）
 
@@ -292,7 +269,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | **Centralized**：一致、可比、规模、安全；但离业务远、一刀切。**Decentralized**：贴近市场、快；但重复投资、孤岛、不可比。**Federated**：要比较、共享、整合、防护的集中；要贴近市场的下放。➕ Weill & Ross 五类 IT 决定：IT principles · architecture · infrastructure · business application needs · IT investment |
 | 相关案例  | **Rexel**（太分散：8 个 ATS；总部方案又走向太集中）· **NetDynamic**（全球模板 vs 本地）· **Cathay**（四层治理）                                                                                                                                                       |
 | 考试怎么用 | 【指南样题三】「IT governance and decision making」：问题（太分散 / 太集中）→ 谁决定什么 → 委员会 → 谁出钱 → 顺序                                                                                                                                                      |
-| 在哪里   | W2 §8.3；Cheat Sheet Q4                                                                                                                                                                                                                |
 
 ### 2.14 🔴 标准化 vs 本地自主（用条件换同意）
 
@@ -302,7 +278,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | **Global governance + local flexibility**：核心统一（平台、数据定义、集团报表、隐私）、细节本地配置（语言、招聘网站、法规步骤）。**Fit-gap analysis**：上线前对比本地需求和标准平台能做到什么。换同意的条件：中心出转换成本、本地代表进委员会、避开高峰、并行运行、先迁最弱的单位 |
 | 相关案例  | **Rexel**（先迁用 Excel 的国家，成熟国家后迁）· **NetDynamic**（会计科目全球对齐，3PL 本地接口）                                                                                                      |
 | 考试怎么用 | *Standardise what the group must see and compare; let units configure what they need to compete locally; fund the transition at the centre.*                            |
-| 在哪里   | W2 §8.4–8.7                                                                                                                                                             |
 
 ### 2.15 🔴 投资 IT 的四道关（Right problem / fix / return / time）
 
@@ -312,7 +287,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | **Right problem**：有真实、量化的问题吗？分开症状和原因。**Right fix**：原因是 IT 吗？非 IT 办法会不会更好？**Right return**：收益明显超过全部成本和风险吗？**Right time**：上一个系统稳定了吗？数据和人准备好了吗？还要记住：不能拿供应商的功能清单当目标；先修严重问题，再抓机会；让系统稳定下来再上下一个 |
 | 相关案例  | **LearnSphere**（PASS / UNPROVEN / UNCERTAIN / NOT YET → 现阶段不上 CRM）· **Zara**（Right return 不够）· **CO7**（Right fix：系统只能解决系统类问题）                                                            |
 | 考试怎么用 | 「要不要买系统」题的四段结构                                                                                                                                                                           |
-| 在哪里   | W2 §9.12；*LearnSphere.pptx* Slides 18–23；Cheat Sheet Q2                                                                                                                                  |
 
 ### 2.16 🟡 Business case 的陷阱
 
@@ -322,7 +296,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 收益假设来自供应商的其他客户；只算最好情况；不算内部人员和持续成本；用采用率代替业务结果。要做情景分析（最好 / 中间 / 最差）、给区间、说明假设                             |
 | 相关案例  | **LearnSphere**（中间情景回本约 21 年；只有最好情况 NPV 为正）· **Cohere**（run rate 不等于收入）                                |
 | 考试怎么用 | Right return 段：*The benefits rely on \[assumption]; in the middle scenario, payback takes \[N] years.* |
-| 在哪里   | W2 §9.6、§9.12                                                                                          |
 
 ---
 
@@ -338,7 +311,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 交出去的范围越来越大：项目 → 职能 → 流程。Best-of-breed 的挑战：整合、责任不清（互相推诿）、协调成本、安全边界变多、单项最优 ≠ 整体最优                                  |
 | 相关案例  | **Cathay**（1990 年代把 IT 当战略资源外包）· **Cohere**（多家供应商）                                                               |
 | 考试怎么用 | 背景；best-of-breed 挑战可用于多供应商题                                                                                      |
-| 在哪里   | W3 §2；*IT Outsourcing.pptx* Slide 4                                                                              |
 
 ### 3.2 🔴 ITO vs BPO
 
@@ -348,7 +320,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 交集：理赔处理、help desk。BPO 增长的原因：通信更快更可靠 + 公司想专注核心                                   |
 | 相关案例  | **Method**（Method 自己就是物流 BPO 服务商，同时又依赖 VONZU 这个 SaaS）                           |
 | 考试怎么用 | 分类题                                                                             |
-| 在哪里   | W3 §3；Slides 5–7                                                                |
 
 ### 3.3 🔴 IT 运营外包的三种模式
 
@@ -358,7 +329,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | **MSP**（设备是公司的，在本地，供应商远程管）· **Dedicated hosting**（设备是公司的，放在供应商机房，由其运维）· **Cloud**（设备是供应商的，按用量付费）。公司拥有和控制的越来越少 |
 | 相关案例  | **37signals**（自己运维，只租机房空间、电力和制冷 → 不是外包运营）· **Cathay**（数据中心交给 IBM）                                             |
 | 考试怎么用 | 分类题；说明控制权的变化                                                                                                  |
-| 在哪里   | W3 §4；Slide 8                                                                                                 |
 
 ### 3.4 🔴 Multi-sourcing 的三种模型
 
@@ -368,7 +338,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | **Mediated**：客户 → 总包 → 分包（ABN AMRO、GM、Shell）；省心、一张账单，但有管理费、被总包绑住。**Direct**：客户直接和多家签（BP、Chevron、Kodak）；控制最多，但协调全在自己、可能互相推诿。**Direct-overlapping**：多家范围重叠、持续竞争（Adidas）；压价、少依赖，但重复投入。核心问题：**协调工作和控制权放在谁那里** |
 | 相关案例  | **Cathay**（少数战略伙伴 vs 扩大生态）· **Cohere**（组合多家云）                                                                                                                                                             |
 | 考试怎么用 | 多供应商题的选项比较                                                                                                                                                                                                |
-| 在哪里   | W3 §5；Slide 10                                                                                                                                                                                            |
 
 ### 3.5 🔴 外包失败一：管太少，交出了决策权
 
@@ -378,7 +347,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 外包前先盘点和清理；留下有权拍板的人；合同写清谁决定什么。**可以外包工作，不能外包决策权**                                                   |
 | 相关案例  | **美国海军 / EDS**：US$4B 合同、35 万用户；EDS 要整合、替换或淘汰 1 万多个遗留应用，但**没人能告诉它哪些可以淘汰**（11 个做标签的应用，没人能决定去掉 10 个） |
 | 考试怎么用 | *A firm can outsource work, but not decision authority.*                                          |
-| 在哪里   | W3 §6.1；Slide 11                                                                                  |
 
 ### 3.6 🔴 外包失败二：管太多，规定了做法
 
@@ -388,7 +356,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 合同约定结果，方法交给专业的人；供应商的员工也是交易的一部分（他们不愿做、会走）                                               |
 | 相关案例  | **Martinair / TCS**：大型机 → client-server；客户坚持用 IBM 的开发工具，工具 bug 多、市场上没人用，TCS 员工不愿做、频繁流失 |
 | 考试怎么用 | 和 3.5 合起来：**留住决策权，放手做法**                                                               |
-| 在哪里   | W3 §6.2；Slide 12                                                                       |
 
 ### 3.7 🔴 战略能力放在别人的平台上
 
@@ -398,7 +365,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 换一家供应商，结构不变；要拿回的是**接口和数据**，例如在客户和 SaaS 之间加一个**中间层（integration layer）**，让 SaaS 变成可以替换的引擎；代码和数据归自己，API 写进合同 |
 | 相关案例  | **Method**：新客户集成排队约 2 周、集成费自己出但资产留在 VONZU、客户入口也是 VONZU 的 →【我】先建中间层（14–16 周、€43k–79k），再决定换不换               |
 | 考试怎么用 | SaaS 依赖题：*Switching vendors changes nothing; take back the interface and keep the right to leave.*        |
-| 在哪里   | W3 §7                                                                                                     |
 
 ### 3.8 🟡 专业供应商 vs 大平台（按 workload 组合）
 
@@ -408,7 +374,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 按 workload 分配；给高风险供应商设上限和退出条款（容量、交付日期、数据删除）；技术栈保持可迁移（容器）。组合多出来的成本 = 保险费                                 |
 | 相关案例  | **Cohere**：训练放 CoreWeave，企业推理和受监管部署放成熟平台                                                                |
 | 考试怎么用 | *Buy speed from a specialist and trust from established platforms, but keep the ability to leave both.* |
-| 在哪里   | W3 §8                                                                                                   |
 
 ### 3.9 🔴 外包决策六步（【我】综合整理）
 
@@ -418,7 +383,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | ① 战略价值（差异化还是通用？）② 依赖关系（谁掌握客户、数据、接口、技能？）③ 全成本（转换、协调、运行、退出）④ 供应商处境（财务、容量、员工、我们对它重不重要）⑤ 留下什么（决策权、架构、管理供应商的能力、数据）⑥ 退路（退出条款、数据归属、可移植性） |
 | 相关案例  | 海军、Martinair、Method、Cohere、Cathay                                                                                                 |
 | 考试怎么用 | 外包题按这六步选三四步写                                                                                                                      |
-| 在哪里   | W3 §10；Cheat Sheet Q6                                                                                                             |
 
 ---
 
@@ -434,7 +398,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | ERP 改的是**全公司的流程**（权力、岗位、习惯）；一个数据错误会传到下游；决策交给顾问；项目太大，坏消息上不来                                                                                            |
 | 相关案例  | **FoxMeyer**（$5B 药品分销，1993 年上 SAP，三年后破产）· **BCC**（$48M → $114M）· **Hershey**（股价当天跌 8%）· **Revlon**（$64M）· MillerCoors 起诉 HCL 索赔 $100M · 成功：**Levi's** |
 | 考试怎么用 | ERP 题第一句：*ERP failures are management failures, not software failures.*                                                                               |
-| 在哪里   | W4 §1、§6；*Enterprise Resource Planning.pptx* Slides 2–9、34–39                                                                                         |
 
 ### 4.2 🟡 ERP 是什么、有哪些模块
 
@@ -444,7 +407,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 演变：MRP I（物料）→ MRP II（加产能和成本）→ ERP（一个共享数据库）→ Extended ERP（上网）→ Cloud ERP → Composable。市场分散：Oracle 6.7%、SAP 6.6%，其他约 69% → 要看供应商的 viability |
 | 相关案例  | **CO7**（Odoo 是 ERP，HR 是一个模块）· **NetDynamic**（NetSuite）                                                                                    |
 | 考试怎么用 | 背景                                                                                                                                        |
-| 在哪里   | W4 §1.2、§2、§4.2                                                                                                                           |
 
 ### 4.3 🟡 Order-to-Cash 和 Procure-to-Pay
 
@@ -454,7 +416,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 一个环节的数据错误会让整条流程停摆                                                                                       |
 | 相关案例  | **Hershey**（库存位置没数据 → 系统看不到货 → 虚假缺货）· **Zimmer**（寄售库存出错 → 手术用的植入物没到）· ERP 里的 agentic 信用冻结代理（O2C 停在信用额度） |
 | 考试怎么用 | 解释为什么一个数据问题会变成销售损失                                                                                      |
-| 在哪里   | W4 §3；Slides 14–15                                                                                      |
 
 ### 4.4 🔴 一家买齐 vs 混搭；Composable；Clean core
 
@@ -464,7 +425,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 混搭和 composable 都需要**强的整合能力**和**统一的数据定义**，否则就是新一代孤岛                                                                                                                                    |
 | 相关案例  | **Levi's**（clean core）· **CO7**（没有 IT 团队，混搭风险高）· **Method**（中间层）                                                                                                                      |
 | 考试怎么用 | 选型题：*Integration beats feature lists.*                                                                                                                                                |
-| 在哪里   | W4 §4.1–4.4；Slides 16–19                                                                                                                                                              |
 
 ### 4.5 🟢 ERP 的部署和 AI
 
@@ -474,7 +434,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 问的是同一件事：**哪些决策可以交给机器，哪些必须留给人**；按风险分级授权，责任仍在批准规则的经理                                                                                                                                   |
 | 相关案例  | **BMW**（agent 执行）· **McKinsey**（验证和护栏）                                                                                                                                               |
 | 考试怎么用 | AI 治理题                                                                                                                                                                               |
-| 在哪里   | W4 §4.3–4.5；Slides 18–22                                                                                                                                                             |
 
 ### 4.6 🔴 经理的四个 ERP 决策
 
@@ -484,7 +443,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | **I：别让顾问告诉你需要什么**（利益冲突、不懂你的业务、责任在你、你失去学习的机会）。II：业务部门决定参数。III：改得越多，长期成本越高。IV：业务 + IT 混合团队；尽早暴露问题；要求顾问派最好的人；顾问只补你缺的技能 |
 | 相关案例  | **BCC**（依赖 Oracle 和顾问，没培养内部专家）· **CO7**（报价都来自 Odoo 合作伙伴）· **Levi's**（内部主导）                                          |
 | 考试怎么用 | ERP 实施题的结构                                                                                                          |
-| 在哪里   | W4 §5；Slides 24–33                                                                                                  |
 
 ### 4.7 🟡 供应商评估（Gartner 模型）
 
@@ -494,7 +452,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 选供应商是**结构化的取舍，不是比功能清单**；层级不完整，要按自己的优先级调整权重                                   |
 | 相关案例  | **CO7**（四个方案按六项比较）· **Cohere**（CoreWeave 的 viability）                        |
 | 考试怎么用 | 选供应商题的标准                                                                     |
-| 在哪里   | W4 §5.2；Slides 26–28                                                         |
 
 ### 4.8 🔴 配置、增强、修改（改流程还是改软件）
 
@@ -504,7 +461,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 通用流程（财务、工资、采购）→ **改流程去适应软件**；只有**差异化**流程才考虑改软件。定制调查：不定制 7% + 12%、适度 45%、**大量 21%**                                                   |
 | 相关案例  | **BCC**（过度定制）· **Levi's**（clean core）· **Rexel**（SaaS 只能配置）                                                                          |
 | 考试怎么用 | *Change standard processes to fit the software; customise only what differentiates.*                                                 |
-| 在哪里   | W4 §5.3–5.4；Slides 29–32                                                                                                             |
 
 ### 4.9 🔴 变革管理
 
@@ -514,7 +470,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 只有约 **30.5%** 的 ERP 项目高度重视变革管理（中等 61.8%，很少 7.6%）           |
 | 相关案例  | **BCC**（变革管理次要）· **Zimmer**（培训只记出勤）· **McKinsey**（采用是变革管理） |
 | 考试怎么用 | People 维度和「为什么失败」                                          |
-| 在哪里   | W4 §6.5；Slide 39                                           |
 
 ### 4.10 🔴 实施方式：Big bang vs Phased
 
@@ -524,7 +479,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 调查：Hybrid 36.6% · 按模块 22.1% · Big bang 18.3% · 按业务单元 13.7% · 按地点 9.2%；八成以上不是一次全上。Big bang + 旺季 + 压缩时间表 = 高风险                                   |
 | 相关案例  | **Hershey**（4 年压到 2.5 年、万圣节前、big bang）· **Revlon**（收购后合并、big bang）· **Levi's**（2019 年起按市场）· **Zimmer**（北美 7 月 4 日一次上线）· **NetDynamic**（【我】分两步） |
 | 考试怎么用 | *Phase the rollout by risk: standard processes first, locally different and integration-heavy ones later.*                                     |
-| 在哪里   | W4 §6.2–6.6；Slide 43                                                                                                                           |
 
 ### 4.11 🔴 选系统之前：先把问题分类
 
@@ -534,7 +488,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 只有系统类问题能靠系统解决。**技术代替不了清楚的流程**：流程没定义，就没有 KPI，HCM 也没用。公司小时好用的系统，长大后可能不再适合。要问**员工主记录放在哪里**（one source of truth） |
 | 相关案例  | **CO7**（系统：数据散、重复录入；流程：没有培训计划和 KPI；人：一个 HR 管两个厂；文化：被收购工厂抵触）· **LearnSphere**（同样的逻辑：CRM 只解决一种原因）              |
 | 考试怎么用 | 选方案题第一段                                                                                                      |
-| 在哪里   | W4 §7.4、§7.11；*CO7 Technologies.pptx* Slides 3–5、10–11                                                       |
 
 ### 4.12 🔴 Build vs Buy 和加权打分
 
@@ -544,7 +497,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 只有现成软件不合适、自建能带来差异化或控制、**而且有内部能力**时才自建。加权打分：先定权重（合计 100%），每个方案 1–5 分；**把权重写出来**，并说明权重变了结论会不会变                      |
 | 相关案例  | **CO7**（三年 TCO：① 66,975 · ② 63,146 · ③ 76,604 · ④ 82,744；【课堂】示意打分 ① Odoo HR 4.10 最高，在三种权重下都第一）· **Method**（自建中间层） |
 | 考试怎么用 | 选方案题的比较和建议                                                                                                        |
-| 在哪里   | W4 §7.6–7.8、§7.11；*CO7 Technologies.pptx* Slides 6–8、17；Cheat Sheet Q3                                            |
 
 ### 4.13 🔴 Smartsourcing（战略外包）和 Vendor holdup
 
@@ -554,7 +506,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 好处：伙伴懂业务、学习成本低、转换风险小、责任简单、可靠伙伴要保护声誉。【课堂】问题：其他供应商不愿投标（benchmarking 失灵）、没有价格压力、Cathay 看不清自己的内部成本。【课堂】**两阶段**：Phase 1 重可靠（付给战略伙伴的溢价可以接受）→ Phase 2 运营稳定后逐步引入竞争，避免 vendor holdup，但供应商数量要少 |
 | 相关案例  | **Cathay**（IBM 条件：收费比内部低 10–15%、服务不低于内部、接收所有数据中心员工；2002 年结束、改为竞争招标；2024 年 400 个应用 98% 上云）· **海军**（反面：交出决策权）                                                                          |
 | 考试怎么用 | 「少数伙伴还是扩大供应商」：*Reliability first, competition second; keep the number of vendors small.*                                                                                             |
-| 在哪里   | W4 §8、§8.8；*Cathay Smartsourcing.pptx*；Cheat Sheet Q6                                                                                                                                |
 
 ---
 
@@ -570,7 +521,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 失败主要在管理：范围、估算、变更、监控                                                                                |
 | 相关案例  | **Revlon**：2016 年以 $870M 收购 Elizabeth Arden，两套 ERP 合并；2018 年 2 月工厂上线后订单、库存、发货出错，损失 $64M，股价单日跌 6.9% |
 | 考试怎么用 | 论述题开头                                                                                              |
-| 在哪里   | W5 §1；*Managing IT Projects.pptx* Slides 2–4                                                       |
 
 ### 5.2 🔴 项目三阶段
 
@@ -580,7 +530,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 「重来会怎么做」按阶段写最清楚                                                                                                   |
 | 相关案例  | **HRBPS**                                                                                                         |
 | 考试怎么用 | 【指南样题二】的结构                                                                                                        |
-| 在哪里   | W5 §2；Slides 5、6、15                                                                                               |
 
 ### 5.3 🔴 Scope 和 Scope creep
 
@@ -590,7 +539,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 原因：软件看不见（看到 demo 才知道想要什么）· 改代码看起来便宜 · 环境在变 · 利益相关方多 · gold plating · **没有正式的变更控制**。控制：范围说明书（写清**不做什么**）+ WBS + 签字；变更走 ICCP；好主意放下一期 |
 | 相关案例  | **HRBPS**（22 个增强请求，MVP 只完成 40%）                                                                                                    |
 | 考试怎么用 | 诊断段                                                                                                                                |
-| 在哪里   | W5 §3；Slide 7                                                                                                                      |
 
 ### 5.4 🔴 WBS（Work Breakdown Structure）
 
@@ -600,7 +548,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 没拆清楚的工作估不准；看不见的工作（迁移、测试、培训）最容易漏 |
 | 相关案例  | **HRBPS**                       |
 | 考试怎么用 | Planning 段                      |
-| 在哪里   | W5 §2–3                         |
 
 ### 5.5 🔴 估算三法
 
@@ -610,7 +557,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 难点：需求变、每个项目不同、生产率差异、看不见的工作、乐观偏差、人和月不能互换（Brooks 定律：给延误的项目加人只会更晚）。**用两三种方法互相印证，给区间 + contingency**                                                                                                          |
 | 相关案例  | **HRBPS**（原预算本来就不足）                                                                                                                                                                                       |
 | 考试怎么用 | Estimating 段                                                                                                                                                                                              |
-| 在哪里   | W5 §4；Slides 8–14                                                                                                                                                                                         |
 
 ### 5.6 🔴 ICCP（Integrative Change Control Process）
 
@@ -620,7 +566,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 流程：**Initiator**（提 RFC）→ **Screener**（项目经理：完整吗？定优先级 E / H / M / L 和类别 Major / Significant / Minor / Operational，更新日志）→ **CAB**（有权限吗？没有就上报；批准吗？）→ **Owner**（执行）。**RFC** 写：改什么、为什么、不改会怎样、对范围 / 进度 / 成本 / 质量 / 风险 / 人员的影响 |
 | 相关案例  | **HRBPS**（没有 ICCP，没人能说不）· **NetDynamic**（关键用户 + RFC）                                                                                                                                                                   |
 | 考试怎么用 | Change control 段                                                                                                                                                                                                       |
-| 在哪里   | W5 §5.1–5.2；Slides 16–18                                                                                                                                                                                               |
 
 ### 5.7 🔴 CAB 和授权
 
@@ -630,7 +575,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 好处：控制蔓延、决策透明有记录、看整体影响、用户有正式渠道、「说不」交给有权的人。坏处：官僚、慢、占时间、可能扼杀好想法、和敏捷有张力。平衡：**按影响分级授权**（小改动项目经理批，重大的上报发起人） |
 | 相关案例  | **HRBPS**（CEO 或指定人主持、HR 用户代表参加）                                                                       |
 | 考试怎么用 | 「谁有权说不」                                                                                               |
-| 在哪里   | W5 §5.3；Slide 19                                                                                      |
 
 ### 5.8 🔴 用户参与 vs 变更控制
 
@@ -640,7 +584,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 让用户通过 CAB 参与决定「这一期还是下一期」，而不是把每个请求直接塞进范围；反过来，冻结一切、不让用户参与同样错。要的是**有边界的参与** |
 | 相关案例  | **HRBPS**（项目经理最大的长处：懂用户、愿意听，正是项目失控的原因；首席分析师的警告被当成牢骚）                     |
 | 考试怎么用 | *User involvement must be channelled through change control.*            |
-| 在哪里   | W5 §6；Cheat Sheet Q7                                                     |
 
 ### 5.9 🟡 全球模板 vs 本地差异；按风险分阶段上线
 
@@ -650,7 +593,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 先分清标准和差异；锁定范围；按风险决定上线方式（标准流程先上，本地差异大、接口多的后上）；尽早测外部接口；数据迁移是业务决策；对话渠道（关键用户）和培训都要，用 RFC 接住用户的意见 |
 | 相关案例  | **NetDynamic × SodaStream Canada**（会计科目全球对齐、B2B 三级审批、3PL 每 15 分钟同步、危险品和气瓶回收）· **Rexel**      |
 | 考试怎么用 | ERP 上线方式题                                                                                    |
-| 在哪里   | W5 §7                                                                                        |
 
 ### 5.10 🟡 勒索软件：付不付、要不要透明、靠准备还是应变
 
@@ -660,7 +602,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 【我】一般不付：付了也要重建、钥匙不一定有效、会被再攻击、资助犯罪 / 违反制裁；能不能不付取决于**事先**有没有离线备份、手工流程、保险和外援。透明对 Hydro 对，但个人数据泄露、攻击还在进行、国家安全、公司付了钱、没有恢复能力时要调整程度 |
 | 相关案例  | **Norsk Hydro**（2019 年 LockerGoga；拒付、彻底透明、转手工生产；损失超过 $50M，「黄金标准」）                                                            |
 | 考试怎么用 | 安全事件题                                                                                                                        |
-| 在哪里   | W5 §8；*5 - Northmen vs Pirates.pdf*；Cheat Sheet Q10                                                                          |
 
 ---
 
@@ -676,7 +617,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 攻击便宜：RaaS、偷来的凭证、GenAI 钓鱼、自动扫描、加密货币收款。防守贵：攻击面扩大、漏洞增长快于修补、人才少、合规成本。**防守要处处守住，攻击者只要一个入口** → 不追求全挡，追求单次损失有上限、能快速发现和恢复 |
 | 相关案例  | **Ticketmaster**（$500k 卖 1.3 TB，5.6 亿人：低摩擦变现）· **DDoS 勒索邮件**（15 BTC，每晚一天加 15）                                     |
 | 考试怎么用 | 安全题背景段                                                                                                            |
-| 在哪里   | W6 §1、§3.3；*IT Security Presentation.pptx* Slides 2–4、15                                                          |
 
 ### 6.2 🔴 漏洞的四个位置
 
@@ -686,7 +626,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 最常见的入口是人（社会工程、凭证）和没打的补丁                                                                                                           |
 | 相关案例  | **Mailchimp**（社会工程；泄露名字、邮箱和「哪些品牌在用」→ 定制钓鱼的原料）· **Equifax**（服务器漏洞）· **Zero-day**（2023 年 100 个纪录，48% 针对企业技术）                        |
 | 考试怎么用 | 「风险在哪」                                                                                                                            |
-| 在哪里   | W6 §2、§3.1；Slides 5–13                                                                                                            |
 
 ### 6.3 🔴 安全是治理责任
 
@@ -696,7 +635,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | GDPR **72 小时**通知；美国 SEC 4 个工作日；香港 Cap. 653（2026 年 1 月 1 日起）关键基础设施严重事件 **12 小时**、其他 **48 小时**，罚款最高 HK$5M。**检测速度就是合规**；「不知道」不免责，有记录的决定才算；**供应商的泄露就是你的披露** |
 | 相关案例  | **Equifax**（CSO、CIO、CEO 离职；70 起集体诉讼）· **Mailchimp**（要通知客户）                                                                                              |
 | 考试怎么用 | 「董事会该做什么」                                                                                                                                               |
-| 在哪里   | W6 §3.4；Slide 16                                                                                                                                        |
 
 ### 6.4 🔴 保护技术和 Zero Trust
 
@@ -706,7 +644,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | **Zero Trust**（NIST 800-207）：没有「内部」；每次验证身份和设备；**最小权限 + 最短时间**；网络分段；**假设已经被入侵**。是运营模式的改变，不是买一个产品 |
 | 相关案例  | **Zero-day**（补丁不够，要 Zero Trust 和行为检测）· **Hydro**（黑客潜伏几个月没被发现）                                   |
 | 考试怎么用 | 保护方案段                                                                                           |
-| 在哪里   | W6 §4.1–4.2；Slides 17–18                                                                        |
 
 ### 6.5 🟡 AI 是双刃剑
 
@@ -716,7 +653,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 防守：发现异常、告警分流、排修补优先级、加快响应。攻击：任何语言的完美钓鱼、**deepfake** 声音视频批准付款、用泄露数据定制诈骗、攻击你的 AI 工具。对策靠流程：大额付款回拨确认（out-of-band）、双人批准、「紧急、保密」的请求要放慢 |
 | 相关案例  | **DDoS 邮件**（制造时间压力）                                                                                                             |
 | 考试怎么用 | 新型风险题                                                                                                                           |
-| 在哪里   | W6 §4.3；Slide 19                                                                                                                |
 
 ### 6.6 🔴 四个行动领域
 
@@ -726,7 +662,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 不只是预防：还要发现、修复、评估（Chambers：公司只有两种，被黑了的和不知道自己被黑了的）      |
 | 相关案例  | **Equifax**（检测太慢）· **Hydro**                          |
 | 考试怎么用 | 安全方案的结构                                               |
-| 在哪里   | W6 §4.5；Slide 23                                      |
 
 ### 6.7 🔴 ALE / ROSI（给风险算个数）
 
@@ -736,7 +671,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 课件例子：SLE = $400k/天 × 5 天 + $0.5M = $2.5M；ARO = 0.2；ALE = $500k/年；方案 $180k/年 → ROSI ≈ 178%（只挡一半 → 约 39%）。数字是估计：用区间、每年重看、**写明假设能避免多少** |
 | 相关案例  | **Hydro**（损失超过 $50M）                                                                                                                 |
 | 考试怎么用 | 安全投资题的计算段                                                                                                                            |
-| 在哪里   | W6 §4.6；Slide 24                                                                                                                     |
 
 ### 6.8 🔴 成熟度阶梯（按顺序建设）
 
@@ -746,7 +680,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | **基础没做好，高级工具没用**；预算先补最低那一级                                                                              |
 | 相关案例  | **Equifax**（有补丁不打 = 第一级没做好）· **Hydro**（备份让它能拒付）                                                         |
 | 考试怎么用 | 「预算先花在哪」                                                                                                |
-| 在哪里   | W6 §4.7；Slide 25                                                                                        |
 
 ### 6.9 🔴 事件响应（Incident response）
 
@@ -756,7 +689,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 指定一个负责人；记录每个决定；用系统外的渠道沟通（out-of-band）；事先定好赎金立场；桌面演练                                          |
 | 相关案例  | **Hydro**（技术员按规程立刻断网；凌晨就决定不付）· **Equifax**（没演练：网站挤爆、条款引起反感）· **DDoS 邮件**（不付、不回复、交给安全团队和 ISP） |
 | 考试怎么用 | 「出了事怎么办」                                                                                     |
-| 在哪里   | W6 §4.8；Slide 26                                                                             |
 
 ### 6.10 🟡 管理者在安全中的角色
 
@@ -766,7 +698,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | **先有业务，再谈安全**；事件、审计和新法规的教训送回第 2 步                                                    |
 | 相关案例  | **Equifax**（问责到最高层）                                                                  |
 | 考试怎么用 | 「经理该做什么」                                                                             |
-| 在哪里   | W6 §4.9；Slide 27                                                                     |
 
 ### 6.11 🔴 上线危机：修 / 绕 / 回滚
 
@@ -776,7 +707,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 【课堂】**继续修**：保住投入、一套记录、显示信心；但每天不稳定都伤客户、根因不清、团队疲惫、可能承诺升级。**手工绕过**：马上保护紧急订单、争取诊断时间；但平行记录、追溯和监管风险、对账债、临时变永久。**回滚**：熟悉、最快恢复可预期的履约；但数据要核对、旧成本回来、信誉受损、**回去本身又是一次有风险的切换**。决定必须在原因不明时做 |
 | 相关案例  | **Zimmer**（【课堂】选择继续修：回去不是永久办法、新系统都有磨合问题、回滚印象很坏）· **Rich-Con Steel**（继续用，最后倒闭）                                                                                                 |
 | 考试怎么用 | 【老师点名】上线危机题：修复 + 只给紧急订单的受控手工通道 + 事先定好的止损门槛                                                                                                                                    |
-| 在哪里   | W6 §5、§5.13；*Zimmer Biomet.pptx* Slides 2–8；Cheat Sheet Q9                                                                                                                    |
 
 ### 6.12 🔴 承诺升级（Escalation of commitment）
 
@@ -786,7 +716,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 【课堂】问题到什么程度算太多？门槛是不是一直在移动？对策：事先定一个明确的止损门槛（例如积压订单超过 X、持续 Y 周就重新考虑回滚），请外部独立评估 |
 | 相关案例  | **Zimmer**（多年延期后的上线压力）· **Rich-Con Steel**                                  |
 | 考试怎么用 | 建议「继续修」时加的风险句                                                               |
-| 在哪里   | W6 §5.13；*Zimmer Biomet.pptx* Slide 7                                       |
 
 ### 6.13 🔴 四种实施陷阱
 
@@ -796,7 +725,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 【我】诊断：系统能力不够偏 mis-specification，用户不熟偏 misuse                                                                                                                                          |
 | 相关案例  | **Zimmer**（培训只记出勤 → misuse；寄售流程特殊 → mis-specification）· **OTISLINE**（resistance）· **BMW**（use is optional → inertia）                                                                  |
 | 考试怎么用 | 「出了什么问题」的分类词                                                                                                                                                                          |
-| 在哪里   | W6 §5.13；*Zimmer Biomet.pptx* Slides 10–12                                                                                                                                            |
 
 ### 6.14 🔴 就绪和 Go / no-go
 
@@ -806,7 +734,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 【课堂】上线前：和旧系统**并行运行**；按工厂或产品线**分阶段**；用**端到端场景**检验用户能力（不只看出勤）；先清理和验证迁移数据；定明确的 go / no-go 标准。切换和应急：演练系统停了怎么办；一个专门修问题的团队和上报步骤；请**外部**检查是否就绪 |
 | 相关案例  | **Zimmer** · **Hershey**                                                                                                                |
 | 考试怎么用 | 「本来可以怎么做」：*Readiness must be judged on evidence of capability, not training attendance.*                                                |
-| 在哪里   | W6 §5.13；*Zimmer Biomet.pptx* Slide 9                                                                                                   |
 
 ### 6.15 🔴 「技术泥石流」假说被否定
 
@@ -816,7 +743,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 硬盘行业的数据否定了它：在位企业在**持续性技术**上一直领先；它们失败是因为**认真回应了最好的客户**，资源跟着现有客户走（Christensen，*The Innovator's Dilemma*）           |
 | 相关案例  | **硬盘行业**                                                                                                         |
 | 考试怎么用 | *Incumbents fail not because they cannot master the technology but because they listen to their best customers.* |
-| 在哪里   | W6 §7；*Disruptive Technologies-1.pptx* Slides 8–14                                                               |
 
 ### 6.16 🔴 S 曲线；持续性 vs 颠覆性技术
 
@@ -826,7 +752,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 硬盘：5.25 英寸容量小、单位成本高，小型机客户（主流）拒绝；新兴的 PC 市场接受；性能轨迹越过主流需求后取代了 8 英寸。「最好的客户不要」正是陷阱                                                             |
 | 相关案例  | **硬盘** · **流媒体 vs 付费电视**（最初片少、画质差，但方便便宜、进步快）                                                                                              |
 | 考试怎么用 | 判断题                                                                                                                                       |
-| 在哪里   | W6 §7.2、§8、§9、§11；Slides 11–26                                                                                                            |
 
 ### 6.17 🔴 颠覆三问
 
@@ -836,7 +761,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | ① 在主流客户看重的维度上，现在是不是**更差**？② 在另一维度（便宜、小、方便）**更好**，有新市场看重？③ 进步**快于**主流需求的增长，有一天会「够用」？三个都是才算 |
 | 相关案例  | 硬盘 · 流媒体 · **McKinsey Lilli**（对行业可能是商业模式颠覆）                                               |
 | 考试怎么用 | 颠覆题的三段结构                                                                                  |
-| 在哪里   | W6 §9；Cheat Sheet Q11                                                                     |
 
 ### 6.18 🔴 在位者的三种应对
 
@@ -846,7 +770,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 独立单位要有自己的考核和成本结构，接受**自相残杀（cannibalisation）**                                                                              |
 | 相关案例  | 硬盘 · 流媒体                                                                                                                  |
 | 考试怎么用 | 「在位者该怎么做」                                                                                                                 |
-| 在哪里   | W6 §10；Slides 27–30                                                                                                       |
 
 ---
 
@@ -862,7 +785,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 【课堂】老师点名期末同类案例：**Otisline、Rexel、Zimmer Biomet**                                                                                                                       |
 | 相关案例  | 全部                                                                                                                                                                    |
 | 考试怎么用 | 认题型：题目问的是地图上的哪一步                                                                                                                                                      |
-| 在哪里   | W7 §2；*Course Wrap Up.pptx* Slides 3–4                                                                                                                                |
 
 ### 7.2 🔴 Don't overcomplicate your IT
 
@@ -872,7 +794,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 贯穿全课的收尾句                                                                                    |
 | 相关案例  | **Zara**（极简 IT）· **Levi's**（clean core）· **CO7**（选不需要技术维护的方案）· **HRBPS**（范围失控）· **BMW**（先删） |
 | 考试怎么用 | 结论段                                                                                         |
-| 在哪里   | W7 §3；Slide 5                                                                               |
 
 ### 7.3 🔴 价值的三层：任务 → 流程 → 商业模式
 
@@ -882,7 +803,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 大多数 AI 停在任务层；业务影响在流程层和商业模式层                                       |
 | 相关案例  | **BMW**（任务层：20 分钟 → 30 秒；流程没变）· **McKinsey**（商业模式层：按工时收费和金字塔受到冲击） |
 | 考试怎么用 | 新兴技术题第一步                                                          |
-| 在哪里   | W7 §11；Cheat Sheet Q12                                            |
 
 ### 7.4 🔴 Intelligent islands（智能孤岛）
 
@@ -892,7 +812,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 【课堂】BMW Model 1.0 的六个问题：intelligent islands · redundancy & fragmentation（应用增长快于治理）· process unchanged · task gains, not impact · use is optional（「想规模化，就不能是可选的」）· limited agency（工具只处理单个文件）。**员工 = 人肉中间件**，在工具和 SAP 之间搬数据 |
 | 相关案例  | **BMW**（12,000+ 员工自建应用，类似工具被平行开发）                                                                                                                                                                                         |
 | 考试怎么用 | 「用了 AI 为什么没效果」                                                                                                                                                                                                            |
-| 在哪里   | W7 §9.12；*BMW\.pptx* Slides 3–4                                                                                                                                                                                           |
 
 ### 7.5 🔴 先删、再优化、最后自动化
 
@@ -902,7 +821,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 【课堂】Model 1.0 问「怎样自动化现有任务」；Model 2.0 问「理想的端到端流程是什么」，agent 是重设计系统的一部分，跨部门，目标是业务影响。灵感来自**丰田生产方式**（连续流动、消除浪费、系统级优化）。自动化旧流程会把浪费固化 |
 | 相关案例  | **BMW**（采购五步变成一个由 agent 运行、人在决策点批准的流程）                                                                                        |
 | 考试怎么用 | 流程重设计段                                                                                                                        |
-| 在哪里   | W7 §9.12；*BMW\.pptx* Slides 5–6                                                                                               |
 
 ### 7.6 🔴 采用 ≠ 影响（Adoption is not impact）
 
@@ -912,7 +830,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | GenAI 悖论：采用很广，企业级影响很小（约 95% 的试点没有可衡量的影响）。同理：培训出勤 ≠ 能力（Zimmer）        |
 | 相关案例  | **BMW**（每周 35,000+ 用户）· **McKinsey**（92% 用过、75% 月活，公司自报）· **Zimmer** |
 | 考试怎么用 | 证据题：*Adoption is not impact.*                                        |
-| 在哪里   | W7 §9.6–9.7、§10.6                                                    |
 
 ### 7.7 🔴 Hype cycle 和快速跟随者
 
@@ -922,7 +839,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 【课堂】agentic AI 还在低谷之前：**低谷前避免大赌注**；穿过低谷时在一个重设计的流程上**小试点**；到爬坡期**作为快速跟随者规模化**（复制有效做法、从别人的错误中学）                                                     |
 | 相关案例  | **BMW**（【课堂】现在不下大赌注：技术不成熟、业界失败率高、管理层精力被 Neue Klasse 占满、没有先例）                                                                                      |
 | 考试怎么用 | 「现在投入还是等」：*A fast-follower approach with small pilots is safer than a big bet.*                                                                   |
-| 在哪里   | W7 §9.12；*BMW\.pptx* Slides 11、13                                                                                                                 |
 
 ### 7.8 🔴 相关方和变革（不只是技术项目）
 
@@ -932,7 +848,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 【课堂】高层（持续关注 / 注意力被占）· 员工（信任、再培训 / 怕被替代）· 中层（领导人和 agent 的混合团队 / 地盘被跨越）· 新岗位（流程设计、agent 运营、监控 / 技能稀缺）· IT、法务、合规（监管 agent 的治理 / 为人设计的控制不适用）· 供应商（配合 agent 采购 / 数字化参差）。成功还需要：高层精力、端到端重设计、变革管理、新角色、agent 治理、价值证明 |
 | 相关案例  | **BMW** · **OTISLINE**（同样的 People 逻辑）                                                                                                                                                                       |
 | 考试怎么用 | People 维度和「成功需要什么」                                                                                                                                                                                          |
-| 在哪里   | W7 §9.12；*BMW\.pptx* Slides 7–10                                                                                                                                                                            |
 
 ### 7.9 🔴 新技术的采用六步（克服抵触）
 
@@ -942,7 +857,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | ① **Selling the vision**：能用的 demo，不是备忘录 ② **Build a coalition**：资深 champion + 跨职能工作组（法务、安全、风险）③ **Earn trust**：引用、验证、护栏 ④ **Pilot with volunteers**：alpha、约 3,500 名自愿 beta ⑤ **Roll out in waves**：每批 2,000–3,000 人，领导带头 ⑥ **Embed and keep improving**：仪表盘、入职培训、持续改进。每步化解一种抵触：不确定、责任分散、怕答错、冷漠 |
 | 相关案例  | **McKinsey**（**采用是变革管理**；眼见为实）                                                                                                                                                                                                                                                                 |
 | 考试怎么用 | 「怎样推动采用」                                                                                                                                                                                                                                                                                       |
-| 在哪里   | W7 §10.13；*GenAI at McKinsey.pptx* Slides 7–9                                                                                                                                                                                                                                                  |
 
 ### 7.10 🟡 颠覆性对谁？
 
@@ -952,7 +866,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 【课堂】对 McKinsey 这家公司：基本**持续性**（为现有客户提高质量和速度）；对初级顾问的任务：被自动化；对咨询行业：可能是**商业模式颠覆**（AI 加持的对手或客户自己做出「够用」的分析）；对请不起顾问的公司：新市场 |
 | 相关案例  | **McKinsey Lilli** · 硬盘（对照 6.17 的三问）                                                                                |
 | 考试怎么用 | 「X 是颠覆性技术吗」：先问「对谁」                                                                                                  |
-| 在哪里   | W7 §10.13；*GenAI at McKinsey.pptx* Slides 5–6                                                                       |
 
 ### 7.11 🟡 组织形状的变化
 
@@ -962,7 +875,6 @@ tags: [FinalReview, Concepts, Frameworks, Cases]
 | 要点    | 【课堂】可能的方向：**Diamond**（初级变少、有经验的中间层变厚）· **Hourglass**（管理层被 AI 去掉、中间收窄）· **新底座的金字塔**（宽底座是 AI agent，一层薄薄的人指挥和检查）。风险：初级少了，未来合伙人的来源变薄，要重新设计学徒制。**知识是护城河**：只有自有知识是独特的 |
 | 相关案例  | **McKinsey**                                                                                                                                                    |
 | 考试怎么用 | 「AI 怎样改变组织」                                                                                                                                                     |
-| 在哪里   | W7 §10.13；*GenAI at McKinsey.pptx* Slides 10–14                                                                                                                 |
 
 ---
 
