@@ -10,7 +10,7 @@ tags: [Final, ClosedBook, MCQ, AAIA, AI Governance, Privacy, PDPO, PCPD, Testing
 ---
 # ISOM 6200C 期末复习 · 第 1–6 讲 + 嘉宾演讲
 
-**配套页面**：各讲完整笔记 [L1](../../lectures/week-01/) · [L2](../../lectures/week-02/) · [L3](../../lectures/week-03/) · [L4](../../lectures/week-04/) · [L5](../../lectures/week-05/) · [L6](../../lectures/week-06/) · [Kent 嘉宾演讲](../../talks/speaker-1-kent-lung/) · [期中复习（L1–4 详细版）](../midterm-review/) · [期中模拟题](../midterm-mock/)
+**配套页面**：[期末模拟卷（50 题计时版）](../final-mock/) · 各讲完整笔记 [L1](../../lectures/week-01/) · [L2](../../lectures/week-02/) · [L3](../../lectures/week-03/) · [L4](../../lectures/week-04/) · [L5](../../lectures/week-05/) · [L6](../../lectures/week-06/) · [Kent 嘉宾演讲](../../talks/speaker-1-kent-lung/) · [期中复习（L1–4 详细版）](../midterm-review/) · [期中模拟题](../midterm-mock/)
 
 **这一页怎么组织**：老师发了一份 40 页的 **Full-course Review**（`ISOM6200C Full-course Review.html`），这就是他认为的期末「核心概念」。下面**按这 40 页逐页展开**：每页先列它的英文要点和中文解释，再补上原讲里的例子和考法。L1–L4 在期中复习里讲得很细，这里写得紧凑一些、重在「这一页要你记住什么」；L5、L6 和两场嘉宾演讲期中没考过，写得详细些。
 

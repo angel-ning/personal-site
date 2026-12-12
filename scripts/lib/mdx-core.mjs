@@ -122,6 +122,7 @@ const lec4Quiz = readJson("src/components/mdx/data/lec4-quiz.json");
 const lec5Quiz = readJson("src/components/mdx/data/lec5-quiz.json");
 const lec6Quiz = readJson("src/components/mdx/data/lec6-quiz.json");
 const finalQuiz = readJson("src/components/mdx/data/final-quiz.json");
+const finalMock = readJson("src/components/mdx/data/final-mock.json");
 const note = (t) => para({ type: "emphasis", children: [text(t)] });
 const relTable = (r) => table(r.cols, r.rows.map((row) => row.map(String)));
 
@@ -1902,8 +1903,26 @@ const components = {
     }
     return out;
   },
-  Lec6SortQuiz(_node, a) {
-    const set = lec6Quiz[a.set] ?? lec6Quiz.rrs;
+  MockExam(_node, a) {
+    const d = finalMock[a.set] ?? finalMock.isom6200;
+    const out = [note(`（网页版此处是计时模拟卷：${d.minutes} 分钟倒计时、答题卡、交卷后按部分和主题算分并显示解析。下面先列全部题目，答案和解析在最后）`)];
+    let lastCase = "";
+    for (const p of d.parts) {
+      out.push(para(strong(p.title)), para(text(p.note)));
+      d.questions.forEach((x, i) => {
+        if (x.part !== p.id) return;
+        if (x.case && x.case !== lastCase) {
+          lastCase = x.case;
+          const c = d.cases[x.case];
+          out.push(para(strong(c.title)), { type: "list", ordered: false, spread: false, children: c.records.map((r) => ({ type: "listItem", spread: false, children: [para(text(r))] })) });
+        }
+        out.push(para(strong(`Q${i + 1}. ${x.q}`)), { type: "list", ordered: false, spread: false, children: ["a", "b", "c", "d"].map((k) => ({ type: "listItem", spread: false, children: [para(text(`${k.toUpperCase()}. ${x[k]}`))] })) });
+      });
+    }
+    out.push(para(strong("答案与解析")));
+    out.push(table(["题", "主题", "答案", "解析"], d.questions.map((x, i) => [`Q${i + 1}`, x.tag, strong(x.answer), x.why])));
+    return out;
+  },
   FinalSortQuiz(_node, a) {
     const set = finalQuiz[a.set] ?? finalQuiz.mix;
     const label = (id) => set.options.find((o) => o.id === id).label;
@@ -1936,6 +1955,8 @@ const components = {
     }
     return out;
   },
+  Lec6SortQuiz(_node, a) {
+    const set = lec6Quiz[a.set] ?? lec6Quiz.rrs;
     const label = (id) => set.options.find((o) => o.id === id).label;
     return [note(`（网页版此处是点选练习：${set.title}；下表是全部题目和答案）`), table(["情景", "答案", "理由"], set.items.map((it) => [it.q, strong(label(it.a)), it.why]))];
   },
