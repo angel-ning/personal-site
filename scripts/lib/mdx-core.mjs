@@ -1249,10 +1249,11 @@ const components = {
       }),
     ];
   },
-  RipNetworkLab() {
+  RipNetworkLab(_node, a) {
+    const shown = RIP_PRESETS.filter((p) => !!p.final === (a.set === "final"));
     return [
-      note("（网页版此处可交互：给每台路由器勾选 / 输入 network 命令、改等价路径上限，看哪些接口跑 RIP、路由表收敛成什么样；下面是六个预设的结果）"),
-      ...RIP_PRESETS.flatMap((p) => {
+      note("（网页版此处可交互：给每台路由器勾选 / 输入 network 命令、改等价路径上限，看哪些接口跑 RIP、路由表收敛成什么样；下面是预设的结果）"),
+      ...shown.flatMap((p) => {
         const r = ripRun(p.topo, p.cmds, p.maxPaths ?? 4);
         const names = Object.keys(r.tables);
         return [
@@ -1277,10 +1278,11 @@ const components = {
       }),
     ];
   },
-  EigrpDualLab() {
+  EigrpDualLab(_node, a) {
+    const presets = a.set === "final" ? EIGRP_PRESETS : EIGRP_PRESETS.filter((p) => !p.final);
     return [
-      note("（网页版此处可交互：改链路 cost 和邻居报的 RD、断开链路，看 FD / successor / feasible successor 怎么变；下面是三个预设的结果，以及 successor 断掉时 DUAL 怎么处理）"),
-      ...EIGRP_PRESETS.flatMap((p) => {
+      note("（网页版此处可交互：改链路 cost 和邻居报的 RD、断开链路，看 FD / successor / feasible successor 怎么变；下面是各个预设的结果，以及 successor 断掉时 DUAL 怎么处理）"),
+      ...presets.flatMap((p) => {
         const d = eigrpDual(p.paths);
         const f = eigrpFailover(p.paths.map((x) => ({ ...x, up: !d.successors.includes(x.id) })));
         return [

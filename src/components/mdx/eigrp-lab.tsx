@@ -8,14 +8,18 @@ type Row = Path & { total: number; role: keyof typeof ROLE_LABEL };
 type State = { fd: number | null; successors: string[]; rows: Row[] };
 type Result = { kind: string; before: State; after: State; steps: string[] };
 
-const fresh = (i: number) => EIGRP_PRESETS[i].paths.map((p) => ({ ...p, up: true })) as Path[];
+type Preset = (typeof EIGRP_PRESETS)[number] & { final?: boolean };
+const presetsFor = (set?: "final") => (set === "final" ? EIGRP_PRESETS : EIGRP_PRESETS.filter((p: Preset) => !p.final));
 
 // Slides 9–15 + board p.2: each neighbor's RD + link cost → FD, successor, feasible successor;
 // take links down to see an FS promoted at once, or the route go Active and query.
-export function EigrpDualLab() {
+// set="final" (final review page) adds the practice presets; lecture pages show only the slide / board ones.
+export function EigrpDualLab({ set }: { set?: "final" }) {
+  const shownPresets = presetsFor(set);
+  const fresh = (i: number) => shownPresets[i].paths.map((p) => ({ ...p, up: true })) as Path[];
   const [pi, setPi] = useState(0);
-  const [paths, setPaths] = useState<Path[]>(fresh(0));
-  const preset = EIGRP_PRESETS[pi];
+  const [paths, setPaths] = useState<Path[]>(() => fresh(0));
+  const preset = shownPresets[pi];
   const res = failover(paths) as Result;
   const anyDown = paths.some((p) => p.up === false);
   const shown = anyDown ? res.after : res.before;
@@ -33,7 +37,7 @@ export function EigrpDualLab() {
         </span>
       </div>
       <div className="lab-controls">
-        {EIGRP_PRESETS.map((p, i) => (
+        {shownPresets.map((p, i) => (
           <button key={p.id} type="button" className={`lab-btn ${i === pi ? "lab-btn-on" : ""}`} onClick={() => load(i)}>
             {p.label}
           </button>

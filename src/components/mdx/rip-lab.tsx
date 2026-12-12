@@ -12,9 +12,12 @@ const startCmds = (t: TopoId) => Object.fromEntries(Object.entries(RIP_TOPOS[t].
 
 // Slides 5–11 + board p.1–2: tick `network` commands per router, see which interfaces run RIP
 // (send / listen / advertise) and what each routing table converges to, equal-cost paths included.
-export function RipNetworkLab() {
-  const [topoId, setTopoId] = useState<TopoId>("slide9");
-  const [cmds, setCmds] = useState<Record<string, string[]>>(startCmds("slide9"));
+// `set="final"` shows only the Final Review presets (and opens the first); otherwise the week 2 presets.
+export function RipNetworkLab({ set }: { set?: "final" }) {
+  const shown = RIP_PRESETS.filter((p) => !!(p as { final?: boolean }).final === (set === "final"));
+  const first = shown[0].topo as TopoId;
+  const [topoId, setTopoId] = useState<TopoId>(first);
+  const [cmds, setCmds] = useState<Record<string, string[]>>(startCmds(first));
   const [maxPaths, setMaxPaths] = useState(4);
   const [typed, setTyped] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState<Record<string, string>>({});
@@ -46,8 +49,8 @@ export function RipNetworkLab() {
         </span>
       </div>
       <div className="lab-controls">
-        {RIP_PRESETS.map((p, i) => (
-          <button key={i} type="button" className="lab-btn" onClick={() => load(p.topo as TopoId, p.cmds, p.maxPaths ?? 4)}>
+        {shown.map((p, i) => (
+          <button key={i} type="button" className="lab-btn" onClick={() => load(p.topo as TopoId, p.cmds as Record<string, string[]> | null, p.maxPaths ?? 4)}>
             {p.label}
           </button>
         ))}

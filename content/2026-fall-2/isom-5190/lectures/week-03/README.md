@@ -328,7 +328,7 @@ DUAL 选路（Slides 9–15 + 板书 p.2）
 > 反过来，D 报的 RD **比我的 FD 还小**，说明 D 有一条**不经过我**的更近的路。所以把包交给 D 不会绕回来。  
 > E 的 RD 4 ≥ 3：E 的路有可能经过 A（这里实际上没有，但 DUAL 不能确定），所以不能直接当备胎，要先问一遍。
 
-*（网页版此处可交互：改链路 cost 和邻居报的 RD、断开链路，看 FD / successor / feasible successor 怎么变；下面是三个预设的结果，以及 successor 断掉时 DUAL 怎么处理）*
+*（网页版此处可交互：改链路 cost 和邻居报的 RD、断开链路，看 FD / successor / feasible successor 怎么变；下面是各个预设的结果，以及 successor 断掉时 DUAL 怎么处理）*
 
 **板书 p.2：A 去 X.0**：A 去 X.0（C 后面的网段）。链路 cost 是板书上写的；C 到 X.0 这一段三条路都一样，省略不算。
 

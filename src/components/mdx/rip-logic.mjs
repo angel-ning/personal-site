@@ -166,6 +166,36 @@ export const RIP_TOPOS = {
       },
     },
   },
+  review5: {
+    label: "Final Review Q5：A — B — C",
+    note: "网段来自题目的图；接口地址 .1 / .2 / .254 是我设的。A、B 的 network 命令写全（题目说它们 correctly configured），C 只写了题目给的两条。",
+    routers: {
+      A: {
+        ifaces: [
+          { name: "Fa0/0", ip: "192.168.25.254", prefix: 24, peer: "LAN 192.168.25.0" },
+          { name: "Fa0/1", ip: "172.20.0.254", prefix: 16, peer: "LAN 172.20.0.0" },
+          { name: "S0/0", ip: "192.168.13.1", prefix: 24, peer: "B" },
+        ],
+        cmds: ["192.168.25.0", "172.20.0.0", "192.168.13.0"],
+      },
+      B: {
+        ifaces: [
+          { name: "S0/0", ip: "192.168.13.2", prefix: 24, peer: "A" },
+          { name: "Fa0/0", ip: "172.18.0.254", prefix: 16, peer: "LAN 172.18.0.0" },
+          { name: "S0/1", ip: "192.168.12.1", prefix: 24, peer: "C" },
+        ],
+        cmds: ["192.168.13.0", "172.18.0.0", "192.168.12.0"],
+      },
+      C: {
+        ifaces: [
+          { name: "S0/0", ip: "192.168.12.2", prefix: 24, peer: "B" },
+          { name: "Fa0/0", ip: "192.168.4.254", prefix: 24, peer: "LAN 192.168.4.0" },
+          { name: "Fa0/1", ip: "172.16.0.254", prefix: 16, peer: "LAN 172.16.0.0" },
+        ],
+        cmds: ["192.168.4.0", "172.16.0.0"],
+      },
+    },
+  },
 };
 
 export const RIP_PRESETS = [
@@ -175,6 +205,8 @@ export const RIP_PRESETS = [
   { topo: "board2a", cmds: null, label: "板书 p.2 左：一条 180.3.0.0 全包" },
   { topo: "board2b", cmds: null, label: "板书 p.2 右：RT of B" },
   { topo: "board1", cmds: null, maxPaths: 4, label: "板书 p.1：A 的 equal cost" },
+  { topo: "review5", cmds: null, label: "Final Review Q5：C 漏了 192.168.12.0", final: true },
+  { topo: "review5", cmds: { C: ["192.168.4.0", "172.16.0.0", "192.168.12.0"] }, label: "Q5 修好：C 补上 network 192.168.12.0", final: true },
 ];
 
 export const RIP_AD = 120;

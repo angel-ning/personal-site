@@ -361,5 +361,105 @@
       { "q": "子接口 G0/0.10、G0/0.20 是否 up、地址对不对", "a": "brief", "why": "Lab 5 Step 6" },
       { "q": "RIP 的版本、计时器、在哪些接口收发", "a": "proto", "why": "Lab 2、Lab 4 Step 2" }
     ]
+  },
+  "aclsyntax": {
+    "title": "这条 ACL 命令合法吗？是哪一种？（Final Review Q12、16、17、21、24 的同类题）",
+    "options": [
+      { "id": "std", "label": "合法 · Standard" },
+      { "id": "ext", "label": "合法 · Extended" },
+      { "id": "bad", "label": "不合法（编号和写法对不上 / 缺东西）" },
+      { "id": "mode", "label": "写法对，但提示符（模式）错了" }
+    ],
+    "items": [
+      { "q": "Router(config)# access-list 10 permit any", "a": "std", "why": "10 在 1–99 → standard；standard 只写一个源地址，any = 所有源（Final Review Q16 答案）" },
+      { "q": "Router(config)# access-list 148 permit 201.100.11.2 0.0.0.0", "a": "bad", "why": "148 在 100–199 → extended，但后面是 standard 的写法：没写协议，也没写目的地址（Q17）" },
+      { "q": "Router(config)# access-list 102 permit tcp 10.43.0.0 0.0.255.255 any eq 80", "a": "ext", "why": "extended 的完整顺序：协议 → 源 + 通配符 → 目的 → 端口。any 当目的地址合法（Q21）" },
+      { "q": "Router# access-list 10 permit any", "a": "mode", "why": "access-list 要在全局配置模式 Router(config)# 下输入，Router# 是特权模式（Q16 选项 A）" },
+      { "q": "Router(config)# access-list 22 permit any any", "a": "bad", "why": "standard 只认一个地址（源），第二个 any 会被当成目的地址 → 语法错误（Q12 选项 B）" },
+      { "q": "Router(config)# access-list 97 permit host 192.5.5.1", "a": "std", "why": "host 192.5.5.1 = 192.5.5.1 0.0.0.0（Q17 选项 A）" },
+      { "q": "Router(config)# access-list 128 permit tcp host 192.168.100.31 eq 23", "a": "bad", "why": "写了源和端口，但缺目的地址；extended 至少要 协议 + 源 + 目的（Q21 选项 E）" },
+      { "q": "Router(config)# access-list 2 deny 172.16.5.24", "a": "std", "why": "standard 可以省略通配符，默认 0.0.0.0 = 只匹配这一台（Q14）" },
+      { "q": "Router(config)# access-list 187 permit tcp host 192.168.42.34 172.29.0.0 0.0.255.255 eq 23", "a": "ext", "why": "协议 tcp、源 host、目的 172.29.0.0/16、目的端口 23（Telnet）（Q21 选项 C）" },
+      { "q": "Router(config)# access-list 10 permit tcp 192.5.5.1 0.0.0.255 201.100.11.0 0.0.0.255 eq 80", "a": "bad", "why": "10 是 standard 编号，不能写协议、目的地址和端口（Q17 选项 E）" },
+      { "q": "Router(config)# access-list 5 deny host 192.5.5.25 0.0.0.0", "a": "bad", "why": "host 已经代表 0.0.0.0，再写一次通配符就多了一个参数（Q12 选项 B 的前半句）" },
+      { "q": "Router(config)# access-list 110 deny tcp host 192.168.1.10 host 10.0.0.5 eq 22", "a": "ext", "why": "只挡 192.168.1.10 → 10.0.0.5 的 SSH（TCP 22）" },
+      { "q": "Router(config)# access-list 18 permit tcp host 192.168.73.3 eq 25", "a": "bad", "why": "18 是 standard 编号却写了协议；就算换成 1xx 也缺目的地址（Q21 选项 A）" },
+      { "q": "Router(config)# access-list 99 permit 10.0.0.0 0.255.255.255", "a": "std", "why": "整个 10.0.0.0/8：通配符 = 255.255.255.255 − 255.0.0.0" },
+      { "q": "Router(config)# access-list 1 deny udp any any", "a": "bad", "why": "standard 不能写协议，也不能写目的地址" },
+      { "q": "Router(config)# access-list 101 permit icmp any any", "a": "ext", "why": "ICMP（ping）没有端口号，写协议 + 源 + 目的就够了" },
+      { "q": "Router1(config)# access-list 10 in E0", "a": "bad", "why": "把 ACL 挂到接口要先 interface e0 进接口模式，再 ip access-group 10 in（Q19 选项 A）" },
+      { "q": "Router(config-if)# access-list 10 in", "a": "bad", "why": "接口模式下挂 ACL 的命令是 ip access-group，不是 access-list（Q19 选项 B）" }
+    ]
+  },
+  "ripeigrp": {
+    "title": "RIP 还是 EIGRP？（Final Review Q2–4、6、7、10）",
+    "options": [
+      { "id": "rip", "label": "RIP" },
+      { "id": "eigrp", "label": "EIGRP" },
+      { "id": "both", "label": "两个都对" },
+      { "id": "none", "label": "两个都不对" }
+    ],
+    "items": [
+      { "q": "metric 是 hop count（经过几台路由器）", "a": "rip", "why": "Lec 2 Slide 4；Q10" },
+      { "q": "默认 metric 用 bandwidth 和 delay，可选 load、reliability", "a": "eigrp", "why": "Lec 3 Slide 4" },
+      { "q": "show ip route 里的一行：R 172.16.3.0/24 [120/3] via 172.16.2.2", "a": "rip", "why": "R = RIP，120 = RIP 的 AD，3 = 3 跳（Q6）" },
+      { "q": "维护 neighbor、topology、routing 三张表", "a": "eigrp", "why": "Lec 3 Slide 5；Q2" },
+      { "q": "是 IGP：在一个自治系统 (AS) 内部用", "a": "both", "why": "Lec 1 Slide 34：RIP、EIGRP、OSPF 都是 interior；BGP 是 exterior" },
+      { "q": "默认每 30 秒广播一次整张路由表", "a": "rip", "why": "Lec 2 Slide 4；Q10" },
+      { "q": "拓扑变化时只发变了的那部分（partial / triggered update）", "a": "eigrp", "why": "Lec 3 Slide 4" },
+      { "q": "AD = 90", "a": "eigrp", "why": "Lec 2 Slide 14：Internal EIGRP 90" },
+      { "q": "Cisco 私有协议，结合了距离矢量和链路状态的特点（balanced hybrid）", "a": "eigrp", "why": "Lec 1 Slide 30；Q7" },
+      { "q": "超过 15 跳就算不可达", "a": "rip", "why": "Lec 2 Slide 4" },
+      { "q": "每台路由器都有完整拓扑，以自己为根跑 SPF（Dijkstra）", "a": "none", "why": "这是 link-state，例如 OSPF（Lec 1 Slides 25–27）" },
+      { "q": "用 Hello 包发现邻居、维持邻居关系", "a": "eigrp", "why": "Lec 3 Slide 3、6" },
+      { "q": "AD = 120", "a": "rip", "why": "Lec 2 Slide 14" },
+      { "q": "有 successor（主路由）和 feasible successor（备用路由）", "a": "eigrp", "why": "Lec 3 Slides 13–15；Q3" },
+      { "q": "用 RTP (Reliable Transport Protocol) 可靠地传路由更新", "a": "eigrp", "why": "课外补充，Final Review Q4 考了：EIGRP 不用 TCP / UDP，用自己的 RTP（IP 协议号 88）" },
+      { "q": "进入配置要写 router 名字 + AS 号，例如 router eigrp 100", "a": "eigrp", "why": "Lab 3：AS 号要一致才能成为邻居；router rip 后面不带数字" },
+      { "q": "属于距离矢量家族（课件说 EIGRP 是 advanced distance vector）", "a": "both", "why": "Lec 1 Slide 34" },
+      { "q": "在不同 AS 之间交换路由（例如 ISP 之间）", "a": "none", "why": "这是 EGP，即 BGP（Lec 1 Slide 33–34）" },
+      { "q": "用 network 命令告诉路由器哪些接口参加这个协议", "a": "both", "why": "router rip / router eigrp 下面都用 network" }
+    ]
+  },
+  "eigrpfs": {
+    "title": "已知 FD 和这条路的（总距离 / RD），它是什么角色？",
+    "options": [
+      { "id": "S", "label": "Successor" },
+      { "id": "F", "label": "Feasible successor" },
+      { "id": "N", "label": "都不是" }
+    ],
+    "items": [
+      { "q": "FD = 3；via D (4/2)", "a": "F", "why": "RD 2 < FD 3；总距离 4 不是最小，所以不是 successor" },
+      { "q": "FD = 3；via B (3/2)", "a": "S", "why": "总距离 3 = FD，是最小的那条" },
+      { "q": "FD = 3；via E (6/4)", "a": "N", "why": "RD 4 ≥ FD 3，不满足可行条件" },
+      { "q": "FD = 30；via C (55/5)", "a": "F", "why": "总距离大没关系，只看 RD：5 < 30" },
+      { "q": "FD = 5；via D (8/5)", "a": "N", "why": "RD 5 = FD 5，条件是严格小于，相等不算" },
+      { "q": "FD = 2195456；via 200.10.10.5 (2681856/2169856)", "a": "F", "why": "Slide 12：RD 2169856 < FD 2195456" },
+      { "q": "FD = 30；via D (45/40)", "a": "N", "why": "总距离 45 比 C 的 55 小也没用，RD 40 ≥ 30" },
+      { "q": "FD = 7；via C (7/5)，另一条 via B 也是 (7/4)", "a": "S", "why": "总距离等于 FD 的都是 successor，最多 4 条（Slide 14）" },
+      { "q": "FD = 2195456；via 199.55.32.10 (2195456/2169856)", "a": "S", "why": "Slide 12 的第一行，总距离 = FD" },
+      { "q": "FD = 10；via X (25/12)", "a": "N", "why": "RD 12 ≥ 10" },
+      { "q": "FD = 10；via Y (12/9)", "a": "F", "why": "RD 9 < 10" }
+    ]
+  },
+  "eigrpshow": {
+    "title": "show 输出里这个数 / 这个字段是什么？",
+    "options": [
+      { "id": "AD", "label": "AD 管理距离" },
+      { "id": "FD", "label": "FD / 经这条路的总距离" },
+      { "id": "RD", "label": "RD 邻居报的距离" },
+      { "id": "ST", "label": "路由状态" }
+    ],
+    "items": [
+      { "q": "show ip route：D 10.1.1.0/24 [90/2172416] 里的 90", "a": "AD", "why": "方括号第一个数永远是 AD；EIGRP 内部路由 = 90" },
+      { "q": "show ip eigrp topology：via 10.0.0.2 (2172416/28160) 里的 2172416", "a": "FD", "why": "括号第一个数 = 经过这个邻居的总距离；successor 那一行它就是 FD" },
+      { "q": "show ip eigrp topology 每个目的地前面的 P", "a": "ST", "why": "Passive：稳定可用（Slide 10）" },
+      { "q": "show ip eigrp topology：via 10.0.0.2 (2172416/28160) 里的 28160", "a": "RD", "why": "括号第二个数 = 邻居报的 RD，用它和 FD 比" },
+      { "q": "show ip route：D 10.1.1.0/24 [90/2172416] 里的 2172416", "a": "FD", "why": "方括号第二个数是 metric，对 successor 来说就是 FD" },
+      { "q": "show ip route：R 172.16.3.0/24 [120/3] 里的 120", "a": "AD", "why": "RIP 的 AD = 120（Final Review Q6）" },
+      { "q": "show ip eigrp topology 某个目的地前面的 A", "a": "ST", "why": "Active：DUAL 正在重新计算，已经发了 Query" },
+      { "q": "show ip eigrp topology：P 170.32.0.0/16, 1 successors, FD is 2195456 里的 2195456", "a": "FD", "why": "直接写着 FD is …（Slide 12）" },
+      { "q": "邻居 B 说「我到 X.0 是 2」，这个 2", "a": "RD", "why": "Reported Distance：邻居自己到目的地的距离" }
+    ]
   }
 }

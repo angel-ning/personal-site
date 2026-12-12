@@ -42,6 +42,45 @@ export const EIGRP_PRESETS = [
       { id: "s0", via: "200.10.10.5（Serial0）", link: 512000, rd: 2169856 },
     ],
   },
+  {
+    id: "fsfar",
+    final: true,
+    label: "练习 1：FS 的总距离反而更大",
+    router: "R1",
+    dest: "10.1.0.0/16",
+    note: "数字是我设的。C 的总距离 55 比 D 的 45 还大，但 C 的 RD 5 < FD 30，所以 C 是 FS，D 不是。",
+    paths: [
+      { id: "B", via: "B", link: 10, rd: 20 },
+      { id: "C", via: "C", link: 50, rd: 5 },
+      { id: "D", via: "D", link: 5, rd: 40 },
+    ],
+  },
+  {
+    id: "nofs",
+    final: true,
+    label: "练习 2：没有 FS（RD = FD 也不算）",
+    router: "R1",
+    dest: "172.16.0.0/16",
+    note: "数字是我设的。D 的 RD 5 正好等于 FD 5，条件是严格小于，所以 D 不是 FS。把 B 断掉，看路由变成 Active。",
+    paths: [
+      { id: "B", via: "B", link: 2, rd: 3 },
+      { id: "C", via: "C", link: 1, rd: 6 },
+      { id: "D", via: "D", link: 3, rd: 5 },
+    ],
+  },
+  {
+    id: "equal",
+    final: true,
+    label: "练习 3：两条等价 successor + 一个 FS",
+    router: "R1",
+    dest: "192.168.9.0/24",
+    note: "数字是我设的。B、C 总距离都是 7 → 两个 successor 都进路由表；D 的 RD 6 < 7 → FS。断一个 successor，另一个直接接着用。",
+    paths: [
+      { id: "B", via: "B", link: 3, rd: 4 },
+      { id: "C", via: "C", link: 2, rd: 5 },
+      { id: "D", via: "D", link: 6, rd: 6 },
+    ],
+  },
 ];
 
 const total = (p) => p.link + p.rd;

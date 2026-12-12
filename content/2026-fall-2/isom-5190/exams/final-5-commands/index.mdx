@@ -1,0 +1,373 @@
+---
+title:
+  en: "Final Review · Every Cisco IOS Command (Lec 1–6 + Labs 1–6)"
+  zh: "期末复习 · Cisco IOS 命令大全（Lec 1–6 + Lab 1–6）"
+summary:
+  en: "Every IOS command from the lectures and labs in one place, each with the prompt it is typed at, what every argument means and what you see afterwards: command modes and how to move between them, basic interface setup, static and default routes, RIP, EIGRP, standard / extended ACLs and applying them, VLANs, trunks and router-on-a-stick, static / dynamic NAT and PAT, the show / debug commands and what each one answers, a full worked configuration, and the prompt-and-syntax traps from the final review."
+  zh: "把课件和 Lab 里出现过的所有 IOS 命令放在一页：每条写清在哪个提示符下打、每个参数什么意思、打完能看到什么。包括命令模式和怎么切换、接口基本配置、静态 / 默认路由、RIP、EIGRP、standard / extended ACL 和挂接口、VLAN / trunk / router-on-a-stick、Static / Dynamic NAT 和 PAT、各个 show / debug 命令回答什么问题、一个完整的配置例子，以及 Final Review 里「提示符 + 语法」的陷阱。"
+week: 0
+date: 2026-12-09
+tags: [FinalReview, Cisco IOS, Commands, RIP, EIGRP, ACL, VLAN, NAT]
+---
+
+# 期末复习 · Cisco IOS 命令大全（Lec 1–6 + Lab 1–6）
+
+**主题：选择题很爱考「这条命令在哪个提示符下打」「这条命令写得对不对」（Q9、Q12、Q16、Q17、Q19、Q21）。先学会看提示符，再按主题记命令。**
+
+> 优先级：🔴 必考核心 · 🟡 需要理解 · 🟢 了解即可
+>
+> 来源：Lec 1 Slides 11–12（ip route）、Lec 2 Slide 6（RIP）、Lec 4 Slides 13–53（ACL）、Lab 1–6 的命令页。`<…>` 是要换成真实值的参数，`[…]` 是可选，`{a | b}` 是二选一。
+
+## 本页大纲
+
+{/* OUTLINE */}
+
+- **[0. 🔴 先学会看提示符：命令模式](#0--先学会看提示符命令模式)**
+- **[1. 🔴 接口和基本配置（Lab 1）](#1--接口和基本配置lab-1)**
+- **[2. 🔴 静态路由和默认路由（Lec 1、Lab 1）](#2--静态路由和默认路由lec-1lab-1)**
+- **[3. 🔴 RIP（Lec 2、Lab 2）](#3--riplec-2lab-2)**
+- **[4. 🔴 EIGRP（Lec 3、Lab 3）](#4--eigrplec-3lab-3)**
+- **[5. 🔴 ACL（Lec 4、Lab 4）](#5--acllec-4lab-4)**
+- **[6. 🔴 VLAN、Trunk、子接口（Lec 5、Lab 5）](#6--vlantrunk子接口lec-5lab-5)**
+- **[7. 🔴 NAT 和 PAT（Lec 6、Lab 6）](#7--nat-和-patlec-6lab-6)**
+- **[8. 🔴 想知道什么，用哪条 show](#8--想知道什么用哪条-show)**
+- **[9. 🟡 一个完整的配置例子](#9--一个完整的配置例子)**
+- **[10. 🔴 Final Review 里的命令陷阱](#10--final-review-里的命令陷阱)**
+---
+
+## 0. 🔴 先学会看提示符：命令模式
+
+**提示符（prompt）告诉你现在在哪一层**。很多选择题的错误选项命令本身没错，只是**提示符不对**。
+
+| 模式 | 提示符 | 怎么进 | 能干什么 |
+|---|---|---|---|
+| User EXEC | `Router>` | 登录后就在这里 | 只能看很少的东西、`ping` |
+| Privileged EXEC | `Router#` | `enable` | **所有 `show`、`debug`、`ping`、`copy`、`reload`**；不能改配置 |
+| Global configuration | `Router(config)#` | `configure terminal`（简写 `conf t`） | **改整台路由器的配置**：`hostname`、`ip route`、`router rip`、`access-list`、`ip nat …`、`vlan` |
+| Interface configuration | `Router(config-if)#` | `interface g0/0` | 改**这个接口**：`ip address`、`no shutdown`、`ip access-group`、`ip nat inside`、`switchport …` |
+| Sub-interface | `Router(config-subif)#` | `interface g0/0.10` | `encapsulation dot1q 10`、`ip address` |
+| Router configuration | `Router(config-router)#` | `router rip` / `router eigrp 101` | `network`、`version 2`、`no auto-summary` |
+| VLAN configuration | `Switch(config-vlan)#` | `vlan 10` | `name …` |
+
+### 怎么移动
+
+```
+Router> enable                       → Router#
+Router# configure terminal           → Router(config)#
+Router(config)# interface g0/0       → Router(config-if)#
+Router(config-if)# exit              → 回上一层 Router(config)#
+Router(config-if)# end               → 直接回 Router#（Ctrl-Z 一样）
+Router# disable                      → Router>
+```
+
+### 三个通用技巧
+
+| 写法 | 意思 |
+|---|---|
+| `?` | 列出当前模式下能打的命令 / 下一个参数 |
+| `no <命令>` | **撤销**这条命令：`no shutdown` 打开接口、`no ip route …` 删路由、`no access-list 10` 删整个 ACL、`no network …` 删 RIP 网络 |
+| `do <show 命令>` | 在配置模式里临时执行 `#` 下的命令，例如 `Router(config)# do show ip route` |
+
+<RoutingSortQuiz set="climode" />
+
+---
+
+## 1. 🔴 接口和基本配置（Lab 1）
+
+| 提示符 | 命令 | 作用 |
+|---|---|---|
+| `(config)#` | `hostname R1` | 改名字，提示符变成 `R1(config)#` |
+| `(config)#` | `interface g0/0` | 进接口（`fa0/0`、`s0/0/0`、`e0` 按设备实际名字） |
+| `(config-if)#` | `ip address 192.168.1.1 255.255.255.0` | 配 IP 和**子网掩码**（这里是掩码，不是通配符） |
+| `(config-if)#` | `no shutdown` | **打开接口**（路由器接口默认是关的） |
+| `(config-if)#` | `shutdown` | 关掉接口 |
+| `(config-if)#` | `clock rate 64000` | 串口 DCE 端给时钟（拓扑图上带钟形图标的一端） |
+| `(config-if)#` | `bandwidth 64` | 告诉路由协议这个接口的带宽（kbps），**EIGRP 用它算 metric**；不改实际速度 |
+| `(config-if)#` | `description To-R2` | 写个备注 |
+| `#` | `show ip interface brief` | 一行一个接口：IP、Status、Protocol |
+| `#` | `show running-config` | 当前所有配置（在 RAM 里） |
+| `#` | `copy running-config startup-config` | 保存，重启后还在 |
+| `#` | `erase startup-config` → `reload` | 清配置并重启（问 Save? 答 no） |
+| `#` / `>` | `ping 192.168.3.2` | 测连通 |
+
+**`show ip interface brief` 的 Status / Protocol**：
+
+| Status | Protocol | 意思 |
+|---|---|---|
+| up | up | 正常 |
+| administratively down | down | 忘了 `no shutdown` |
+| down | down | 线有问题，或对端没配好 |
+| up | down | 二层问题（例如串口两端封装不一致、没 clock rate） |
+
+<RoutingSortQuiz set="ifstatus" />
+
+---
+
+## 2. 🔴 静态路由和默认路由（Lec 1、Lab 1）
+
+```
+Router(config)# ip route <目的网络> <子网掩码> {<下一跳 IP> | <出接口>} [AD]
+```
+
+| 命令 | 意思 |
+|---|---|
+| `ip route 172.16.1.0 255.255.255.0 172.16.2.1` | 去 172.16.1.0/24 → 交给下一跳 172.16.2.1（Q8） |
+| `ip route 172.16.1.0 255.255.255.0 s1` | 去 172.16.1.0/24 → 从 S1 发出（只适合串口） |
+| `ip route 0.0.0.0 0.0.0.0 192.168.2.2` | **默认路由**：找不到路的都交给 192.168.2.2 |
+| `ip route 10.5.0.0 255.255.0.0 10.1.1.2 130` | **浮动静态路由**：AD 写成 130，比 RIP 120 大，平时不用，RIP 的路断了才顶上 |
+| `no ip route 172.16.1.0 255.255.255.0 172.16.2.1` | 删掉 |
+
+路由表里：`S 172.16.1.0/24 [1/0] via 172.16.2.1`；默认路由是 `S* 0.0.0.0/0 [1/0] via …`，上面多一行 `Gateway of last resort is …`。
+
+---
+
+## 3. 🔴 RIP（Lec 2、Lab 2）
+
+| 提示符 | 命令 | 作用 |
+|---|---|---|
+| `(config)#` | `router rip` | 开启 RIP，进入 `(config-router)#`（Q9：必须在 `(config)#` 下） |
+| `(config-router)#` | `network 192.168.1.0` | 把一个 **classful** 网络加进 RIP：属于它的接口**发、收、通告** |
+| `(config-router)#` | `version 2` | 用 RIP V2（组播 224.0.0.9、带掩码） |
+| `(config-router)#` | `no auto-summary` | 关掉在大网边界的自动汇总（不连续子网、VLSM 时必须） |
+| `(config-router)#` | `passive-interface g0/0` | （课外）这个口不发更新，照样通告 |
+| `(config)#` | `no router rip` | 删掉整个 RIP 配置 |
+| `#` | `show ip route` | R 开头的行：`R 172.16.3.0/24 [120/3] via …` = [AD / 跳数] |
+| `#` | `show ip protocols` | 版本、哪些网络、计时器（30 / 180 / 180 / 240）、从谁学到 |
+| `#` | `debug ip rip` | 实时看收发的更新 |
+| `#` | `no debug all` / `undebug all` | 关掉所有 debug |
+
+<Callout type="warn" title="network 只写 classful 网络号">
+
+接口是 172.16.4.1/24 和 172.16.5.1/24 → 只写一条 `network 172.16.0.0`（B 类）。接口是 10.1.1.1/24 → `network 10.0.0.0`（A 类）。写子网号，IOS 会自动改成 classful 网络号。**每个直连的 classful 网络都要写，漏一条那个接口就不跑 RIP**（Q5）。
+
+</Callout>
+
+---
+
+## 4. 🔴 EIGRP（Lec 3、Lab 3）
+
+| 提示符 | 命令 | 作用 |
+|---|---|---|
+| `(config)#` | `router eigrp 101` | 开启 EIGRP，**101 = AS 号**，同一个 AS 的路由器必须一样才能成为邻居 |
+| `(config-router)#` | `network 172.16.0.0` | 哪些接口参加 EIGRP（发 Hello、建邻居、通告） |
+| `(config-router)#` | `network 172.16.1.0 0.0.0.255` | （课外）带通配符，只选这一个子网 |
+| `(config-router)#` | `no auto-summary` | 关自动汇总 |
+| `(config-if)#` | `bandwidth 64` | 改带宽 → 改 metric → 可能改 successor |
+| `#` | `show ip eigrp neighbors` | **neighbor table** |
+| `#` | `show ip eigrp topology` | **topology table**：successor、FS，括号里 (FD / RD) |
+| `#` | `show ip route` | **routing table**：D 开头，`[90/…]` |
+| `#` | `show ip protocols` | AS 号、网络、AD 90 |
+
+---
+
+## 5. 🔴 ACL（Lec 4、Lab 4）
+
+### 5.1 建清单（全局模式）
+
+```
+Router(config)# access-list <1–99> {permit|deny} {<源> [<通配符>] | host <源> | any}
+Router(config)# access-list <100–199> {permit|deny} <协议> <源> <源通配符> [<运算符> <端口>] <目的> <目的通配符> [<运算符> <端口>]
+```
+
+| 命令 | 意思 |
+|---|---|
+| `access-list 10 deny host 192.168.1.10` | standard：挡源 192.168.1.10 |
+| `access-list 10 deny 192.168.1.0 0.0.0.255` | standard：挡整个 192.168.1.0/24 |
+| `access-list 10 permit any` | standard：其他都放（不写就被 implicit deny 全挡） |
+| `access-list 110 deny tcp host 192.168.1.10 host 10.0.0.5 eq 22` | extended：只挡 .10 → 10.0.0.5 的 SSH |
+| `access-list 101 deny icmp host 192.168.1.2 host 192.168.2.2` | extended：只挡 ping（ICMP 没有端口） |
+| `access-list 101 deny tcp 192.168.1.0 0.0.0.255 any eq www` | extended：挡这个网段上网页（80） |
+| `access-list 101 permit ip any any` | extended：其他所有 IP 流量放行 |
+| `no access-list 10` | **删整个** ACL 10（编号 ACL 不能只删一行） |
+
+### 5.2 挂到接口上（接口模式）
+
+```
+Router(config)# interface g0/0
+Router(config-if)# ip access-group 10 out        ← in = 进接口时查；out = 出接口时查
+Router(config-if)# no ip access-group 10 out     ← 拿下来（ACL 本身还在）
+```
+
+### 5.3 查看
+
+| 命令 | 看什么 |
+|---|---|
+| `show access-lists` | 每条语句 + matches 次数 |
+| `show ip interface g0/0` | `Outgoing access list is 10` / `Inbound access list is 110` |
+| `show running-config` | access-list 行 + 接口下的 `ip access-group` 行 |
+| `clear access-list counters 1` | 匹配次数清零 |
+
+<RoutingSortQuiz set="aclsyntax" />
+
+---
+
+## 6. 🔴 VLAN、Trunk、子接口（Lec 5、Lab 5）
+
+### 6.1 交换机：建 VLAN、分端口
+
+| 提示符 | 命令 | 作用 |
+|---|---|---|
+| `S1(config)#` | `vlan 20` | 建 VLAN 20，进入 `(config-vlan)#` |
+| `S1(config-vlan)#` | `name student` | 起名（不起名默认 vlan0020） |
+| `S1(config)#` | `interface fa0/18` | 进端口 |
+| `S1(config-if)#` | `switchport mode access` | 设成 **access 口**（接 PC，只属于一个 VLAN） |
+| `S1(config-if)#` | `switchport access vlan 20` | 放进 VLAN 20 |
+| `S1(config-if)#` | `no switchport access vlan` | 放回 VLAN 1 |
+| `S1(config)#` | `no vlan 20` | 删 VLAN 20（先把端口移走） |
+| `S1#` | `delete flash:vlan.dat` → `reload` | 删所有 VLAN（VLAN 信息存在 vlan.dat，不在 running-config） |
+
+### 6.2 Trunk
+
+| 提示符 | 命令 | 作用 |
+|---|---|---|
+| `S1(config-if)#` | `switchport mode trunk` | 设成 **trunk**（交换机之间、接 router-on-a-stick 的口；Q28） |
+| `S1(config-if)#` | `switchport trunk native vlan 99` | native VLAN（不打标签的那个）改成 99 |
+| `S1(config-if)#` | `switchport trunk allowed vlan 10,20,30,99` | 只让这几个 VLAN 走这条 trunk |
+
+### 6.3 路由器子接口（router-on-a-stick）
+
+```
+R1(config)# interface g0/0/1.10
+R1(config-subif)# encapsulation dot1q 10             ← 这个子接口负责 VLAN 10（802.1Q）
+R1(config-subif)# ip address 192.168.10.1 255.255.255.0   ← VLAN 10 主机的网关
+R1(config)# interface g0/0/1
+R1(config-if)# no shutdown                           ← 物理接口要打开
+```
+
+### 6.4 查看
+
+| 命令 | 看什么 |
+|---|---|
+| `show vlan brief` | 每个 VLAN 的名字、状态、端口 |
+| `show interfaces trunk` | 哪些口是 trunk、native VLAN、允许哪些 VLAN |
+| `show interfaces fa0/18 switchport` | 这个口的模式和 VLAN |
+
+---
+
+## 7. 🔴 NAT 和 PAT（Lec 6、Lab 6）
+
+| 种类 | 命令（全局模式） |
+|---|---|
+| **Static NAT** | `ip nat inside source static 192.168.10.254 209.165.201.5`（inside local → inside global） |
+| **Dynamic NAT** ① 地址池 | `ip nat pool NAT-POOL1 209.165.200.226 209.165.200.240 netmask 255.255.255.224` |
+| ② 哪些地址要翻译（ACL） | `access-list 1 permit 192.168.0.0 0.0.255.255` |
+| ③ 绑定 | `ip nat inside source list 1 pool NAT-POOL1` |
+| **PAT**（用出接口的地址） | `ip nat inside source list 1 interface serial 0/1/1 overload` |
+| **PAT**（用地址池） | `ip nat inside source list 1 pool NAT-POOL1 overload` |
+
+三种都还要在**接口模式**标出内外：
+
+```
+R2(config)# interface serial 0/1/0
+R2(config-if)# ip nat inside
+R2(config)# interface serial 0/1/1
+R2(config-if)# ip nat outside
+```
+
+| 命令 | 作用 |
+|---|---|
+| `show ip nat translations` | NAT 表：Pro、Inside global、Inside local、Outside local、Outside global |
+| `show ip nat statistics` | （课外）命中次数、池子用了多少 |
+| `clear ip nat translation *` | 清掉所有**动态**条目 |
+
+<Callout type="note" title="NAT 里的 ACL 不挡流量">
+
+Dynamic NAT / PAT 的 `access-list 1 permit …` 只是用来**挑出要翻译的内部地址**，不会丢任何包，和第 5 节挂在接口上过滤流量的 ACL 用途不同。
+
+</Callout>
+
+---
+
+## 8. 🔴 想知道什么，用哪条 show
+
+| 想知道 | 命令 |
+|---|---|
+| 接口名、IP、是不是 up / up | `show ip interface brief` |
+| 路由表（C / S / R / D、下一跳、AD / metric） | `show ip route` |
+| 跑了什么路由协议、参数、从谁学到 | `show ip protocols` |
+| EIGRP 邻居 | `show ip eigrp neighbors` |
+| EIGRP successor / FS、FD / RD | `show ip eigrp topology` |
+| RIP 实时更新 | `debug ip rip`（看完 `no debug all`） |
+| ACL 每条被匹配了几次 | `show access-lists` |
+| 某接口挂了哪个 ACL | `show ip interface <接口>` |
+| VLAN 和端口 | `show vlan brief` |
+| 哪些口是 trunk | `show interfaces trunk` |
+| NAT 翻译了什么 | `show ip nat translations` |
+| 全部配置 | `show running-config` |
+
+<RoutingSortQuiz set="labverify" />
+
+---
+
+## 9. 🟡 一个完整的配置例子
+
+拓扑（我设的）：PC 在 192.168.1.0/24（R1 G0/0 = .1）；R1 S0/0/0 = 10.0.0.1/30 — R2 S0/0/0 = 10.0.0.2/30；R2 G0/0 = 192.168.2.1/24 接服务器 192.168.2.10。要求：跑 RIP V2；只挡 192.168.1.10 访问服务器的 Telnet。
+
+```
+! ===== R1 =====
+Router> enable
+Router# configure terminal
+Router(config)# hostname R1
+R1(config)# interface g0/0
+R1(config-if)# ip address 192.168.1.1 255.255.255.0
+R1(config-if)# no shutdown
+R1(config-if)# exit
+R1(config)# interface s0/0/0
+R1(config-if)# ip address 10.0.0.1 255.255.255.252
+R1(config-if)# clock rate 64000
+R1(config-if)# no shutdown
+R1(config-if)# exit
+R1(config)# router rip
+R1(config-router)# version 2
+R1(config-router)# network 192.168.1.0
+R1(config-router)# network 10.0.0.0
+R1(config-router)# no auto-summary
+R1(config-router)# exit
+! extended ACL → 放离源最近：R1 G0/0 in
+R1(config)# access-list 110 deny tcp host 192.168.1.10 host 192.168.2.10 eq 23
+R1(config)# access-list 110 permit ip any any
+R1(config)# interface g0/0
+R1(config-if)# ip access-group 110 in
+R1(config-if)# end
+R1# copy running-config startup-config
+
+! ===== R2 =====
+R2(config)# interface g0/0
+R2(config-if)# ip address 192.168.2.1 255.255.255.0
+R2(config-if)# no shutdown
+R2(config)# interface s0/0/0
+R2(config-if)# ip address 10.0.0.2 255.255.255.252
+R2(config-if)# no shutdown
+R2(config)# router rip
+R2(config-router)# version 2
+R2(config-router)# network 192.168.2.0
+R2(config-router)# network 10.0.0.0
+R2(config-router)# no auto-summary
+
+! ===== 检查 =====
+R1# show ip interface brief        ← 两个接口 up / up
+R1# show ip route                  ← 有 R 192.168.2.0/24 [120/1] via 10.0.0.2
+R1# show access-lists              ← 110 两行，看 matches
+R1# show ip interface g0/0         ← Inbound access list is 110
+```
+
+如果要求改成 standard（挡 192.168.1.10 访问整个 192.168.2.0）：`access-list 10 deny host 192.168.1.10` + `access-list 10 permit any`，挂在 **R2 G0/0 out**（离目的地最近）。
+
+---
+
+## 10. 🔴 Final Review 里的命令陷阱
+
+| 题 | 错误写法 | 错在哪 | 正确 |
+|---|---|---|---|
+| Q9 | `Router# router rip` | 提示符：`#` 不能配置 | `Router(config)# router rip` |
+| Q9 | `Router(config)# rip` | 命令名 | `router rip` |
+| Q16 | `Router# access-list 10 permit any` | 提示符 | `Router(config)# access-list 10 permit any` |
+| Q16 | `access-list 101 permit any` | 101 是 extended，要写协议和目的 | `access-list 101 permit ip any any` |
+| Q12 | `access-list 22 permit any any` | standard 只能一个地址 | `access-list 22 permit any` |
+| Q12 | `access-list 22 deny host 192.5.5.25 0.0.0.0` | host 和 0.0.0.0 重复 | `deny host 192.5.5.25` 或 `deny 192.5.5.25 0.0.0.0` |
+| Q17 | `access-list 148 permit 201.100.11.2 0.0.0.0` | 编号是 extended，写法是 standard | `access-list 48 …` |
+| Q21 | `access-list 128 permit tcp host 192.168.100.31 eq 23` | 缺目的地址 | `… host 192.168.100.31 any eq 23` |
+| Q19 | `Router1(config)# access-list 10 in E0` | 不是挂接口的命令 | `interface e0` → `ip access-group 10 in` |
+| Q19 | `Router1(config-if)# access-list 10 in` | 同上 | `ip access-group 10 in` |
+| Q19 | `Router2(config)# access-group 10 out` | 缺 `ip`、不在接口模式 | `interface e0` → `ip access-group 10 out` |
+| Q8 | 以为 `ip route 172.16.1.0 …` 是默认路由 | 默认路由目的是 0.0.0.0 0.0.0.0 | `ip route 0.0.0.0 0.0.0.0 …` |

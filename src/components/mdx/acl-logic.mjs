@@ -210,11 +210,20 @@ const inNet = (iface, ip) => iface.net && wcMatch(ipToInt(iface.net), maskToWild
 // Routing table of one router: its connected networks, plus a default toward the iface with `peer`/`cloud`.
 export function routingTable(router) {
   const rows = router.ifaces.filter((f) => f.net).map((f) => ({ net: `${f.net}/${f.prefix}`, iface: f.name, how: "connected" }));
-  const def = router.ifaces.find((f) => f.peer || f.cloud);
+  for (const f of router.ifaces) for (const r of f.remote ?? []) rows.push({ net: r, iface: f.name, how: `经 ${f.peer ?? "外部"}` });
+  const def = defaultIf(router);
   if (def) rows.push({ net: "其他（默认）", iface: def.name, how: def.peer ? `经 ${def.peer}` : "去外部网络" });
   return rows;
 }
-const lookup = (router, ip) => router.ifaces.find((f) => inNet(f, ip)) ?? router.ifaces.find((f) => f.peer || f.cloud);
+// `remote: ["a.b.c.d/n"]` on an interface = networks behind the router on that side (a learned route);
+// `default: true` picks which peer / cloud interface carries the default route (otherwise the first one).
+const inCidr = (cidr, ip) => {
+  const [n, p] = cidr.split("/");
+  return wcMatch(ipToInt(n), maskToWildcard(prefixToMask(Number(p))), ip);
+};
+const defaultIf = (router) => router.ifaces.find((f) => f.default) ?? router.ifaces.find((f) => f.peer || f.cloud);
+const lookup = (router, ip) =>
+  router.ifaces.find((f) => inNet(f, ip)) ?? router.ifaces.find((f) => (f.remote ?? []).some((c) => inCidr(c, ip))) ?? defaultIf(router);
 const ingressOf = (topo, ip) => {
   for (const r of topo.routers) {
     const f = r.ifaces.find((x) => inNet(x, ip));
@@ -246,7 +255,8 @@ export function walkPacket(topo, rules, apply, pkt) {
     } else hop.steps.push({ step: 2, label: "Inbound ACL", text: `${inIf.name} 没有入站 ACL → 放行` });
     const out = lookup(cur, pkt.dst);
     hop.outIf = out.name;
-    hop.steps.push({ step: 3, label: "查路由表", text: `${intToIp(pkt.dst)} → ${out.net ? `${out.net}/${out.prefix} 直连` : out.peer ? `默认路由，经 ${out.peer}` : "外部网络"}，从 ${out.name} 出去` });
+    const how = inNet(out, pkt.dst) ? `${out.net}/${out.prefix} 直连` : (out.remote ?? []).some((c) => inCidr(c, pkt.dst)) ? `${out.remote.find((c) => inCidr(c, pkt.dst))}，经 ${out.peer ?? "外部"}` : out.peer ? `默认路由，经 ${out.peer}` : "外部网络";
+    hop.steps.push({ step: 3, label: "查路由表", text: `${intToIp(pkt.dst)} → ${how}，从 ${out.name} 出去` });
     if (out === inIf) return { verdict: "drop", hops, why: "出口和入口是同一个接口，这个包不需要经过路由器" };
     const outApp = apply.find((a) => a.router === cur.name && a.iface === out.name && a.dir === "out");
     if (outApp) {
@@ -254,7 +264,7 @@ export function walkPacket(topo, rules, apply, pkt) {
       hop.steps.push({ step: 4, label: `Outbound ACL（${out.name} out）`, acl: r });
       if (r.action === "deny") return { verdict: "deny", where: `${cur.name} ${out.name} out`, hops, acl: r };
     } else hop.steps.push({ step: 4, label: "Outbound ACL", text: `${out.name} 没有出站 ACL → 放行` });
-    if (!out.peer) return { verdict: "permit", hops, checked: hops.some((h) => h.steps.some((s) => s.acl)) };
+    if (!out.peer || (out.net && inNet(out, pkt.dst))) return { verdict: "permit", hops, checked: hops.some((h) => h.steps.some((s) => s.acl)) };
     const next = topo.routers.find((r) => r.name === out.peer);
     cur = next;
     inIf = next.ifaces.find((f) => f.peer === hop.router);
@@ -351,7 +361,276 @@ const LAB4_PACKETS = [
   { src: "10.0.0.1", dst: "192.168.2.2", proto: "icmp", label: "R1 ping PC2（源 10.0.0.1）" },
 ];
 
+// ---------- Final Review exhibits (5190 review q.pptx) ----------
+// Addresses of hosts are not given in the exhibits; .10 / .20 / .25 / .63 hosts below are mine except where the question names them.
+const Q12_TOPO = {
+  label: "Final Review Q12（Router A — Router B）",
+  routers: [
+    { name: "A", ifaces: [{ name: "fa0/0", net: "192.5.5.0", prefix: 24 }, { name: "s0/0", peer: "B" }] },
+    { name: "B", ifaces: [{ name: "fa0/0", net: "210.93.105.0", prefix: 24 }, { name: "s0/1", peer: "A" }] },
+  ],
+};
+const Q12_HOSTS = { "192.5.5.25": "题目要挡的主机 192.5.5.25", "192.5.5.26": "同网段另一台 192.5.5.26", "210.93.105.10": "210.93.105.0 网段的主机" };
+const Q12_PACKETS = [
+  { src: "192.5.5.25", dst: "210.93.105.10", label: "① 192.5.5.25 → 210.93.105.10（要挡）" },
+  { src: "192.5.5.26", dst: "210.93.105.10", label: "② 192.5.5.26 → 210.93.105.10（要放）" },
+  { src: "210.93.105.10", dst: "192.5.5.25", label: "③ 210.93.105.10 → 192.5.5.25（反方向）" },
+];
+const Q19_TOPO = {
+  label: "Final Review Q18–19（Router1 — Router2）",
+  routers: [
+    { name: "Router1", ifaces: [{ name: "E0", net: "192.168.1.0", prefix: 24 }, { name: "S0", peer: "Router2" }] },
+    { name: "Router2", ifaces: [{ name: "E0", net: "192.168.2.0", prefix: 24 }, { name: "S1", peer: "Router1" }] },
+  ],
+};
+const Q19_PACKETS = [
+  { src: "192.168.1.10", dst: "192.168.2.20", label: "① 192.168.1.10 → 192.168.2.20（要挡）" },
+  { src: "192.168.2.20", dst: "192.168.1.10", label: "② 192.168.2.20 → 192.168.1.10（反方向）" },
+];
+const Q22_TOPO = {
+  label: "Final Review Q22（Sales — Payroll，Sales 另一边是 ISP）",
+  routers: [
+    {
+      name: "Sales",
+      ifaces: [
+        { name: "fa0/1", net: "192.0.2.0", prefix: 24 },
+        { name: "fa0/0", peer: "Payroll", remote: ["172.29.7.0/24"] },
+        { name: "s0/0", cloud: true, default: true, label: "ISP" },
+      ],
+    },
+    { name: "Payroll", ifaces: [{ name: "fa0/0", peer: "Sales" }, { name: "fa0/1", net: "172.29.7.0", prefix: 24 }] },
+  ],
+};
+const Q22_HOSTS = { "192.0.2.63": "Sales 的 192.0.2.63（要挡）", "192.0.2.64": "Sales 的另一台 192.0.2.64", "172.29.7.10": "Payroll LAN 的主机", "8.8.8.8": "Internet 上的主机" };
+const Q22_PACKETS = [
+  { src: "192.0.2.63", dst: "172.29.7.10", label: "① .63 → Payroll LAN（要挡）" },
+  { src: "192.0.2.64", dst: "172.29.7.10", label: "② .64 → Payroll LAN（要放）" },
+  { src: "192.0.2.63", dst: "8.8.8.8", label: "③ .63 → Internet（要放）" },
+  { src: "8.8.8.8", dst: "172.29.7.10", label: "④ Internet → Payroll LAN（要放）" },
+];
+const Q24_TOPO = {
+  label: "Final Review Q24（Limerick — Shannon — Internet）",
+  routers: [
+    {
+      name: "Limerick",
+      ifaces: [
+        { name: "Fa0/1", net: "172.20.123.0", prefix: 24 },
+        { name: "Fa0/0", net: "172.19.123.0", prefix: 24 },
+        { name: "S0/0", peer: "Shannon" },
+      ],
+    },
+    {
+      name: "Shannon",
+      ifaces: [
+        { name: "S0/0", peer: "Limerick", remote: ["172.19.123.0/24", "172.20.123.0/24"] },
+        { name: "S0/1", cloud: true, default: true, label: "Internet" },
+        { name: "Fa0/0", net: "192.0.2.0", prefix: 24 },
+      ],
+    },
+  ],
+};
+const Q24_HOSTS = { "172.19.123.5": "Limerick LAN 主机", "172.20.123.5": "172.20.123.0 网段主机", "192.0.2.10": "Shannon LAN 主机", "8.8.8.8": "Internet 主机" };
+const Q24_PACKETS = [
+  { src: "172.19.123.5", dst: "192.0.2.10", label: "① Limerick LAN → Shannon LAN（要挡）" },
+  { src: "172.19.123.5", dst: "8.8.8.8", label: "② Limerick LAN → Internet（要放）" },
+  { src: "172.20.123.5", dst: "192.0.2.10", label: "③ 172.20.123.0 → Shannon LAN（要放）" },
+  { src: "8.8.8.8", dst: "192.0.2.10", label: "④ Internet → Shannon LAN（要放）" },
+];
+
+// The two example ACLs from the final-review page (deny 192.168.1.10; deny its SSH to 10.0.0.5). Addresses of the second server are mine.
+const SNIP_TOPO = {
+  label: "复习页例子：R1（192.168.1.0）— R2（10.0.0.0、172.16.1.0）",
+  routers: [
+    { name: "R1", ifaces: [{ name: "G0/0", net: "192.168.1.0", prefix: 24 }, { name: "S0/0", peer: "R2" }] },
+    { name: "R2", ifaces: [{ name: "S0/0", peer: "R1" }, { name: "G0/0", net: "10.0.0.0", prefix: 24 }, { name: "G0/1", net: "172.16.1.0", prefix: 24 }] },
+  ],
+};
+const SNIP_HOSTS = { "192.168.1.10": "PC 192.168.1.10（被限制的人）", "192.168.1.20": "PC 192.168.1.20", "10.0.0.5": "服务器 10.0.0.5", "172.16.1.9": "另一台服务器 172.16.1.9" };
+const SNIP_PACKETS = [
+  { src: "192.168.1.10", dst: "10.0.0.5", proto: "tcp", sport: 50000, dport: 22, label: "① .10 → 10.0.0.5 SSH（tcp 22）" },
+  { src: "192.168.1.10", dst: "10.0.0.5", proto: "tcp", sport: 50001, dport: 80, label: "② .10 → 10.0.0.5 网页（tcp 80）" },
+  { src: "192.168.1.10", dst: "172.16.1.9", proto: "tcp", sport: 50002, dport: 22, label: "③ .10 → 172.16.1.9 SSH" },
+  { src: "192.168.1.20", dst: "10.0.0.5", proto: "tcp", sport: 50003, dport: 22, label: "④ .20 → 10.0.0.5 SSH" },
+];
+
 export const ACL_PRESETS = [
+  {
+    id: "snipstd",
+    label: "例子 · Standard ACL 10，放 R2 G0/0 out（离目的地近）",
+    note: "目标：192.168.1.10 不能访问 10.0.0.0 网段。standard 只看源，所以放在离目的地最近的 R2 G0/0 out：.10 去 10.0.0.5 的所有服务都被挡，去 172.16.1.9 不受影响。",
+    acl: "access-list 10 deny host 192.168.1.10\naccess-list 10 permit any",
+    topo: SNIP_TOPO,
+    hosts: SNIP_HOSTS,
+    apply: [{ router: "R2", iface: "G0/0", dir: "out" }],
+    packets: SNIP_PACKETS,
+  },
+  {
+    id: "snipstdbad",
+    label: "例子 · 同一个 Standard ACL 放错：R1 G0/0 in（离源近）",
+    note: "standard 放在离源近的地方：.10 去哪里都不行了（③ 去 172.16.1.9 也被挡），这就是「standard 要放离目的地近」的原因。",
+    acl: "access-list 10 deny host 192.168.1.10\naccess-list 10 permit any",
+    topo: SNIP_TOPO,
+    hosts: SNIP_HOSTS,
+    apply: [{ router: "R1", iface: "G0/0", dir: "in" }],
+    packets: SNIP_PACKETS,
+  },
+  {
+    id: "snipext",
+    label: "例子 · Extended ACL 110，放 R1 G0/0 in（离源近）",
+    note: "只挡 .10 → 10.0.0.5 的 SSH（tcp 22）。条件够细，放在离源最近的 R1 G0/0 in，被拒的包一进 R1 就丢，不占串口带宽；其他流量都不受影响。",
+    acl: "access-list 110 deny tcp host 192.168.1.10 host 10.0.0.5 eq 22\naccess-list 110 permit ip any any",
+    topo: SNIP_TOPO,
+    hosts: SNIP_HOSTS,
+    apply: [{ router: "R1", iface: "G0/0", dir: "in" }],
+    packets: SNIP_PACKETS,
+  },
+  {
+    id: "q12c",
+    label: "Q12 选项 C：deny 192.5.5.25 0.0.0.0 + permit any",
+    note: "Standard ACL 只看源 → 放在离目的地 210.93.105.0 最近的 B fa0/0 out。0.0.0.0 = 只匹配这一个地址。",
+    acl: "access-list 22 deny 192.5.5.25 0.0.0.0\naccess-list 22 permit any",
+    topo: Q12_TOPO,
+    hosts: Q12_HOSTS,
+    apply: [{ router: "B", iface: "fa0/0", dir: "out" }],
+    packets: Q12_PACKETS,
+  },
+  {
+    id: "q12d",
+    label: "Q12 选项 D：deny host 192.5.5.25 + permit any",
+    note: "host 192.5.5.25 和 192.5.5.25 0.0.0.0 完全等价，结果和选项 C 一样。",
+    acl: "access-list 22 deny host 192.5.5.25\naccess-list 22 permit any",
+    topo: Q12_TOPO,
+    hosts: Q12_HOSTS,
+    apply: [{ router: "B", iface: "fa0/0", dir: "out" }],
+    packets: Q12_PACKETS,
+  },
+  {
+    id: "q12a",
+    label: "Q12 选项 A：只有 deny，没有 permit",
+    note: "少了 permit any → 所有人都撞上最后的 implicit deny，连 .26 也过不去。",
+    acl: "access-list 22 deny 192.5.5.25 0.0.0.0",
+    topo: Q12_TOPO,
+    hosts: Q12_HOSTS,
+    apply: [{ router: "B", iface: "fa0/0", dir: "out" }],
+    packets: Q12_PACKETS,
+  },
+  {
+    id: "q12e",
+    label: "Q12 选项 E：deny 192.5.5.0 0.0.0.255",
+    note: "通配符 0.0.0.255 = 整个 192.5.5.0 网段都被挡，误伤 .26。",
+    acl: "access-list 22 deny 192.5.5.0 0.0.0.255\naccess-list 22 permit any",
+    topo: Q12_TOPO,
+    hosts: Q12_HOSTS,
+    apply: [{ router: "B", iface: "fa0/0", dir: "out" }],
+    packets: Q12_PACKETS,
+  },
+  {
+    id: "q19d",
+    label: "Q19 选项 D：Router2 E0 out ✅",
+    note: "过滤「去 192.168.2.0 的流量」= 在 Router2 往 192.168.2.0 发出去的那个口（E0）的 out 方向。",
+    acl: "access-list 10 deny 192.168.1.0 0.0.0.255\naccess-list 10 permit any",
+    topo: Q19_TOPO,
+    apply: [{ router: "Router2", iface: "E0", dir: "out" }],
+    packets: Q19_PACKETS,
+  },
+  {
+    id: "q19c",
+    label: "Q19 选项 C：Router2 S1 out ✗",
+    note: "S1 out 管的是从 Router2 发回 Router1 的包，源是 192.168.2.x，不会命中 deny；去 2.0 的包根本不从 S1 出去。",
+    acl: "access-list 10 deny 192.168.1.0 0.0.0.255\naccess-list 10 permit any",
+    topo: Q19_TOPO,
+    apply: [{ router: "Router2", iface: "S1", dir: "out" }],
+    packets: Q19_PACKETS,
+  },
+  {
+    id: "q19e",
+    label: "Q19 选项 E：Router1 E0 out ✗",
+    note: "Router1 E0 out 管的是送进 192.168.1.0 的包，源不是 1.0，ACL 形同虚设。",
+    acl: "access-list 10 deny 192.168.1.0 0.0.0.255\naccess-list 10 permit any",
+    topo: Q19_TOPO,
+    apply: [{ router: "Router1", iface: "E0", dir: "out" }],
+    packets: Q19_PACKETS,
+  },
+  {
+    id: "q22d",
+    label: "Q22 选项 D：Sales fa0/0 out ✅",
+    note: "选项里没有理想位置 Payroll fa0/1 out；Sales fa0/0 out 只管去 Payroll 那边的包，.63 去 Internet 不受影响。",
+    acl: "access-list 26 deny host 192.0.2.63\naccess-list 26 permit any",
+    topo: Q22_TOPO,
+    hosts: Q22_HOSTS,
+    apply: [{ router: "Sales", iface: "fa0/0", dir: "out" }],
+    packets: Q22_PACKETS,
+  },
+  {
+    id: "q22c",
+    label: "Q22 选项 C：Sales fa0/0 in ✗",
+    note: "fa0/0 in 管的是从 Payroll 进 Sales 的包，方向反了，.63 发出去的包照样过。",
+    acl: "access-list 26 deny host 192.0.2.63\naccess-list 26 permit any",
+    topo: Q22_TOPO,
+    hosts: Q22_HOSTS,
+    apply: [{ router: "Sales", iface: "fa0/0", dir: "in" }],
+    packets: Q22_PACKETS,
+  },
+  {
+    id: "q22b",
+    label: "Q22 选项 B：Payroll fa0/0 out ✗",
+    note: "Payroll fa0/0 out 是从 Payroll 发往 Sales 的方向，源是 172.29.7.x，挡不到 .63。",
+    acl: "access-list 26 deny host 192.0.2.63\naccess-list 26 permit any",
+    topo: Q22_TOPO,
+    hosts: Q22_HOSTS,
+    apply: [{ router: "Payroll", iface: "fa0/0", dir: "out" }],
+    packets: Q22_PACKETS,
+  },
+  {
+    id: "q22best",
+    label: "Q22 课本最佳：Payroll fa0/1 out",
+    note: "Standard ACL 的标准答案位置：离目的地 172.29.7.0 最近的接口出方向。选项里没给，但简答题要会说。",
+    acl: "access-list 26 deny host 192.0.2.63\naccess-list 26 permit any",
+    topo: Q22_TOPO,
+    hosts: Q22_HOSTS,
+    apply: [{ router: "Payroll", iface: "fa0/1", dir: "out" }],
+    packets: Q22_PACKETS,
+  },
+  {
+    id: "q24b",
+    label: "Q24 选项 B：ACL 56，Shannon Fa0/0 out ✅",
+    note: "Limerick LAN = 172.19.123.0/24（Fa0/0 那边）。Standard → 离目的地 Shannon LAN 最近的 Shannon Fa0/0 out。",
+    acl: "access-list 56 deny 172.19.123.0 0.0.0.255\naccess-list 56 permit any",
+    topo: Q24_TOPO,
+    hosts: Q24_HOSTS,
+    apply: [{ router: "Shannon", iface: "Fa0/0", dir: "out" }],
+    packets: Q24_PACKETS,
+  },
+  {
+    id: "q24c",
+    label: "Q24 选项 C：ACL 61，通配符 0.0.0.0 ✗",
+    note: "172.19.123.0 0.0.0.0 只匹配「172.19.123.0」这一个地址（网络号本身），真正的主机 .5 一个也挡不住。",
+    acl: "access-list 61 deny 172.19.123.0 0.0.0.0\naccess-list 61 permit any",
+    topo: Q24_TOPO,
+    hosts: Q24_HOSTS,
+    apply: [{ router: "Shannon", iface: "Fa0/0", dir: "out" }],
+    packets: Q24_PACKETS,
+  },
+  {
+    id: "q24a",
+    label: "Q24 选项 A：ACL 42 写了目的地址 ✗",
+    note: "42 是 standard 编号，后面不能写目的地址 → 第一行语法错误（路由器不接受），只剩 permit any，什么都挡不住。",
+    acl: "access-list 42 deny 172.19.123.0 0.0.0.255 192.0.2.0 0.0.0.255\naccess-list 42 permit any",
+    topo: Q24_TOPO,
+    hosts: Q24_HOSTS,
+    apply: [{ router: "Shannon", iface: "Fa0/0", dir: "out" }],
+    packets: Q24_PACKETS,
+  },
+  {
+    id: "q24ext",
+    label: "Q24 进阶：改用 extended，放在离源近的 Limerick Fa0/0 in",
+    note: "如果允许用 extended（同时看源和目的），就放在离源最近的 Limerick Fa0/0 in，被拒的包一进门就丢。",
+    acl: "access-list 124 deny ip 172.19.123.0 0.0.0.255 192.0.2.0 0.0.0.255\naccess-list 124 permit ip any any",
+    topo: Q24_TOPO,
+    hosts: Q24_HOSTS,
+    apply: [{ router: "Limerick", iface: "Fa0/0", dir: "in" }],
+    packets: Q24_PACKETS,
+  },
   {
     id: "board3a",
     label: "板书 p.3 ⓐ：先 permit 主机",
