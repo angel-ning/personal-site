@@ -10,7 +10,7 @@ tags: [Practice, FinalReview, OpenBook, ShortAnswer, LongQuestion]
 ---
 # ISOM 5070 期末模拟题 · SA + LA
 
-**总复习页**：[期末总复习（Ctrl+F 用）](../final-review/)
+**总复习页**：[期末总复习（Ctrl+F 用）](../final-review/) · **题库**：[SA 预测题库（158 题，答案全展开）](../final-sa-bank/)
 
 > **怎么用**：题型不确定，所以简答（SA）和情景长题（LA）都练。先在框里**用英文写**，写完再点开参考答案，按得分点自评。内容存在这个浏览器里，刷新不会丢。  
 > 每题下面都写了「🔎 搜」——就是考试时该在总复习页按 Ctrl+F 搜的词，**顺便练「看到题 → 想到搜什么」这一步**，这在开卷考里最省时间。  
