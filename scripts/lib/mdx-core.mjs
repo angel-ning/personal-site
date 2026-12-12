@@ -84,6 +84,7 @@ import { RECEIPT_PRESETS, traceCopies } from "../../src/components/mdx/copy-trac
 import { GATES, PATHS, RECORDS, USERS, WORKPAPER, evaluateGate } from "../../src/components/mdx/permission-gate-logic.mjs";
 import { CONTROL_MODES, SUPPLIERS, VERDICT_LABEL, assessTraining, gateDecision, memoryWalk } from "../../src/components/mdx/grc-talk-logic.mjs";
 import { SUBGROUP_PRESETS, subgroupCheck } from "../../src/components/mdx/subgroup-logic.mjs";
+import { GROUP_PRESETS as RATE_GROUPS, ROUTE_PRESETS as RATE_ROUTES, groupPeriod, practiceQuestion, ratePct, routeRates } from "../../src/components/mdx/rate-logic.mjs";
 import { CRITERIA as DQ_CRITERIA, NEEDS_LABEL as DQ_NEEDS, checkRows as dqCheckRows, dimLabel as dqDim, fmtAmount as dqAmount } from "../../src/components/mdx/data-quality-logic.mjs";
 import { ACC_PRESETS, METHODS as ACC_METHODS, confusion as accConfusion, pct as accPct, representation as accRep } from "../../src/components/mdx/accuracy-trap-logic.mjs";
 import { CHANGE_PRESETS, CHANGES as CI_CHANGES, STATUS as CI_STATUS, assessChange } from "../../src/components/mdx/change-impact-logic.mjs";
@@ -120,6 +121,7 @@ const lifecycleQuiz = readJson("src/components/mdx/data/lifecycle-quiz.json");
 const lec4Quiz = readJson("src/components/mdx/data/lec4-quiz.json");
 const lec5Quiz = readJson("src/components/mdx/data/lec5-quiz.json");
 const lec6Quiz = readJson("src/components/mdx/data/lec6-quiz.json");
+const finalQuiz = readJson("src/components/mdx/data/final-quiz.json");
 const note = (t) => para({ type: "emphasis", children: [text(t)] });
 const relTable = (r) => table(r.cols, r.rows.map((row) => row.map(String)));
 
@@ -1902,6 +1904,38 @@ const components = {
   },
   Lec6SortQuiz(_node, a) {
     const set = lec6Quiz[a.set] ?? lec6Quiz.rrs;
+  FinalSortQuiz(_node, a) {
+    const set = finalQuiz[a.set] ?? finalQuiz.mix;
+    const label = (id) => set.options.find((o) => o.id === id).label;
+    return [note(`（网页版此处是点选练习：${set.title}；下表是全部题目和答案）`), table(["情景", "答案", "理由"], set.items.map((it) => [it.q, strong(label(it.a)), it.why]))];
+  },
+  RateLab() {
+    const out = [note("（网页版此处可以改四格的数、切换预设、随机出题；下表是预设的结果）")];
+    for (const p of RATE_ROUTES) {
+      const r = routeRates(p.counts);
+      const c = p.counts;
+      out.push(para(strong(p.label)));
+      out.push(table(["指标", "公式", "结果"], [
+        ["误报率 FPR", `FP ÷ (FP + TN) = ${c.fp} ÷ ${r.neg}`, ratePct(r.fpr)],
+        ["漏报率 FNR", `FN ÷ (FN + TP) = ${c.fn} ÷ ${r.pos}`, ratePct(r.fnr)],
+        ["整体准确率", `(TP + TN) ÷ N = ${c.tp + c.tn} ÷ ${r.n}`, ratePct(r.acc)],
+        ...r.traps.map((t) => [`✗ 陷阱：${t.label}`, t.why, ratePct(t.value)]),
+      ]));
+      out.push(para(text(p.note)));
+    }
+    out.push(para(strong("练习题（网页版可以一直出新题）")));
+    out.push(table(["题目", "问", "算法"], [0, 1, 2, 3].map((i) => { const q = practiceQuestion(i); return [q.stem, q.wording, `${q.steps} = ${ratePct(q.answer)}`]; })));
+    for (const p of RATE_GROUPS) {
+      const r = groupPeriod(p);
+      out.push(para(strong(p.label)));
+      out.push(table(["组", ...p.periods], [
+        ...p.groups.map((g, gi) => [g, ...p.cells[gi].map((c, k) => `${c.ok} / ${c.n} = ${ratePct(r.cellRates[gi][k])}`)]),
+        ["整体", ...r.colTot.map((t) => `${t.ok} / ${t.n} = ${ratePct(t.rate)}`)],
+      ]));
+      out.push(para(text(`${r.verdict} ${p.note}`)));
+    }
+    return out;
+  },
     const label = (id) => set.options.find((o) => o.id === id).label;
     return [note(`（网页版此处是点选练习：${set.title}；下表是全部题目和答案）`), table(["情景", "答案", "理由"], set.items.map((it) => [it.q, strong(label(it.a)), it.why]))];
   },
