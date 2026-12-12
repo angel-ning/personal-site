@@ -3,8 +3,8 @@ title:
   en: "Final Review · Start Here (ISOM 5100)"
   zh: "期末总复习 · 从这里开始（ISOM 5100）"
 summary:
-  en: "Built on the official Exam Study Guidelines: the exam format (14 December, 2.5 hours, open hard-copy notes, 80% new short cases under 250 words, 20% essays under 300 words), what each guideline sentence means for revision, a time plan, a 250-word answer skeleton, the whole course on one table, how to cite a class case in one sentence, a drill that matches new scenarios to the class case you should cite, and full model answers to the four sample questions in the guideline (OTISLINE-type challenges, HRBPS-type 'what would you do differently', Rexel-type IT governance, and cloud deployment models)."
-  zh: "按老师的 Exam Study Guidelines 整理：考试形式（12 月 14 日、2.5 小时、只能带纸质笔记、80% 新短案例每题 250 词以内、20% 论述 300 词以内）、指南每一句对复习意味着什么、时间分配、250 词答案骨架、一张表看完整门课、怎么用一句话引用课上案例、「新情景 → 引用哪个课上案例」点选练习，以及指南里四道样题的完整参考答案（OTISLINE 型实施挑战、HRBPS 型「重来会怎么做」、Rexel 型 IT 治理、云部署模型论述）。"
+  en: "Built on the official Exam Study Guidelines: the exam format (14 December, 2.5 hours, open hard-copy notes, 80% new short cases under 250 words, 20% essays under 300 words), what each guideline sentence means for revision, a 250-word answer skeleton, the whole course on one table, how to cite a class case in one sentence, a drill that matches new scenarios to the class case you should cite, and full model answers to the four sample questions in the guideline (OTISLINE-type challenges, HRBPS-type 'what would you do differently', Rexel-type IT governance, and cloud deployment models)."
+  zh: "按老师的 Exam Study Guidelines 整理：考试形式（12 月 14 日、2.5 小时、只能带纸质笔记、80% 新短案例每题 250 词以内、20% 论述 300 词以内）、指南每一句对复习意味着什么、250 词答案骨架、一张表看完整门课、怎么用一句话引用课上案例、「新情景 → 引用哪个课上案例」点选练习，以及指南里四道样题的完整参考答案（OTISLINE 型实施挑战、HRBPS 型「重来会怎么做」、Rexel 型 IT 治理、云部署模型论述）。"
 date: 2026-12-12
 tags: [FinalReview, ExamGuide, OTISLINE, HRBPS, Rexel, IT Governance, Cloud Deployment]
 ---
@@ -28,7 +28,7 @@ tags: [FinalReview, ExamGuide, OTISLINE, HRBPS, Rexel, IT Governance, Cloud Depl
 
 - **[1. 考试形式](#1-考试形式)**
 - **[2. 指南逐句解读：该怎么复习](#2-指南逐句解读该怎么复习)**
-- **[3. 考场时间分配和 250 词骨架](#3-考场时间分配和-250-词骨架)**
+- **[3. 250 词答案骨架](#3-250-词答案骨架)**
 - **[4. 一张表看完整门课](#4-一张表看完整门课)**
 - **[5. 认题型：新案例 → 框架 → 引用哪个课上案例](#5-认题型新案例--框架--引用哪个课上案例)**
 - **[6. 指南样题一：OTISLINE 型（实施挑战）](#6-指南样题一otisline-型实施挑战)**
@@ -85,16 +85,9 @@ tags: [FinalReview, ExamGuide, OTISLINE, HRBPS, Rexel, IT Governance, Cloud Depl
 
 ---
 
-## 3. 🔴 考场时间分配和 250 词骨架
+## 3. 🔴 250 词答案骨架
 
-指南没说有几个短案例、每个案例几问（推断：参考学长学姐的说法，大约 4 个案例，写下来相当于 5 篇左右的短文）。按 2.5 小时、80 / 20 的分值：
-
-| 时间             | 做什么                                                                |
-| -------------- | ------------------------------------------------------------------ |
-| **0–5 分钟**     | 通读所有题目，每题圈出**问的是哪个决定**（挑战？重来？治理？要不要投资？上线还是回滚？），在题号旁边写上框架名和要引用的课上案例 |
-| **5–120 分钟**   | 题型 I：每个 250 词的答案约 **20–25 分钟**：3 分钟列提纲 → 15 分钟写 → 2 分钟数词、补案例引用     |
-| **120–145 分钟** | 题型 II 论述：5 分钟提纲 + 20 分钟写                                           |
-| **145–150 分钟** | 检查：每题有没有明确结论？有没有点名框架？有没有超词数？                                       |
+指南没说有几个短案例、每个案例几问（推断：参考学长学姐的说法，大约 4 个案例）。每个答案都按下面的骨架写；按题型分类的证据清单和英文标准段落见 [Cheat Sheet 的 B 部分](../final-1-cheatsheet/)。
 
 > **⚠️ ⚠️ 250 词其实很短**
 >

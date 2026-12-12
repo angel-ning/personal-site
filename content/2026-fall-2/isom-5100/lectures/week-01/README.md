@@ -439,6 +439,58 @@ IT 部门决定**怎么**做；经理决定**值不值得做、要达到什么�
 >
 > **Management response (briefly).** Strong senior sponsorship, involving affected groups in the design, redefining middle-management roles, training, and a phased roll-out.
 
+### 5.4 🔴 老师的案例讨论课件：*Otis.pptx*
+
+老师后来发的 *Otis.pptx*（11 页）把这一案例的结论写全了，下面按课件整理。和上面 4.2–5.3 的内容一致，补充的是**四维框架的官方定义**、**上线后发生了什么**和**考试会怎么出**。
+
+> **✍️ 四维框架的定义（Slide 4）（课堂答案）**
+>
+> 课件标题：*Evaluating the Impact of a New IT System*，一个判断新系统对公司冲击的四镜头框架：
+>
+> | 维度             | 课件定义                                                                | 中文                  |
+> | -------------- | ------------------------------------------------------------------- | ------------------- |
+> | **Structure**  | How the system reshapes the way the company is organized            | 系统怎样重塑公司的组织方式       |
+> | **Complexity** | Whether the company can handle the complexity the system introduces | 公司**能不能驾驭**系统带来的复杂性 |
+> | **People**     | How the system changes incentives, roles and behaviour of employees | 系统怎样改变员工的激励、角色和行为   |
+> | **Process**    | How business processes change once the system is in place           | 系统上线后业务流程怎样改变       |
+>
+> 注意 Complexity 的定义：不只是「系统本身复杂」，而是**这家公司驾驭得了吗**（Otis 以前几乎不用技术）。
+
+> **✍️ OTISLINE 对 Otis 的冲击（Appendix Slide 11）（课堂答案）**
+>
+> | 维度             | 课件结论                                                             |
+> | -------------- | ---------------------------------------------------------------- |
+> | **Structure**  | 层级被压缩，管理层级比以前少；组织更扁平、反应更快                                        |
+> | **Complexity** | OTISLINE 之前几乎不用技术；Otis 不是一家懂技术的公司                                |
+> | **People**     | 新技术要求整个现场重新培训；branch 强烈抵触，因为差的 office 会被暴露；效率提高可能导致裁员            |
+> | **Process**    | callback 改由中心派工；callback 报告集中，更高效、更透明；信息流从 bottom-up 变成 top-down |
+
+> **✍️ 上线后发生了什么，以及经理的角色（Slides 6–8）（课堂答案）**
+>
+> **OTISLINE 技术上很简单，但它的实施就像公司内部爆了一颗定时炸弹**：
+>
+> - **Unanticipated**：经理没有预料到推广对组织的冲击。
+> - **Resistance**：branch 和 field manager 抵触，因为系统暴露了他们的表现。
+> - **Layoffs**：效率提高让一些岗位变得多余。
+> - **Flatter org**：现场和总部之间的管理层级变少。
+>
+> **要思考的问题**（Slide 7）：经理在 IT 决策中的角色是什么？只是出钱，然后让技术人员处理其余的事吗？Otis 说明：**实施中的问题是组织的，不是技术的**；去想清楚、解决这些组织问题，**不是技术团队的工作**。
+>
+> **Key takeaways**（Slide 8）：
+>
+> 1. **Organizational, not technical**：IT 实施失败的主要原因是组织的。
+> 2. **Managers must own IT**：业务经理要深入参与「上什么、怎么上、会遇到什么挑战」。
+> 3. **Build the capability**：这需要对技术有基本的把握，以及一套分析 IT 决策的方法。
+>
+> > *The critical IT decisions are business decisions, not technical decisions.*
+
+> **✍️ 可能的考题（Slide 9）（课堂答案）**
+>
+> - **题目形式**：一个类似 OTIS 的短案例，公司正在上一个新的 IT 系统。
+> - **要求**：用分析 OTISLINE 的 **Structure / Complexity / People / Process** 框架，指出实施挑战。
+>
+> 答题模板见上面 5.3，以及期末 Cheat Sheet 的 Q1。
+
 ---
 
 ## 6. 🔴 【第三部分 · Zara】IT for Fast Fashion（案例讨论）

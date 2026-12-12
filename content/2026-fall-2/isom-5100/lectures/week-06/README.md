@@ -36,7 +36,7 @@ tags: [IT Security, Zero Trust, ALE, ROSI, Incident Response, ERP Implementation
 
 > **📝 待补充：课堂讨论**
 >
-> - Zimmer Biomet 的课堂结论、老师对各讨论题的总结，发给我后按「课堂答案」加进对应小节。
+> - 老师的案例讨论课件 *Zimmer Biomet.pptx* 已经按「课堂答案」加进 5.13。
 > - Disruptive Technologies 课件里 Slide 11（S 曲线）和附录 Slides 35、36 的图表在导出时是空的：Slide 13 的数据和附录的 Nielsen 数据我从 pptx 里读出来，改成了表格；Slide 11 如果老师画了别的图，告诉我再补。
 
 ---
@@ -926,6 +926,61 @@ Zimmer 选择了北美全部流程一次切换，这是 big bang。第 4 周 Her
 **English answer template**
 
 > *Zimmer Biomet should keep SAP running and stabilise it, supported by a tightly controlled manual channel for priority orders only, rather than roll back. Rolling back is not a return to safety: it is a second, unrehearsed cutover that would require migrating and reconciling every transaction created since go-live, unwinding interfaces and retraining staff, and it would write off years of investment. Broad manual workarounds would keep urgent orders moving but create parallel records and hide the root causes. I would set up a stabilisation command centre that classifies every issue by root cause — software defect, configuration, data, interface, process design or user readiness — using transaction evidence rather than each group's account, and assigns an owner and deadline to each. Orders for scheduled surgeries would go through a logged manual channel with a clear end date and full reconciliation. This would change only if diagnosis showed a core design flaw that cannot be fixed quickly while errors spread into the financial statements.*
+
+### 5.13 🔴 老师的案例讨论课件：*Zimmer Biomet.pptx*
+
+和 5.11「我的建议」方向一致（继续修 + 受控手工通道，不回滚）；课件补充了**三个选项的完整利弊**、**Rich-Con Steel 反例**、**承诺升级**的提醒和**四种实施陷阱**。
+
+> **✍️ 情境和三个选项（Slides 2–5）（课堂答案）**
+>
+> **情境**：你是 Ivan Tornos，7 月 4 日上线后的那个周三。一家医院的 CEO 打你私人电话：今天早上排了膝关节手术，需要的**寄售库存**因为履约故障没到；愤怒的客户电话持续了一整周；7 月 4 日上线的 ERP 很不顺。
+>
+> | 选项                              | 好处                                                           | 坏处                                                                             |
+> | ------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+> | **① 继续运行并修复**（SAP S/4HANA 继续跑）  | 保住多年投入和标准化的运营模式；不用核对切换后的数据或拆接口；一套记录，库存和财务控制完整；向员工和客户显示对平台的信心 | 每一天不稳定都可能让客户不满、丢销售；根因不清（缺陷、数据、配置还是用户准备）；让已经被多年延期拖累的团队更疲惫；**可能对一个还没准备好的系统承诺升级** |
+> | **② 手工绕过**（紧急订单在系统外处理，等 SAP 稳定） | 马上保护优先订单和医院关系；争取时间诊断真正原因，不必全面倒退；转型继续                         | 形成平行记录，削弱库存和财务控制；手工处理带来追溯和监管风险；对账债越拖越大；临时办法容易变成永久习惯                            |
+> | **③ 回滚旧系统**（回到分散的旧环境）           | 恢复员工熟悉的流程；最快恢复可预期的履约；在重建就绪的同时止住对客户的伤害                        | 切换后的数据要核对，检查丢失和重复；旧系统的分散和成本回来，收益推迟；内部和投资者面前信誉严重受损；**回去本身又是一次有风险的系统切换**         |
+
+> **✍️ Rich-Con Steel 和 Zimmer 的决定（Slides 6–8）（课堂答案）**
+>
+> **Rich-Con Steel**：另一家处境相同的公司，**继续使用**有问题的新系统，最后倒闭：出售了各部门资产，结束五代、140 多年的家族经营；总裁说廉价进口的竞争和新电脑系统的问题导致了出售的决定。→ 继续修也可能失败。
+>
+> **Zimmer 选择继续修 ERP 的缺陷**，理由：
+>
+> - 回到旧系统不是永久的解决办法；
+> - 几乎每个新系统都有磨合问题；
+> - 回到旧系统，哪怕是暂时的，也会造成非常负面的印象。
+>
+> **反问**：问题到什么程度算太多？这个门槛是不是一直在移动？**Escalated commitment**（承诺升级）：「我们已经花了这么多时间和精力，一定要让它成功」。
+>
+> **可能的原因**：用户培训不足；系统使用不当；IT 系统不满足业务需求；供应商支持不够；软件 bug；旧数据集成。**限制**：我们不确定真正的原因；Tornos 可能也没时间查清；**决定必须在原因还不明确时做出**。
+
+> **✍️ 本来可以怎么做（Slide 9）（课堂答案）**
+>
+> **上线前**：
+>
+> - 先和旧系统**并行运行**，再全面切换；
+> - 按**工厂或产品线分阶段**推广，而不是北美一次 big bang；
+> - 用**端到端场景**检验用户能力，不只看培训出勤；
+> - 先清理和验证迁移的**库存和寄售数据**；
+> - 给上线日定明确、可衡量的 **go / no-go 标准**。
+>
+> **切换和应急**：
+>
+> - 演练系统停止工作时员工该做什么；
+> - 设一个专门修问题的团队，有清楚的问题上报步骤；
+> - 请**外部**检查公司是否就绪，不只听实施伙伴的话。
+
+> **✍️ 四种实施陷阱（Slides 10–12）（课堂答案）**
+>
+> | 类别                 | 陷阱                    | 定义                                      |
+> | ------------------ | --------------------- | --------------------------------------- |
+> | Progress pitfalls  | **Inertia**           | 所有相关方都**同意**推进之后，实施的决定和活动长期仍没有进展        |
+> |                    | **Resistance**        | 因为各方**不同意**这个方案是好主意，所以长期没有进展            |
+> | Execution pitfalls | **Mis-specification** | 配置决定做错：应用技术上能运行，但**支持不了**流程执行的需要        |
+> |                    | **Misuse**            | 新 IT 上线后用户**使用不当**，包括数据录入不正确或不完整，影响其他任务 |
+>
+> 最后一张图的两个轴是「**IT 系统的能力**」和「**用户对系统的熟悉程度**」（课件只有轴，没有象限名）。我的解读：系统能力不够偏 mis-specification，用户不熟偏 misuse。
 
 ---
 

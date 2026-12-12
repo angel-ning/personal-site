@@ -36,7 +36,7 @@ tags: [ERP, Order-to-Cash, Vendor Selection, Customization, HCM, TCO, CO7, Catha
 
 <Callout type="todo" title="待补充：课堂讨论">
 
-- 课上对 CO7 和 Cathay 的结论、ERP 课件讨论题的答案，发给我后我按「课堂答案」加进对应小节。
+- 老师的案例讨论课件 *CO7 Technologies.pptx* 和 *Cathay Smartsourcing.pptx* 已经按「课堂答案」加进 7.11 和 8.8。ERP 课件讨论题的答案，如果你记了，发给我再补。
 - 第 3 周笔记里说「Cathay 的材料不在 lec3 文件夹」，这个案例本周已经补上，见第三部分。
 
 </Callout>
@@ -1001,6 +1001,81 @@ Odoo 的线上应用市场，开发者在这里发布和销售模块，有免费
 > **Options.** Option 2 breaks the TCO limit and still needs Payworks for deposits and remittances; Option 4 takes four to six months and creates code CO7 cannot maintain.
 > **Recommendation.** Expand Payworks (or Odoo HR, if development features matter most), configure rather than customise, and revisit training and accounting integration after one year.
 
+### 7.11 🔴 老师的案例讨论课件：*CO7 Technologies.pptx*
+
+**注意**：老师的示意打分里 **① Odoo HR 排第一**，和上面 7.8「我的建议」（③ Payworks）不同。考试按课堂的思路写：先把问题分类、再比 TCO 和打分，并说明权重变了结论会不会变。
+
+<Callout type="board" title="把问题分成四类（Slides 3–5）（课堂答案）">
+
+课件先把 CO7 的人力流程画出来（招聘 → 入职 → 培训 → 派项目 → 绩效 → 敬业度 → 工资和假期），再把问题放到流程上，分成四类：
+
+| 类别 | 问题 |
+|---|---|
+| **IT 系统**（工具和数据） | 员工数据散在 Word、Excel、OneDrive 和 Teams；Excel、Payworks、Odoo 重复录入，工资报表手工搬（每期约半天）；假期用 Excel 记；纸质问卷和实体招聘栏；没有技能库和 HR 仪表盘，敏感数据的安全不清楚 |
+| **流程**（工作怎么组织） | 入职后没有定期培训，也没有培训计划；只有三个月和年度两次评估，没有岗位 KPI；没有把技能和项目匹配的方法；打卡审批、招聘和入职步骤都靠手工 |
+| **人**（容量和能力） | 一位新来的 HR 经理管两个厂；领导的信息系统经验有限；Sherbrooke 的领导力还要培养；员工敬业度难以衡量 |
+| **文化**（人们怎样应对变化） | 家庭式文化可能被快速增长拉扯；Sherbrooke 的资深员工抵触新方法和新系统；2023 年收购 Sherbrooke 后的整合风险 |
+
+**讨论题**：这些问题里，哪些能用 HCM / 工资应用解决？→ 只有第一类。
+
+</Callout>
+
+<Callout type="board" title="三年 TCO（Slide 6 和 Appendix，加元）（课堂答案）">
+
+| 方案（完整组合：ERP + HR + 工资） | 一次性 | 每年 | 三年合计 | 平均每年 |
+|---|---|---|---|---|
+| 1. Odoo HR（Standard，30 用户） | 4,275 | 20,900 | **66,975** | 22,325 |
+| 2. Odoo HR + 第三方工资模块（Custom） | 6,752 | 18,798 | **63,146** | 21,049 |
+| 3. Payworks HR + 假期 + 人力分析 | 案例没给 | 25,535 | **76,604** | 25,535 |
+| 4. 定制开发（每年约 4 小时维护） | 25,000 | 19,248 | **82,744** | 27,581 |
+| 参考：维持现状（Odoo Standard + Payworks） | – | 20,900 | 62,700 | 20,900 |
+
+计算要点：Odoo Standard 每用户每月 33.50 × 30 × 12 = 12,060；Payworks 每期 340 × 26 期 = 8,840；Custom 计划每用户每月 51.80 × 30 × 12 = 18,648（第三方模块需要 Odoo.sh 或本地部署）；Payworks 扩展后每期 518.25 × 26 = 13,475，且**不和 Odoo 集成**；第三方工资模块**没有直接存款和政府代扣代缴**；定制开发不含培训和 4–6 个月的开发延迟。30 用户、每年 26 期、每年一次 Odoo 升级是老师的假设。
+
+</Callout>
+
+<Callout type="board" title="Build vs Buy 框架和示意打分（Slides 7–8、Appendix Slide 17）（课堂答案）">
+
+| 标准 | 要问的问题 |
+|---|---|
+| Strategic value | 软件是通用品还是差异化来源？ |
+| Fit to needs | 需求有多独特？ |
+| Total cost (TCO) | 软件整个生命周期哪个更便宜？ |
+| In-house capability | 我们能运行和维护自建的软件吗？ |
+| Speed and risk | 多快需要？能接受多大的实施风险？ |
+| Integration and control | 对定制、集成和更新需要多少控制？ |
+
+**示意打分**（老师说明是课堂讨论的判断，不是案例数字；1 弱 – 5 强）：
+
+| 标准 | 权重 | 1 Odoo HR | 2 Odoo + 工资 | 3 Payworks | 4 定制 |
+|---|---|---|---|---|---|
+| 功能覆盖 | 20% | 4 | 3 | 3 | 4 |
+| 三年 TCO | 15% | 5 | 5 | 4 | 3 |
+| 集成和数据冗余 | 20% | 3 | 4 | 2 | 5 |
+| 安全、隐私和供应商风险 | 10% | 4 | 2 | 4 | 3 |
+| 维护负担和技术技能 | 15% | 5 | 2 | 5 | 1 |
+| 随增长和收购扩展 | 10% | 4 | 3 | 4 | 3 |
+| 采用和变革管理的难易 | 10% | 4 | 3 | 4 | 3 |
+| **加权总分** | 100% | **4.10** | 3.25 | 3.55 | 3.30 |
+
+在基础权重、偏重 TCO、偏重集成三种权重下，**Odoo HR 都排第一**。
+
+</Callout>
+
+<Callout type="board" title="Key takeaways（Slides 10–11）（课堂答案）">
+
+1. **从问题出发**：先把业务问题分类；没有系统能单独解决流程、文化和人的问题。
+2. **按 TCO 判断成本**：小的许可费可能藏着更大的换平台成本。
+3. **Build、buy 还是 extend**：只有现成软件不合适、自建能带来差异化或控制、**而且有内部能力**时才自建。
+4. **One source of truth**：集成比功能清单重要，要问**员工主记录放在哪里**。
+5. **能力和文化**：有限的信息系统经验和怕变化的员工会影响技术的采用。
+6. **把取舍写明**：说出各标准的权重，以及权重怎样影响选择。
+7. **增长超过了 HR**：公司小时好用的系统和流程，长大后可能不再合适。
+8. **技术代替不了清楚的流程**：HR 流程没先厘清，买 HCM 也没用；没有定义好的流程，就没有衡量人的 KPI，HCM 系统就没有用处。
+
+</Callout>
+
+
 ---
 
 # 第三部分 · 案例：Cathay Pacific
@@ -1236,6 +1311,49 @@ Odoo 的线上应用市场，开发者在这里发布和销售模块，有免费
 **如果被问「1997 年的合同条件是什么」**
 
 > Cathay required IBM to charge 10–15% below Cathay's in-house base cost, to deliver service at least as good as the existing internal capability, and to absorb all Cathay employees working in the data centre. The relationship was non-exclusive but gave IBM and Sabre preferential consideration, and was governed through weekly, monthly, quarterly (director-chaired) and semi-annual (CEO-level) reviews, with benchmarking meant to keep prices in line with the market.
+
+### 8.8 🔴 老师的案例讨论课件：*Cathay Smartsourcing.pptx*
+
+和 8.6「我的建议」方向一致（选 B，再把竞争装回去），老师把它说成**两个阶段**。
+
+<Callout type="board" title="历史和问题（Slides 2–4）（课堂答案）">
+
+| 时间 | 事件 |
+|---|---|
+| 1990 年代 | 开始 IT 外包，IT 被当作战略资源 |
+| 1997 | 推出 Smartsourcing：**IBM Global Services** 管基础设施，**Sabre** 管航空应用 |
+| 1990 年代末 | 数据中心交给 IBM，**数据中心员工全部被接收** |
+| 2002 | Smartsourcing 安排结束，改为竞争性招标；**HP** 赢得网站托管合同 |
+| 2002 以后 | 治理转变：IT 员工**管供应商，不写代码**；依赖转向平台 |
+| 到 2024 | 大规模上云：400 个应用中 **98%** 已迁移；战略供应商是 AWS，部分 Azure |
+| 2026 | 新问题：扩大供应商生态，还是继续战略伙伴？ |
+
+**旧 Smartsourcing 的问题**：
+
+- **Benchmarking**：其他供应商不愿投标（自己不是优先供应商）；Cathay 也看不清自己的内部成本。
+- **Pricing**：没有价格压力，Cathay 觉得自己没拿到好价格。
+- **People**：数据中心外包之后，（后来的）供应商没有接收 Cathay 的员工。
+
+</Callout>
+
+<Callout type="board" title="2026 年的两个选项和老师的建议（Slides 5–8）（课堂答案）">
+
+| | A 扩大生态 | B 保留战略伙伴 |
+|---|---|---|
+| 好处 | 价格竞争压力；用到各领域最好的能力；不依赖任何一家 | 连续性、责任简单；转换风险和学习成本低；有余力建立云和 AI 治理 |
+| 代价 | 整合成本、技能重复、责任分散 | benchmarking 更弱、依赖更深 |
+
+背景：Cathay 已经是多云（400 个应用的 98%，主要在 AWS）。
+
+**建议：早期选战略伙伴模式**，核心平台保留少数战略伙伴。理由：对运营的打扰最小；避免和多家供应商协调及其成本；战略伙伴懂业务，学习成本低；可靠的战略伙伴有声誉要保护；**先保可靠，把转换做好，再优化价格**。
+
+**Takeaways：两个阶段**
+
+- **Phase 1 Reliability**：早期重点是运营的可靠性，不是拿到最低价；一开始付给战略伙伴的溢价是可以接受的妥协。
+- **Phase 2 Competition**：运营顺畅后，逐步引入其他供应商；用竞争避免 **vendor holdup**（过度依赖一家供应商，以及随之而来的更高价格）；即使竞争性招标，**供应商数量也要少**，以免出现治理和集成问题。
+
+</Callout>
+
 
 ---
 
