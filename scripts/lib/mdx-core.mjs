@@ -25,6 +25,7 @@ import { CAPACITY, HALFOPEN_TIMEOUT, runScript } from "../../src/components/mdx/
 import { MODES, scenarioLabel, verifyPki } from "../../src/components/mdx/pki-logic.mjs";
 import { computeRisk, RISK_SCENARIOS, HEATMAP_ROWS, IMPACT_LABELS as HM_IMPACT, LIKELIHOOD_LABELS as HM_LIK, VALUE_CRITERIA, VALUE_ASSETS, weightedValue } from "../../src/components/mdx/risk-logic.mjs";
 import { computeTimeline, TIMELINE_PRESETS, MTPD_PRESETS, fmtH, computeAle, ALE_PRESETS, fmtUsd } from "../../src/components/mdx/bia-logic.mjs";
+import { fillTemplate } from "../../src/components/mdx/cloze-logic.mjs";
 import { KINDS as DRILL_KINDS, makeQuestion as drillQuestion, fmtAnswer as drillAnswer } from "../../src/components/mdx/calc-drill-logic.mjs";
 import { classifySeverity, SEVERITY_PRESETS, DIMENSIONS as SEVERITY_DIMENSIONS } from "../../src/components/mdx/severity-logic.mjs";
 import { decide as decideInvest, INITIATIVES as INVEST_ITEMS, fmtScore as fmtInvestScore, checkMix, MIX_PRESETS, fmtK as fmtInvestK, fmtPct1 as fmtInvestPct, rangeText as investRange } from "../../src/components/mdx/invest-logic.mjs";
@@ -122,6 +123,7 @@ const lec4Quiz = readJson("src/components/mdx/data/lec4-quiz.json");
 const lec5Quiz = readJson("src/components/mdx/data/lec5-quiz.json");
 const lec6Quiz = readJson("src/components/mdx/data/lec6-quiz.json");
 const finalQuiz = readJson("src/components/mdx/data/final-quiz.json");
+const clozeData = readJson("src/components/mdx/data/isom5100-cloze.json");
 const finalMock = readJson("src/components/mdx/data/final-mock.json");
 const note = (t) => para({ type: "emphasis", children: [text(t)] });
 const relTable = (r) => table(r.cols, r.rows.map((row) => row.map(String)));
@@ -434,6 +436,20 @@ const components = {
     return [
       note("（网页版此处是「这一步属于 IR 哪个阶段」的点选练习；下表是全部题目和答案）"),
       table(["动作", "阶段", "理由"], data.items.map((it) => [it.text, strong(name(it.phase)), it.why])),
+    ];
+  },
+  TemplateCloze(_node, a) {
+    const it = clozeData[a.id];
+    const right = it.options.find((o) => o.ok);
+    return [
+      note("（网页版此处可交互：先选题型，再按模板从案例里填方括号；下面是案例、题型答案和参考填空）"),
+      ...it.caseText.map((p) => para(text(p))),
+      para(strong(it.question)),
+      table(["选项", "是不是", "理由"], it.options.map((o) => [o.label, o.ok ? "✓" : "✗", o.why])),
+      para(strong(`题型：${right.label}`)),
+      ...it.template.map((p) => para(text(fillTemplate(p, it.blanks, (b, n) => `[${n}: ${b.hint}]`)))),
+      table(["#", "模板原话", "参考填空"], it.blanks.map((b, i) => [String(i + 1), `[${b.hint}]`, b.answer])),
+      ...(it.connect ? [note(it.connect)] : []),
     ];
   },
   WriteQA(node, a) {

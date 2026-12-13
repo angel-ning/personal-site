@@ -778,3 +778,22 @@ body {
 /* Code must show exactly what to type: >= not ≥, -> not → (JetBrains Mono ligatures). */
 .prose pre, .prose code, .ct, .pyl-code, .pyl-branch, .pyl-tree, .pyl-path, .pyl-cells, .lab-table code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 .ct-vars td:not(.ct-val), .ct-vars th:not(:last-child) { white-space: nowrap; width: 1%; }
+
+/* TemplateCloze (ISOM 5100 final practice): pick the question type, then fill the template's blanks */
+.cloze-case { margin-top: .7em; border-left: 3px solid var(--line-strong); padding: .1em 0 .1em .9em; line-height: 1.65; }
+.cloze-case p + p { margin-top: .5em; }
+.cloze-q { font-weight: 600; }
+.cloze-step { margin-top: 1em; font-weight: 600; font-size: .95em; }
+.cloze-why { margin-top: .45em; border-radius: 8px; padding: .45em .75em; font-size: .93em; }
+.cloze-ok { background: color-mix(in oklab, var(--c-tip) 10%, transparent); }
+.cloze-no { background: color-mix(in oklab, var(--c-exam) 8%, transparent); }
+.cloze-template, .cloze-full { margin-top: .6em; line-height: 2.1; }
+.cloze-template p + p, .cloze-full p + p { margin-top: .45em; }
+.cloze-slot { display: inline; }
+.cloze-slot sup { font-family: var(--font-mono); color: var(--fg-3); margin-right: .15em; }
+.cloze-input { border: 0; border-bottom: 1.5px solid var(--accent); background: var(--accent-wash); border-radius: 4px 4px 0 0; padding: 0 .35em; font: inherit; max-width: 100%; }
+.cloze-input::placeholder { color: var(--fg-3); font-style: italic; }
+.cloze-ref { margin-left: .35em; color: var(--c-tip); font-size: .9em; }
+.cloze-ref::before { content: "→ "; }
+.cloze-full { border-radius: 8px; padding: .5em .8em; background: var(--subtle); line-height: 1.7; }
+.cloze-full mark { background: color-mix(in oklab, var(--c-tip) 18%, transparent); color: inherit; padding: 0 .15em; border-radius: 3px; }

@@ -1,0 +1,230 @@
+{
+  "c1": {
+    "title": "FreshCart",
+    "guide": "指南样题一（OTISLINE 型）",
+    "caseText": [
+      "FreshCart runs 64 supermarkets in Hong Kong. Today each store manager decides every evening what fresh food to order, based on experience, and reports waste to the district office once a month in a spreadsheet. District managers combine these reports for head office, which sees only totals. FreshCart has never used analytics; its IT team of six mainly supports the tills.",
+      "The COO has bought a proven forecasting system. From next quarter, a new central replenishment team of 12 people at head office will order for all stores overnight, using till, warehouse and supplier data. A dashboard will show waste and stockouts for every store every day, and any store whose waste exceeds 4% for two weeks will be flagged automatically to the regional director. Store ordering clerks will no longer be needed. The COO expects waste to fall by a third."
+    ],
+    "question": "Highlight the potential challenges associated with this IT implementation. (≤ 250 words)",
+    "options": [
+      { "label": "Q8 ERP / 大系统怎么实施（big bang 还是分阶段）", "ok": false, "why": "题目没有问怎么上线。分阶段上线只是答案最后对策里的一句。" },
+      { "label": "Q2 要不要投资这个 IT 系统（Zara / LearnSphere 型）", "ok": false, "why": "COO 已经买了系统，题目问的不是值不值得买。" },
+      { "label": "Q1 新系统的实施挑战（OTISLINE 型）", "ok": true, "why": "信息和决策从门店集中到总部、超标自动上报、有岗位被替代，问的是 potential challenges → OTISLINE 的四维框架。" },
+      { "label": "Q4 IT 治理 / 总部 vs 本地（Rexel 型）", "ok": false, "why": "虽然是总部集中，但题目问的不是「谁有权做 IT 决定」，而是系统带来的组织冲击。" }
+    ],
+    "template": [
+      "Although {{1}} is technically {{2}}, its main challenges are organisational rather than technical. I use the Structure, Complexity, People and Process framework.",
+      "**Structure.** The system moves {{3}} from {{4}} to {{5}}. Information will now flow top-down instead of bottom-up, so {{6}} lose their role as gatekeepers and the hierarchy is likely to become flatter.",
+      "**Complexity.** {{7}} has little experience with {{8}}. The system must {{9}}, so a failure at the centre could stop the whole operation.",
+      "**People.** {{10}} will resist because the system exposes their performance: they can no longer {{11}}. {{12}} may lose their jobs, because the system takes over {{13}}. Staff in {{14}} will need retraining.",
+      "**Process.** {{15}} must be redesigned: {{16}} is now done centrally, and {{17}} need one definition across all units.",
+      "Managers, not the IT team, must own these issues: they should redefine {{18}} roles, involve {{19}} in the design, train users and roll out the system in phases. As in OTISLINE, a system that makes performance transparent will be resisted by those who benefited from opacity."
+    ],
+    "blanks": [
+      { "hint": "the new system", "answer": "the forecasting system" },
+      { "hint": "simple / proven", "answer": "proven" },
+      { "hint": "information / decisions such as dispatching", "answer": "ordering decisions and waste data" },
+      { "hint": "local branches", "answer": "store managers" },
+      { "hint": "a central unit", "answer": "the new central replenishment team" },
+      { "hint": "middle managers", "answer": "district managers" },
+      { "hint": "Company", "answer": "FreshCart" },
+      { "hint": "this kind of technology", "answer": "analytics and forecasting (its six-person IT team only supports tills)" },
+      { "hint": "connect N data sources / serve N sites / respond within N seconds", "answer": "order for 64 stores overnight using till, warehouse and supplier data" },
+      { "hint": "Group A", "answer": "Store managers with high waste" },
+      { "hint": "filter or delay bad news", "answer": "hide waste in a monthly spreadsheet" },
+      { "hint": "Group B", "answer": "Store ordering clerks" },
+      { "hint": "their reporting task", "answer": "the nightly ordering" },
+      { "hint": "function", "answer": "the stores and district offices" },
+      { "hint": "The old process", "answer": "Store ordering and waste reporting" },
+      { "hint": "step", "answer": "ordering" },
+      { "hint": "key terms such as \"callback\"", "answer": "\"waste\" and \"stockout\"" },
+      { "hint": "middle managers'", "answer": "store and district managers'" },
+      { "hint": "branches", "answer": "experienced store managers" }
+    ],
+    "connect": "高分点：再连一个概念。例如「谁受益、谁付出」（总部看得清楚，代价落在门店经理身上），或者上线方式（先在几家店试点，而不是 64 家一起上）。"
+  },
+  "c2": {
+    "title": "Harbour Insurance",
+    "guide": "指南样题二（HRBPS 型）",
+    "caseText": [
+      "Wendy, the well-liked head of customer service at Harbour Insurance, was asked to lead the new online claims portal because she \"knows what customers want\". The budget, HK$6 million over nine months, was copied from last year's IT plan rather than estimated, and no written scope statement was signed.",
+      "Wendy ran weekly demos with claims staff and insurance agents and accepted almost every idea: 18 change requests in total, three of which changed the interface to the payments system. The development lead warned twice that the scope should be frozen, but Wendy felt this would upset the users. Today, the date the first release was due, only 45% of the approved features work. Finishing the original scope will take five more months (+56%) and 70% more budget. Tomorrow Wendy meets the COO."
+    ],
+    "question": "What would you have done differently? (≤ 250 words)",
+    "options": [
+      { "label": "Q8 ERP / 大系统怎么实施", "ok": false, "why": "这不是 ERP 上线方式的问题，项目还没交付。" },
+      { "label": "Q1 新系统的实施挑战（OTISLINE 型）", "ok": false, "why": "题目问的是过去：项目管理哪里做错、重来怎么做，不是系统上线后对组织的冲击。" },
+      { "label": "Q9 上线后出问题：修 / 绕 / 回滚（Zimmer 型）", "ok": false, "why": "系统还没上线，没有「修还是回滚」的选择。" },
+      { "label": "Q7 项目失控 / 重来会怎么做（HRBPS 型）", "ok": true, "why": "有求必应、范围没签字、警告被忽视、超时超预算，问 What would you have done differently → 按项目阶段写。" }
+    ],
+    "template": [
+      "The root cause is not that I involved users, but that I had no process to control what they asked for. With {{1}} enhancement requests accepted, the MVP is only {{2}} complete, and finishing the original scope needs {{3}} and {{4}} more budget.",
+      "If I could start again, I would change five things.",
+      "**Initiation:** present the budget as a range with a contingency reserve, since {{5}}.",
+      "**Planning:** write a scope statement, including what is out of scope, break it into a WBS, and have the sponsor sign it. {{6}} and the architect would join the planning.",
+      "**Estimating:** cross-check the estimate with function point analysis, the Delphi technique and past projects.",
+      "**Change control:** every request would go through an RFC, be assessed by the architect (the {{7}} first) and be decided by a change advisory board chaired by the sponsor, with user representatives deciding \"this release or next\".",
+      "**Monitoring:** deliver a small MVP first and track progress and spending every week.",
+      "Tomorrow, I would admit the problem to {{8}}, freeze the scope, set up the board, cut the MVP and re-estimate the rest. As in HRBPS, user involvement must be channelled through change control; otherwise listening to users becomes saying yes to everything."
+    ],
+    "blanks": [
+      { "hint": "22", "answer": "18" },
+      { "hint": "40%", "answer": "45%" },
+      { "hint": "7 more months (+45%)", "answer": "five more months (+56%)" },
+      { "hint": "62%", "answer": "70%" },
+      { "hint": "the original budget was already underfunded", "answer": "the HK$6 million budget was copied from last year's IT plan, not estimated" },
+      { "hint": "The lead analyst", "answer": "The development lead" },
+      { "hint": "two data-model changes", "answer": "three changes to the payments interface" },
+      { "hint": "the CEO", "answer": "the COO" }
+    ],
+    "connect": "高分点：连 OTISLINE 的 People 或 ICCP 的 CAB——Wendy 的长处（懂用户、愿意听）正是项目失控的原因；「说不」要交给由发起人主持的委员会，而不是项目经理一个人扛。"
+  },
+  "c3": {
+    "title": "Asterra Hotels",
+    "guide": "指南样题三（Rexel 型）",
+    "caseText": [
+      "Asterra Hotels owns 32 hotels in nine Asian countries; most were bought from local owners over the past ten years. Each hotel's general manager runs the hotel as a profit centre and has always chosen its own systems, so the group now uses six different property-management systems (PMS), and two small hotels still take bookings in spreadsheets. Head office cannot see group-wide occupancy, and each hotel calculates revenue per available room (RevPAR) differently, so results cannot be compared.",
+      "Last month the CEO chose CloudStay, a SaaS PMS, after a two-week review by head-office IT only, and told every hotel to switch within twelve months, paying for migration and training from its own budget. The general managers in Japan, who upgraded their PMS last year, say CloudStay cannot handle Japanese tax invoices and local booking channels."
+    ],
+    "question": "What are the problems in terms of IT governance at this company? What would you change in terms of decision making, and why? (≤ 250 words)",
+    "options": [
+      { "label": "Q8 ERP / 大系统怎么实施", "ok": false, "why": "题目问的是谁有权决定，不是怎么上线。上线顺序只是建议里的一部分。" },
+      { "label": "Q4 IT 治理 / 总部 vs 本地（Rexel 型）", "ok": true, "why": "收购来的单位各自选系统（太分散）→ 总部一个人拍板、让各地出钱（太集中），题目直接问 IT governance 和 decision making。" },
+      { "label": "Q3 选哪个系统 / 方案（CO7 型）", "ok": false, "why": "题目不问 CloudStay 好不好、该选哪个 PMS，而是问决策方式。" },
+      { "label": "Q5 上云 / 出云 / 选哪种云（37signals 型）", "ok": false, "why": "CloudStay 是 SaaS 只是一个细节（只能配置、不能改），可以用在答案里，但不是题型。" }
+    ],
+    "template": [
+      "{{1}}'s IT governance problem is that decision rights have been too decentralised. Each {{2}} chose its own {{3}}, so the group now runs {{4}}. As a result, headquarters has no group-wide view, {{5}} are defined differently and cannot be compared, and money is spent on duplicate tools.",
+      "HQ's new plan swings to the other extreme. {{6}} was chosen centrally, and {{7}} are asked to adopt it although the benefits go to the group while the costs, {{8}}, fall on them. As a SaaS product, it can only be configured, not changed, so local needs such as {{9}} may not be met. This will create resistance, especially in {{10}}.",
+      "I recommend a federated model. The group should decide {{11}}; {{12}} should configure {{13}}. A steering committee with both HQ and {{14}} representatives should approve changes and exceptions. HQ should fund the migration, run a fit-gap analysis, and roll out first in {{15}}, with parallel running outside peak periods. As in Rexel, the group should standardise what it needs to compare and let units configure what they need to compete locally."
+    ],
+    "blanks": [
+      { "hint": "Company", "answer": "Asterra" },
+      { "hint": "country", "answer": "hotel" },
+      { "hint": "system", "answer": "property-management system" },
+      { "hint": "eight systems and spreadsheets", "answer": "six different PMSs plus spreadsheets in two hotels" },
+      { "hint": "key metrics such as time-to-hire", "answer": "occupancy and RevPAR" },
+      { "hint": "The platform", "answer": "CloudStay" },
+      { "hint": "countries", "answer": "hotels" },
+      { "hint": "migration, training and disruption", "answer": "migration and training paid from their own budgets" },
+      { "hint": "language, job boards and labour law", "answer": "Japanese tax invoices and local booking channels" },
+      { "hint": "countries with mature systems", "answer": "Japan, where the hotels upgraded their PMS last year" },
+      { "hint": "the platform, core data definitions, security and group reporting", "answer": "the PMS platform, the definitions of occupancy and RevPAR, security and group reporting" },
+      { "hint": "countries", "answer": "hotels" },
+      { "hint": "language, local channels and approval steps", "answer": "language, local booking channels and tax invoices" },
+      { "hint": "country", "answer": "hotel" },
+      { "hint": "countries using spreadsheets", "answer": "the two hotels still using spreadsheets" }
+    ],
+    "connect": "高分点：指出决策过程本身的问题——只有总部 IT 做了两周评估、没有酒店参与（这正是治理的「谁参与决定」）；再连 SaaS 只能配置（云服务模型）。"
+  },
+  "c4": {
+    "title": "NovaPharm",
+    "guide": "老师点名的 Zimmer 型",
+    "caseText": [
+      "NovaPharm runs 180 pharmacies in Hong Kong and Macau. After two delays, it switched all stores and its warehouse to a new SAP-based retail system on 1 December, just before the winter flu season, in one go. Within a week, stores reported that stock shown as available was not on the shelves, repeat prescriptions for chronic patients were delayed, and the warehouse was shipping wrong quantities.",
+      "The implementation partner blames poor data from the old system; store staff say the screens are confusing. Training had been two-hour classroom sessions, and the project team reported \"96% of staff trained\" based on attendance. The project has cost HK$85 million so far. The board asks the CEO what to do now: keep the new system and fix it, use manual workarounds, or roll back."
+    ],
+    "question": "What should the CEO do now, and what could NovaPharm have done differently? (≤ 250 words)",
+    "options": [
+      { "label": "Q9 上线后出问题：修 / 绕 / 回滚（Zimmer 型）", "ok": true, "why": "系统已经上线、问题已经出现、原因不明，董事会给了三个选项 → Zimmer 型。" },
+      { "label": "Q8 ERP / 大系统怎么实施", "ok": false, "why": "第二问「本来可以怎么做」会用到 Q8 的分阶段上线，但主问题是上线后现在怎么办 → Q9。两个连起来写就是「connect two concepts」。" },
+      { "label": "Q7 项目失控 / 重来会怎么做（HRBPS 型）", "ok": false, "why": "问题不在范围蔓延和变更控制，而在上线就绪和上线后的危机。" },
+      { "label": "Q10 安全投资 / 安全事件", "ok": false, "why": "没有攻击，是系统实施问题。" }
+    ],
+    "template": [
+      "{{1}} must decide while the cause of the problems is still unclear: it could be user training, misuse, configuration that does not fit the process, poor legacy data or software bugs.",
+      "Rolling back would restore familiar processes, but it is another risky cutover: data entered since go-live must be reconciled, the old system's costs return, and credibility suffers. Keeping the system and fixing it preserves the investment and keeps one set of records, but every unstable day risks losing {{2}}. Manual workarounds protect urgent orders immediately, but they create parallel records and reconciliation debt.",
+      "I recommend keeping the new system and fixing it, combined with a controlled manual channel only for {{3}}, with a clear owner, a log and an end date. A war-room team should sort problems by root cause and track them daily. The CEO should also set an explicit threshold, such as {{4}}, at which rollback would be reconsidered, to avoid escalation of commitment.",
+      "Looking back, {{5}} should have phased the rollout by {{6}}, run the systems in parallel, tested users on end-to-end scenarios rather than attendance, cleaned the {{7}} data first and set go / no-go criteria. As at Zimmer Biomet, readiness must be judged on evidence of capability, not training attendance."
+    ],
+    "blanks": [
+      { "hint": "The CEO", "answer": "NovaPharm's CEO" },
+      { "hint": "customers such as hospitals", "answer": "chronic patients and their trust in NovaPharm" },
+      { "hint": "urgent orders, such as scheduled surgeries", "answer": "repeat prescriptions for chronic patients" },
+      { "hint": "order backlog above X after Y weeks", "answer": "more than 200 delayed prescriptions a day after three weeks" },
+      { "hint": "Company", "answer": "NovaPharm" },
+      { "hint": "site / product line", "answer": "district, starting with a few pilot stores, and outside the flu season" },
+      { "hint": "inventory", "answer": "stock and prescription" }
+    ],
+    "connect": "高分点：用四种陷阱给原因分类（界面看不懂、培训只记出勤 → misuse；数据和流程不配 → mis-specification）；HK$85M 已经投入 → 点名 escalation of commitment。"
+  },
+  "c5": {
+    "title": "Pacific Trust Bank",
+    "guide": "外包型（海军 / Martinair）",
+    "caseText": [
+      "Five years ago, Pacific Trust Bank outsourced the maintenance of its 400 internal applications to a large IT services firm. The contract requires the vendor to use the bank's own testing tool, built in-house in 2009, and to follow a 300-page coding manual. The tool is unknown outside the bank; the vendor's engineers dislike the work, and annual staff turnover on the account is 40%.",
+      "The vendor proposed retiring about 120 duplicate reports and applications, but no one at the bank has the authority to approve this: each department says its own reports are essential. Costs have risen every year, and the contract expires in six months. The CIO must recommend what to do at renewal."
+    ],
+    "question": "Why is this outsourcing arrangement not working, and what should the bank do at renewal? (≤ 250 words)",
+    "options": [
+      { "label": "Q3 选哪个系统 / 自建还是买（CO7 型）", "ok": false, "why": "没有要比较的软件方案，问的是和供应商的关系。" },
+      { "label": "Q7 项目失控 / 重来会怎么做", "ok": false, "why": "这是持续的外包服务，不是一个项目。" },
+      { "label": "Q6 外包 / 供应商策略（海军、Martinair 型）", "ok": true, "why": "没人能决定淘汰哪些应用（海军：管太少）+ 规定供应商用过时的工具（Martinair：管太多）→ 外包失败和续约。" },
+      { "label": "Q4 IT 治理 / 决策权", "ok": false, "why": "「没人有权批准淘汰」确实是决策权问题，可以写进答案；但整题问的是外包关系 → Q6。两个连起来写更好。" }
+    ],
+    "template": [
+      "{{1}} is {{2}} for {{3}}, because {{4}}. A firm can outsource work, but it cannot outsource decision authority. In this case, {{5}} {{6}}, which {{7}}.",
+      "I recommend that {{8}} {{9}} {{10}} on three conditions. First, it keeps the decisions, the architecture and a small team able to manage the vendor. Second, the contract specifies outcomes, such as {{11}}, not methods. Third, it secures an exit: data ownership, portable interfaces and a termination clause. The full cost must include transition, coordination and exit costs, not only the vendor's price. As the US Navy and Martinair cases showed, the client should keep the decisions and let go of the methods."
+    ],
+    "blanks": [
+      { "hint": "Function", "answer": "Application maintenance" },
+      { "hint": "a commodity / a source of differentiation", "answer": "a commodity" },
+      { "hint": "Company", "answer": "the bank" },
+      { "hint": "reason", "answer": "it keeps systems running but does not set the bank apart from competitors" },
+      { "hint": "Company", "answer": "the bank" },
+      { "hint": "handed over decisions such as which applications to retire / dictated the vendor's tools and methods", "answer": "made both mistakes: no one can decide which 120 applications to retire, and it dictated an outdated in-house testing tool and a 300-page manual" },
+      { "hint": "left nobody able to decide / drove the vendor's staff away", "answer": "has blocked the clean-up and drives 40% of the vendor's staff away every year" },
+      { "hint": "Company", "answer": "the bank" },
+      { "hint": "outsource / keep", "answer": "keep outsourcing" },
+      { "hint": "function", "answer": "application maintenance" },
+      { "hint": "service levels", "answer": "fix times, availability and defect rates" }
+    ],
+    "connect": "高分点：两种相反的错误同时出现，要明确点名「管太少 + 管太多」；续约时加一个由 CIO 主持、有权淘汰应用的委员会（连 IT 治理），并在合同里写 benchmarking 和退出条款（连 Cathay 和 lock-in）。"
+  },
+  "c6": {
+    "title": "FitLoop",
+    "guide": "要不要投资型（LearnSphere）",
+    "caseText": [
+      "FitLoop runs 40 gyms in Hong Kong. Revenue is still growing because of new openings, but the share of members who renew after one year fell from 68% to 52% in two years, and complaints about broken equipment doubled. Managers disagree on why: marketing blames two new low-price competitors, operations blames crowded peak hours, and the digital team blames the app.",
+      "A vendor offers CoachAI, an AI coaching app that sends personalised workout plans and reminders. It costs HK$2.4 million to implement and HK$0.8 million a year; the vendor says its other clients increased renewals by 15%. The finance team estimates that if renewals rise by only 2 points, payback would take about four years. FitLoop launched a new class-booking system three months ago, and it still has outages every week. The digital director wants approval this month."
+    ],
+    "question": "Should FitLoop invest in CoachAI now? Justify your recommendation. (≤ 250 words)",
+    "options": [
+      { "label": "Q1 新系统的实施挑战（OTISLINE 型）", "ok": false, "why": "还没决定要不要买，问的不是实施会遇到什么挑战。" },
+      { "label": "Q2 要不要投资这个 IT 系统（LearnSphere 型）", "ok": true, "why": "业务出问题（续约率下滑）、原因各说各话、有人想用一个系统解决、收益来自供应商的说法、上一个系统还不稳 → 四道关。" },
+      { "label": "Q12 新兴技术 / AI 转型（BMW 型）", "ok": false, "why": "虽然是 AI app，但问的是要不要为一个业务问题买系统 → 四道关。AI 只是外衣。" },
+      { "label": "Q3 选哪个系统 / 方案（CO7 型）", "ok": false, "why": "只有一个方案，不是在几个方案里比较。" }
+    ],
+    "template": [
+      "{{1}} should not approve {{2}} yet. I test the proposal against four gates: right problem, right fix, right return and right time.",
+      "**Right problem.** The problem is real and measured: {{3}}, and {{4}}. However, these are symptoms. The managers give {{5}} different explanations, which shows that the cause is still unknown.",
+      "**Right fix.** The causes could lie in {{6}}. {{7}} addresses only {{8}}; it does little for {{9}}. Cheaper, non-IT fixes, such as {{10}}, should come first.",
+      "**Right return.** The system costs {{11}} in the first year and {{12}} a year afterwards. The benefits depend on {{13}}. In the middle scenario, payback takes {{14}} years, which is too long.",
+      "**Right time.** {{15}} has not yet stabilised, and {{16}} cannot absorb another change.",
+      "I therefore recommend diagnosing the real causes first, letting {{17}} settle, and re-running the gates in {{18}}. If the diagnosis shows that {{19}} is the main cause, a limited pilot would be justified. As LearnSphere showed, a firm should fix serious problems before chasing new opportunities."
+    ],
+    "blanks": [
+      { "hint": "Company", "answer": "FitLoop" },
+      { "hint": "the system", "answer": "CoachAI" },
+      { "hint": "metric fell from X to Y", "answer": "the one-year renewal rate fell from 68% to 52%" },
+      { "hint": "another metric rose from A to B", "answer": "complaints about broken equipment doubled" },
+      { "hint": "three", "answer": "three" },
+      { "hint": "the market, marketing, course / product design, support or systems", "answer": "low-price competitors, crowded peak hours, broken equipment or the app" },
+      { "hint": "The system", "answer": "CoachAI" },
+      { "hint": "one cause, such as fragmented follow-up", "answer": "member engagement through the app" },
+      { "hint": "the other causes", "answer": "price competition, crowding and broken equipment" },
+      { "hint": "surveying customers who left or redesigning onboarding", "answer": "surveying members who did not renew and repairing equipment faster" },
+      { "hint": "X", "answer": "HK$2.4 million (plus running costs)" },
+      { "hint": "Y", "answer": "HK$0.8 million" },
+      { "hint": "an assumption taken from the vendor's other clients", "answer": "the vendor's claim of a 15% increase at other clients" },
+      { "hint": "N", "answer": "about four" },
+      { "hint": "The last system, e.g. the new LMS", "answer": "The new class-booking system, which still has weekly outages," },
+      { "hint": "staff / data", "answer": "the digital team" },
+      { "hint": "the last system", "answer": "the booking system" },
+      { "hint": "six months", "answer": "six months" },
+      { "hint": "follow-up", "answer": "low member engagement" }
+    ],
+    "connect": "高分点：连 Zara 的「Features ≠ value」，或者指出「收入还在涨」掩盖了问题（增长来自新开店，不是老会员）。"
+  }
+}
