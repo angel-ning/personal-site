@@ -10,7 +10,7 @@ tags: [FinalReview, CheatSheet, OpenBook, Cases, Frameworks, AnswerTemplates]
 ---
 # ISOM 5100 期末 Cheat Sheet
 
-**怎么用**：① 读题，先判断它问的是哪一类决定（题型总表）；不记得「XX 型」的案例讲什么，翻第一部分「案例速查」；② 翻到那个题型，按「找证据」清单在新案例里划线；③ 按那个题型的「怎么选结论」表判断结论（接受 / 不接受 / 试点……），再**整段照抄对应结论的标准段落**，只把 \[ ] 换成案例的事实，最后一句引用课上的案例；④ 需要概念、数字和案例细节时，翻[概念全解析](../final-3-concepts/)。
+**怎么用**（每道题都是同样三步）：① 读题，在「题型总表」里找到对应题型；不记得「XX 型」讲什么，翻第一部分「案例速查」。② 翻到那个题型，**第 1 步**：按表在新案例里划线，旁边写上编号 ①②③。**第 2 步**：按「选结论」表看案例属于哪一行，那一行写着要用哪几段、按什么顺序。**第 3 步**：把那几段整段照抄，\[①] 就填你划的 ① 的内容。不需要自己组织语言。
 
 > **标记**：【课堂】= 老师课件（含新增的案例讨论课件）里的结论，考试最安全的说法；【我】= 我自己的分析或推断。两者不一致的地方已经按【课堂】改过。
 >
@@ -144,53 +144,57 @@ tags: [FinalReview, CheatSheet, OpenBook, Cases, Frameworks, AnswerTemplates]
 
 ## Q1 新系统的实施挑战 / 冲击（OTISLINE 型）
 
-**认题型**：*What are the challenges of implementing…? · Evaluate the impact of the new system on the company · Who will resist / support it and why?*
+**认题型**：*Highlight the potential challenges associated with this IT implementation · Evaluate the impact of the new system · Who will resist and why? · Should the company go ahead?*
 
-**要想清楚的问题**：信息和决策权从谁手里移到谁手里？谁的表现会被看见？公司有没有驾驭这种技术的经验？哪些岗位会变或消失？流程和数据定义要怎么改？
+**第 1 步 · 在案例里划线，旁边写上编号**
 
-**去案例里找的证据**：
+| 编号 | 在案例里找                                    |
+| -- | ---------------------------------------- |
+| ①  | 新系统叫什么；技术上简单 / 成熟吗                       |
+| ②  | 哪些信息或决定被集中了：**从谁**手里 → **到谁**手里          |
+| ③  | 谁原来在中间传话、汇总、把关（中层、district、区域经理）         |
+| ④  | 公司以前的技术水平：有没有用过这类技术、IT 团队多大              |
+| ⑤  | 规模：多少地点、多少数据源、要多快响应                      |
+| ⑥  | 谁的表现会被看见（会抵触的人），以及他们以前怎么掩盖问题             |
+| ⑦  | 谁的工作被系统取代（做什么的）                          |
+| ⑧  | 哪个流程要改；哪些词各单位定义不一样，要统一                   |
+| ⑨  | 只在问「该不该继续」时找：有没有高层负责人？能不能分阶段？数据和接口准备好没有？ |
 
-- 以前谁掌握信息、怎么往上报（手工、按要求才报）→ Structure
-- 新系统让谁能直接看到什么（总部、自动上报、仪表盘）→ Structure / People
-- 公司规模、地点数、用户数、数据源数量、响应时间要求；公司以前的技术水平 → Complexity
-- 谁的工作被系统替代（汇总、派工、报告）；谁会被暴露；谁要重新培训 → People
-- 哪些步骤被集中、自动化或取消；有没有不统一的定义 → Process
+**第 2 步 · 选结论，按顺序拼这几段**
 
-**答题结构**：一句诊断（挑战主要是组织的）→ 四个小标题各 40–50 词 → 一句对策 → 一句引用。
+| 题目问 / 案例显示                           | 按顺序写                     |
+| ------------------------------------ | ------------------------ |
+| 只问 challenges / impact / who resists | 开头 + 主体 + **结尾 A**       |
+| 问「该不该继续」，⑨ 三样都有                      | 开头 + 主体 + **结尾 B（继续推行）** |
+| 问「该不该继续」，⑨ 缺一样                       | 开头 + 主体 + **结尾 C（暂缓）**   |
 
-**标准段落（默认：只问挑战）**：
+**第 3 步 · 照抄，把 \[编号] 换成你划的内容**
 
-> Although \[the new system] is technically \[simple / proven], its main challenges are organisational rather than technical. I use the Structure, Complexity, People and Process framework.
+**开头**：
+
+> Although \[① the system] is technically \[① simple / proven], its main challenges are organisational rather than technical. I use the Structure, Complexity, People and Process framework.
+
+**主体**：
+
+> **Structure.** The system moves \[② what is centralised] from \[② from whom] to \[② to whom]. Information will now flow top-down instead of bottom-up, so \[③] lose their role as gatekeepers and the hierarchy is likely to become flatter.
 >
-> **Structure.** The system moves \[information / decisions such as dispatching] from \[local branches] to \[a central unit]. Information will now flow top-down instead of bottom-up, so \[middle managers] lose their role as gatekeepers and the hierarchy is likely to become flatter.
+> **Complexity.** \[Company] has little experience with \[④ this kind of technology]. The system must \[⑤ serve N sites / connect N data sources / respond within N seconds], so a failure at the centre could stop the whole operation.
 >
-> **Complexity.** \[Company] has little experience with \[this kind of technology]. The system must \[connect N data sources / serve N sites / respond within N seconds], so a failure at the centre could stop the whole operation.
+> **People.** \[⑥ who is exposed] will resist because the system exposes their performance: they can no longer \[⑥ how they hid problems]. \[⑦ whose job is replaced] may lose their jobs, because the system takes over \[⑦ their task]. Staff in \[⑥ / ⑦ units] will need retraining.
 >
-> **People.** \[Group A] will resist because the system exposes their performance: they can no longer \[filter or delay bad news]. \[Group B] may lose their jobs, because the system takes over \[their reporting task]. Staff in \[function] will need retraining.
->
-> **Process.** \[The old process] must be redesigned: \[step] is now done centrally, and \[key terms such as "callback"] need one definition across all units.
->
-> Managers, not the IT team, must own these issues: they should redefine \[middle managers'] roles, involve \[branches] in the design, train users and roll out the system in phases. As in OTISLINE, a system that makes performance transparent will be resisted by those who benefited from opacity.
+> **Process.** \[⑧ the old process] must be redesigned: \[⑧ the step] is now done centrally, and \[⑧ key terms] need one definition across all units.
 
-**常见错误**：只写技术问题；把 Structure 和 People 混在一起；只说「需要沟通和培训」，没说**谁、为什么**抵触。
+**结尾 A（只问挑战）**：
 
-**结论怎么写**：先按下表判断案例属于哪一种，再整段照抄对应的段落，只换 \[ ] 里的事实。
+> Managers, not the IT team, must own these issues: they should redefine the roles of \[③], involve \[⑥] in the design, train users and roll out the system in phases. As in OTISLINE, a system that makes performance transparent will be resisted by those who benefited from opacity.
 
-**怎么选结论**
+**结尾 B（继续推行）**：
 
-| 题目问什么 / 案例显示什么                                  | 用哪一段                                          |
-| ----------------------------------------------- | --------------------------------------------- |
-| 只问 challenges / impact                          | 上面标准段落的最后一段（Managers, not the IT team…），不需要表态 |
-| 还问「该不该继续」，而且挑战**管得住**：有高层负责人、可以分阶段、受影响的人可以重新安排  | 结论 A：继续推行                                     |
-| 还问「该不该继续」，但挑战**管不住**：没有高层负责人、同时有别的大项目、数据或接口没准备好 | 结论 B：暂缓                                       |
+> \[Company] should go ahead, because these challenges can be managed: \[⑨ there is a senior sponsor and the rollout can be phased]. The conditions are that the sponsor owns the change, the rollout starts with \[a pilot unit], \[③] get new roles, and users are trained before go-live. As in OTISLINE, managers, not the IT team, must lead this change.
 
-**标准段落（结论 A：继续推行，替换最后一段）**：
+**结尾 C（暂缓）**：
 
-> \[Company] should go ahead, because these challenges are organisational and can be managed. The conditions are: a senior sponsor who owns the change, a phased rollout starting with \[a pilot unit], new roles for \[middle managers], and training before go-live. As in OTISLINE, managers, not the IT team, must lead this change.
-
-**标准段落（结论 B：暂缓，替换最后一段）**：
-
-> \[Company] should not go live yet. Without \[a senior sponsor / clean data / a tested interface], the challenges above are likely to turn into failure. It should first \[appoint a sponsor and redesign the roles of middle managers], then start with \[a pilot unit] and expand only when \[a measure such as callback numbers] improves.
+> \[Company] should not go live yet. Without \[⑨ what is missing: a sponsor / clean data / a tested interface], these challenges are likely to turn into failure. It should first \[⑨ fix what is missing] and redesign the roles of \[③], then start with \[a pilot unit] and expand only when \[a measure] improves. As in OTISLINE, the organisation must be ready before the system is.
 
 ---
 
@@ -198,162 +202,194 @@ tags: [FinalReview, CheatSheet, OpenBook, Cases, Frameworks, AnswerTemplates]
 
 **认题型**：*Should X upgrade / invest in / implement \[system]? · Is \[system] the right solution to the problem? · Evaluate the business case.*
 
-**先分清是哪一种**：业务运转良好、有人提议升级 → **Zara 型**；业务出了问题、有人提议用系统解决 → **LearnSphere 型**。
+**第 0 步 · 先分型**：两种型的段落完全不同，各自是一整套。
 
-**要想清楚的问题**：
+| 案例显示                          | 用                         |
+| ----------------------------- | ------------------------- |
+| 业务**运转良好**，有人提议升级 / 换新系统      | **2A Zara 型**             |
+| 业务**出了问题**（指标下降），有人提议买一个系统来解决 | **2B LearnSphere 型（四道关）** |
 
-- Zara 型：升级能带来**额外**价值吗？不升级的风险是什么？这个风险能不能用便宜的办法缓解？
-- LearnSphere 型：知道问题的原因吗？系统针对的是不是那个原因？收益的假设从哪里来？上一个系统稳定了吗？
+### 2A Zara 型：业务运转良好，要不要升级
 
-**去案例里找的证据**：
+**第 1 步 · 在案例里划线**
 
-- 商业模式靠什么赚钱、靠什么竞争（速度、价格、复购）
-- 量化的症状（从 X 降到 Y）；谁对原因有不同说法（高管各有诊断 = 原因未知）
-- 系统的功能清单 vs 真正的问题：哪些问题它**碰不到**
-- 成本：一次性 + 每年；收益的假设（来自供应商的其他客户？）；回本期
-- 时机：最近上了几个系统、是否稳定、数据是否分散、员工有没有余力
+| 编号 | 在案例里找                                             |
+| -- | ------------------------------------------------- |
+| ①  | 商业模式靠什么赢（速度、低价、稀缺、复购……）                           |
+| ②  | 现在的 IT 怎么支持它（每天的销售数据、简单下单）；IT 有多简单（例如支出只占收入 0.5%） |
+| ③  | 提议的升级是什么、加什么功能                                    |
+| ④  | 这些功能能带来什么；关键决定是不是仍由人来做                            |
+| ⑤  | 不升级的风险（停止支持、新店开不了……）                              |
+| ⑥  | 这个风险能不能**便宜地**缓解（囤备件、规划移植、只在新店用新系统）               |
 
-**答题结构**：一句判断（先诊断再买）→ 按四道关各写一段（Zara 型改为「价值 / 风险 / 缓解」）→ 建议（现在不买 / 小范围试点 + 条件）→ 引用。
+**第 2 步 · 选结论**
 
-**标准段落（LearnSphere 型，结论 C：现在不批）**：
+| 案例显示                           | 按顺序写                  |
+| ------------------------------ | --------------------- |
+| ④ 没有明确的额外价值，而且 ⑤ 的风险能用 ⑥ 便宜地缓解 | 开头 + 主体 + **结尾「不升级」** |
+| ④ 有明确的额外价值，或者 ⑤ 的风险无法便宜地缓解     | 开头 + 主体 + **结尾「升级」**  |
 
-> \[Company] should not approve \[the system] yet. I test the proposal against four gates: right problem, right fix, right return and right time.
->
-> **Right problem.** The problem is real and measured: \[metric] fell from \[X] to \[Y], and \[another metric] rose from \[A] to \[B]. However, these are symptoms. The managers give \[three] different explanations, which shows that the cause is still unknown.
->
-> **Right fix.** The causes could lie in \[the market, marketing, course / product design, support or systems]. \[The system] addresses only \[one cause, such as fragmented follow-up]; it does little for \[the other causes]. Cheaper, non-IT fixes, such as \[surveying customers who left or redesigning onboarding], should come first.
->
-> **Right return.** The system costs \[X] in the first year and \[Y] a year afterwards. The benefits depend on \[an assumption taken from the vendor's other clients]. In the middle scenario, payback takes \[N] years, which is too long.
->
-> **Right time.** \[The last system, e.g. the new LMS] has not yet stabilised, and \[staff / data] cannot absorb another change.
->
-> I therefore recommend diagnosing the real causes first, letting \[the last system] settle, and re-running the gates in \[six months]. If the diagnosis shows that \[follow-up] is the main cause, a limited pilot would be justified. As LearnSphere showed, a firm should fix serious problems before chasing new opportunities.
+**第 3 步 · 照抄**
 
-**标准段落（Zara 型，结论：不升级 + 应急计划，替换中间部分）**：
+**开头**：
 
-> \[Company]'s business model depends on \[speed / scarcity / low cost], and its current IT already supports it: \[daily sales data / simple ordering]. The question is whether \[the upgrade] adds extra value. \[Feature A] would \[benefit], but \[the business decision is made by people, not the system]. The main risk of not upgrading is \[the old platform losing support]. This risk can be managed with a contingency plan: \[stock spare parts, plan a migration path, use the new system only in new stores]. I recommend keeping the current system, because features are not value; as Zara showed, IT should be as much as you must and as little as you may.
+> The question is not whether \[③ the new system] is more modern, but whether it adds extra value to \[Company]'s business model.
 
-**结论怎么写**：先按下表判断案例属于哪一种，再整段照抄对应的段落，只换 \[ ] 里的事实。
+**主体**：
 
-**怎么选结论（LearnSphere 型：四道关）**
+> \[Company]'s business model depends on \[①], and its current IT already supports it: \[② how]. Its IT is deliberately simple: \[② e.g. IT spending is only 0.5% of revenue]. \[③ The upgrade] would add \[③ features]. The main risk of not upgrading is \[⑤].
 
-| 四道关的结果                                             | 结论                   |
-| -------------------------------------------------- | -------------------- |
-| 四道都过                                               | 结论 A：批准              |
-| Problem 和 Fix 都过，但 Return 或 Time 不确定               | 结论 B：小范围试点           |
-| 原因不明（Problem 没过），或系统不针对原因（Fix 没过），或时机明显不对（Time 没过） | 结论 C：现在不批（就是上面的标准段落） |
+**结尾「不升级」**：
 
-**每一关：过了 / 没过怎么写**（四段中间照抄对应的一句）
+> These features would not change how \[Company] competes, because \[④ the key decisions are still made by people, not by the system]. The risk can be managed with a contingency plan: \[⑥]. I recommend keeping the current system, because features are not value. As Zara showed, IT should be as much as you must and as little as you may.
 
-| 关             | ✓ 过了                                                                                                                   | ✗ 没过                                                                                                            |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Right problem | The problem is real and measured: \[metric] fell from \[X] to \[Y], and the managers agree that the cause is \[cause]. | These are symptoms: the managers give \[N] different explanations, so the cause is still unknown.               |
-| Right fix     | \[The system] addresses the main cause, \[cause], and no cheaper non-IT fix would solve it.                            | \[The system] addresses only \[one cause]; cheaper non-IT fixes, such as \[X], should come first.               |
-| Right return  | It costs \[X] up front and \[Y] a year, and even in the middle scenario payback takes only \[N] years.                 | The benefits rely on \[the vendor's claim]; in the middle scenario payback takes \[N] years, which is too long. |
-| Right time    | \[The last system] is stable, and \[staff / data] are ready for the change.                                            | \[The last system] has not yet stabilised, and \[staff / data] cannot absorb another change.                    |
+**结尾「升级」**：
 
-**标准段落（结论 A：批准）**：
+> \[④ The feature] would directly support the business model by \[④ benefit], and the risk cannot be managed cheaply, because \[⑤ why]. I recommend upgrading, but only \[③ the part that is necessary], and adding only the features that support \[①]. As Zara showed, IT should be as much as you must and as little as you may.
 
-> \[Company] should approve \[the system]: it passes all four gates.
->
-> I recommend approving \[the system] with a named business owner, clear success measures such as \[metric], and a phased rollout starting with \[one unit]. As LearnSphere showed, a firm must pass the gates before buying, and here it does.
+### 2B LearnSphere 型：业务出了问题，要不要买系统（四道关）
 
-**标准段落（结论 B：小范围试点）**：
+**第 1 步 · 在案例里划线**
 
-> \[Company] should not approve the full rollout, but a limited pilot is justified: the problem and the fix are clear, but \[the return / the timing] is uncertain.
->
-> I recommend a \[three-month] pilot in \[one unit], measured by \[metric]. If \[metric] improves by \[target], \[Company] should roll out further; if not, it should stop. This limits the risk while the return is unproven.
+| 编号 | 在案例里找                        |
+| -- | ---------------------------- |
+| ①  | 提议的系统叫什么                     |
+| ②  | 下降 / 上升的指标，**带数字**（从 X 到 Y）  |
+| ③  | 高管对原因有几种说法、各是什么（说法不一 = 原因未知） |
+| ④  | 这个系统能解决的是哪一个原因               |
+| ⑤  | 系统解决不了的其他原因；更便宜的非 IT 办法      |
+| ⑥  | 成本：一次性多少、每年多少                |
+| ⑦  | 收益的假设从哪里来（供应商的其他客户？）；回本要几年   |
+| ⑧  | 上一个系统稳不稳定；员工 / 数据有没有余力       |
 
-**标准段落（结论 C：现在不批）** = 上面「标准段落（LearnSphere 型）」的第一句和最后一段。
+**第 2 步 · 每一关判断「过 / 没过」，抄对应的那一句**
 
-**怎么选结论（Zara 型：业务运转良好，要不要升级）**
+| 关             | ✓ 过了，抄这句                                                                                                                                   | ✗ 没过，抄这句                                                                                                                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Right problem | **Right problem.** The problem is real and measured: \[②], and the managers agree that the cause is \[③].                                  | **Right problem.** The problem is real and measured: \[②]. However, these are symptoms. The managers give \[③ number] different explanations, so the cause is still unknown.                 |
+| Right fix     | **Right fix.** \[①] addresses the main cause, \[④], and no cheaper non-IT fix would solve it.                                              | **Right fix.** \[①] addresses only \[④]; it does little for \[⑤ other causes]. Cheaper, non-IT fixes, such as \[⑤ fix], should come first.                                                   |
+| Right return  | **Right return.** It costs \[⑥ one-time] up front and \[⑥ yearly] a year, and even in the middle scenario payback takes only \[⑦ N] years. | **Right return.** It costs \[⑥ one-time] up front and \[⑥ yearly] a year. The benefits depend on \[⑦ the assumption]; in the middle scenario, payback takes \[⑦ N] years, which is too long. |
+| Right time    | **Right time.** \[⑧ the last system] is stable, and \[⑧ staff / data] are ready for the change.                                            | **Right time.** \[⑧ the last system] has not yet stabilised, and \[⑧ staff / data] cannot absorb another change.                                                                             |
 
-| 案例显示                                         | 结论                        |
-| -------------------------------------------- | ------------------------- |
-| 升级带来明确的**额外**价值，或者不升级的风险**无法**便宜地缓解（例如新店开不了） | 升级（只升级必要的部分）              |
-| 现有系统支持商业模式，风险可以用便宜的办法缓解                      | 不升级 + 应急计划（就是上面的 Zara 段落） |
+**第 3 步 · 按四关的结果选结论，按顺序写**
 
-**标准段落（Zara 型，结论：升级）**：
+| 四关的结果                             | 按顺序写                               |
+| --------------------------------- | ---------------------------------- |
+| 四关都过                              | **开头 A** + 四关各一句 + **结尾 A（批准）**    |
+| Problem 和 Fix 过，Return 或 Time 没把握 | **开头 B** + 四关各一句 + **结尾 B（小范围试点）** |
+| Problem 或 Fix 没过，或 Time 明显不对      | **开头 C** + 四关各一句 + **结尾 C（现在不批）**  |
 
-> I recommend upgrading \[the system], because the risk of not upgrading, \[new stores cannot open], cannot be managed cheaply, and \[feature] adds clear value to the business model: \[it lets stores do X]. To keep IT simple, \[Company] should replace only \[the POS software] and add only the features that support \[speed and the current business model]. As Zara showed, IT should be as much as you must and as little as you may.
+**开头 A（批准）**：
+
+> \[Company] should approve \[①]. I test the proposal against four gates: right problem, right fix, right return and right time, and it passes all four.
+
+**开头 B（小范围试点）**：
+
+> \[Company] should not approve the full rollout of \[①], but a limited pilot is justified. I test the proposal against four gates: right problem, right fix, right return and right time.
+
+**开头 C（现在不批）**：
+
+> \[Company] should not approve \[①] yet. I test the proposal against four gates: right problem, right fix, right return and right time.
+
+**结尾 A（批准）**：
+
+> I recommend approving \[①] with a named business owner, clear success measures such as \[② the metric], and a phased rollout starting with \[one unit]. As LearnSphere showed, a firm must pass the gates before buying, and here it does.
+
+**结尾 B（小范围试点）**：
+
+> I recommend a \[three-month] pilot in \[one unit], measured by \[② the metric]. If it improves by \[target], \[Company] should roll out further; if not, it should stop. This limits the risk while \[the return / the timing] is uncertain.
+
+**结尾 C（现在不批）**：
+
+> I therefore recommend diagnosing the real causes first, for example by \[⑤ fix], letting \[⑧ the last system] settle, and re-running the gates in \[six months]. If the diagnosis shows that \[④] is the main cause, a limited pilot would be justified. As LearnSphere showed, a firm should fix serious problems before chasing new opportunities.
 
 ---
 
 ## Q3 选哪个系统 / 方案 / 自建还是买（CO7 型）
 
-**认题型**：*Which option would you recommend? · Should X build or buy? · Justify your choice in N words.*
+**认题型**：*Which option would you recommend? · Should X build or buy? · Justify your choice.*
 
-**要想清楚的问题**：哪些问题是系统能解决的，哪些是流程、人和文化的问题？三年总成本是多少？公司有没有能力维护？员工主记录放在哪里？
+**第 1 步 · 在案例里划线**
 
-**去案例里找的证据**：
+| 编号 | 在案例里找                         |
+| -- | ----------------------------- |
+| ①  | **系统**问题：数据散在几个地方、重复录入        |
+| ②  | **流程**问题：没有 KPI、没有书面程序、没有培训计划 |
+| ③  | **人**的问题：人手不够、技能不够、谁会抵触       |
+| ④  | **文化**问题：例如被收购单位不配合（没有就不写这一类） |
+| ⑤  | 公司有没有 IT 人员 / 能力（决定哪个标准最重要）   |
+| ⑥  | 每个方案的三年总成本（一次性 + 每年 × 3）      |
+| ⑦  | 每个方案能不能和现有系统集成；员工 / 客户主记录放在哪  |
+| ⑧  | 预算上限；报价的人是谁（有没有利益冲突）          |
 
-- 问题清单 → 分成 IT 系统 / 流程 / 人 / 文化四类
-- 每个方案的一次性费用、每年费用（用户数、按期收费）、维护工时 → 算三年 TCO
-- 公司有没有 IT 人员；领导的 IT 经验；员工对变化的态度
-- 哪个系统已经有员工数据；方案之间能不能集成；会不会重复录入
-- 预算上限；谁报的价（报价方是不是利益相关的供应商）
+**第 2 步 · 选结论**
 
-**答题结构**：问题分类（系统只能解决一部分）→ 选择标准（说出权重）→ 比较两三个主要方案 → 建议 + 最大弱点 + 什么情况下改选 → 引用。
+| 案例显示                                   | 按顺序写                    |
+| -------------------------------------- | ----------------------- |
+| 有现成方案能满足大部分需求，或者公司没有 IT 能力（⑤）          | 分类段 + 比较段 + **结尾「买现成」** |
+| 现成方案都不合适、这个系统是差异化来源，**而且**公司有能力开发和长期维护 | 分类段 + 比较段 + **结尾「自建」**  |
 
-**标准段落（默认结论：买现成方案）**：
+**第 3 步 · 照抄**
 
-> \[Company]'s problems fall into four groups: system problems (such as \[scattered data and double entry]), process problems (\[no KPIs / no training plan]), people problems (\[one HR manager, limited IT skills]) and culture problems (\[resistance at the acquired site]). A new system can only solve the first group, so \[Company] must also define its \[HR] processes.
->
-> I compare the options on \[integration, three-year TCO, maintenance burden and ease of adoption], weighting integration and maintenance most because \[Company] has no IT staff. Building is not justified: \[HR software is a commodity], the firm cannot maintain custom code, and its three-year cost is the highest (\[X]). \[Option A] costs \[Y] over three years and keeps one source of truth, because \[employee records and ERP data sit in the same system]. \[Option B] is \[cheaper / familiar] but \[does not integrate, so double entry continues].
->
-> I recommend \[Option A]. Its main weakness is \[payroll still runs outside / staff must learn a new tool], which can be managed by \[phased rollout and training]. If \[Company] weighted \[cost] more heavily, \[Option B] would rank first. As in CO7, technology cannot replace clear processes, and the key question is where the master record will live.
+**分类段**：
 
-**结论怎么写**：先按下表判断案例属于哪一种，再整段照抄对应的段落，只换 \[ ] 里的事实。
+> \[Company]'s problems fall into four groups: system problems, such as \[①]; process problems, such as \[②]; people problems, such as \[③]; and culture problems, such as \[④]. A new system can only solve the first group, so \[Company] must also fix \[②].
 
-**怎么选结论**
+**比较段**（有几个方案写几句）：
 
-| 案例显示                                       | 结论                          |
-| ------------------------------------------ | --------------------------- |
-| 有现成软件能满足大部分需求，或者公司没有 IT 能力                 | 买现成方案（上面的标准段落，选最集成、最好维护的那个） |
-| 现成软件都不合适，这个系统是**差异化来源**，而且公司**有能力**开发和长期维护 | 自建                          |
+> I compare the options on integration, three-year total cost, maintenance burden and ease of adoption. Because \[⑤ the firm has no IT staff], I weight integration and maintenance most. \[Option A] costs \[⑥] over three years and \[⑦ keeps one source of truth / does not integrate]. \[Option B] costs \[⑥] and \[⑦]. \[Option C] costs \[⑥] and \[⑦].
 
-**标准段落（结论：自建，替换中间和最后一段）**：
+**结尾「买现成」**：
 
-> Building is justified here: no package fits \[the core process], the system is a source of differentiation because \[reason], and \[Company] has \[an IT team of N] that can maintain it. I recommend building only \[the differentiating part] on a standard platform, with a signed scope and full ownership of the code and data. Its main risk is \[cost and time overruns], which can be managed with \[phased delivery]. If \[the team leaves / the budget is cut], \[Company] should switch to \[Option A].
+> I recommend \[the best packaged option], because \[⑦ it keeps the master record in one system] and \[⑤ it needs no in-house IT]. Building is not justified: the function is a commodity, and \[Company] cannot maintain custom code. The main weakness of my choice is \[its weakness]; if \[condition], \[the runner-up] would rank first. As in CO7, technology cannot replace clear processes, and the key question is where the master record will live.
+
+**结尾「自建」**：
+
+> Building is justified here: no package fits \[the core process], the system is a source of differentiation because \[reason], and \[⑤ the IT team] can maintain it. I recommend building only \[the differentiating part] on a standard platform, with a signed scope and full ownership of the code and data. Its main risk is cost and time overruns, which can be managed with phased delivery. As in CO7, the key question is where the master record will live.
 
 ---
 
 ## Q4 IT 治理 / 总部 vs 本地（Rexel 型）
 
-**认题型**：*What are the IT governance problems? · How should decisions about \[system] be made? · Should HQ impose a single platform? · Discuss the problems with IT governance and decision making.*（指南样题三）
+**认题型**：*What are the problems in terms of IT governance at this company? What would you change in terms of decision making, and why? · Should HQ impose a single platform?*（指南样题三）
 
-**要想清楚的问题**：现在谁在决定？太分散的后果？总部的新方案是不是走向另一个极端？好处在哪一级、成本在哪一级？用什么条件换同意？
+**第 1 步 · 在案例里划线**
 
-**去案例里找的证据**：
+| 编号 | 在案例里找                               |
+| -- | ----------------------------------- |
+| ①  | 单位叫什么（国家 / 酒店 / 医院）；现在一共有多少个不同的系统   |
+| ②  | 太分散的后果：总部看不到什么；哪些指标定义不同、不能比         |
+| ③  | 总部的新方案：哪个平台、**谁**选的、怎么选的（有没有让单位参与）  |
+| ④  | 成本落在谁身上：迁移、培训、谁出钱                   |
+| ⑤  | 平台是不是 SaaS（只能配置）；本地有什么特殊需求          |
+| ⑥  | 最会抵触的单位（已经有成熟系统的）                   |
+| ⑦  | 本地需求是不是**法律或客户必须的**、平台做不到（决定要不要给例外） |
+| ⑧  | 最弱、最该先迁的单位（还在用 Excel 的）             |
 
-- 系统数量（8 个 ATS、Excel）；定义不统一（time-to-hire）；总部看不到什么
-- 公司的历史和文化（靠收购、本地自主、本地管 P\&L）
-- 总部方案的形式：谁选的平台、SaaS（只能配置）、委员会里有谁
-- 本地的真实需求（语言、法律、本地渠道）；本地已有的投资
-- 谁出迁移和培训的钱；推广顺序和时机（招聘高峰）
+**第 2 步 · 选结论**
 
-**答题结构**：问题一：太分散的后果 → 问题二：新方案的风险（太集中、谁出钱）→ 建议的决策机制：集团定什么 / 本地定什么 / 委员会 / 谁出钱 / 顺序 → 引用。
+| 案例显示            | 按顺序写                                    |
+| --------------- | --------------------------------------- |
+| 默认              | 问题段 + 新方案段 + **结尾 A（federated）**        |
+| ⑦ 有，而且例外不影响集团比较 | 问题段 + 新方案段 + **结尾 B（federated + 一个例外）** |
 
-**标准段落（默认结论：federated，按条件采用）**：
+**第 3 步 · 照抄**
 
-> \[Company]'s IT governance problem is that decision rights have been too decentralised. Each \[country] chose its own \[system], so the group now runs \[eight systems and spreadsheets]. As a result, headquarters has no group-wide view, \[key metrics such as time-to-hire] are defined differently and cannot be compared, and money is spent on duplicate tools.
->
-> HQ's new plan swings to the other extreme. \[The platform] was chosen centrally, and \[countries] are asked to adopt it although the benefits go to the group while the costs, \[migration, training and disruption], fall on them. As a SaaS product, it can only be configured, not changed, so local needs such as \[language, job boards and labour law] may not be met. This will create resistance, especially in \[countries with mature systems].
->
-> I recommend a federated model. The group should decide \[the platform, core data definitions, security and group reporting]; countries should configure \[language, local channels and approval steps]. A steering committee with both HQ and country representatives should approve changes and exceptions. HQ should fund the migration, run a fit-gap analysis, and roll out first in \[countries using spreadsheets], with parallel running outside peak periods. As in Rexel, the group should standardise what it needs to compare and let countries configure what they need to compete locally.
+**问题段**：
 
-**结论怎么写**：先按下表判断案例属于哪一种，再整段照抄对应的段落，只换 \[ ] 里的事实。
+> \[Company]'s IT governance problem is that decision rights have been too decentralised. Each \[① unit] chose its own system, so the group now runs \[① number of systems]. As a result, headquarters has no group-wide view, \[② metrics] are defined differently and cannot be compared, and money is spent on duplicate tools.
 
-**怎么选结论**
+**新方案段**：
 
-| 案例显示                                         | 结论                                |
-| -------------------------------------------- | --------------------------------- |
-| 默认：太分散，统一的好处大（可见性、可比、规模）                     | 采用统一平台，但用 federated + 条件（上面的标准段落） |
-| 某个单位的需求是**法律或客户必须的**、标准平台**做不到**，而且例外不影响集团比较 | 批准例外：保留本地系统，但要接口和统一的数据定义          |
+> HQ's new plan swings to the other extreme. \[③ The platform] was chosen \[③ by HQ alone], and \[① units] are asked to adopt it although the benefits go to the group while the costs, \[④], fall on them. As a SaaS product, it can only be configured, not changed, so local needs such as \[⑤] may not be met. This will create resistance, especially in \[⑥].
 
-**标准段落（结论：批准例外，加在建议段后面）**：
+**结尾 A（federated）**：
 
-> \[Country] should keep its current system for now, as an approved exception, because \[a local legal requirement] cannot be met by \[the platform]. In return, it must report \[key metrics] to the group through an interface, using the group's data definitions, and the exception should be reviewed in \[12 months]. Exceptions must be decided by the steering committee, not by each country alone.
+> I recommend a federated model. The group should decide the platform, core data definitions such as \[②], security and group reporting; \[① units] should configure \[⑤]. A steering committee with both HQ and \[① unit] representatives should approve changes and exceptions. HQ should fund the migration, run a fit-gap analysis and roll out first in \[⑧], with parallel running outside peak periods. As in Rexel, the group should standardise what it needs to compare and let units configure what they need to compete locally.
+
+**结尾 B（federated + 一个例外）**：
+
+> I recommend a federated model with one approved exception. The group should decide the platform, core data definitions such as \[②], security and group reporting, and fund the migration, starting with \[⑧]. A steering committee with both HQ and \[① unit] representatives should approve exceptions. \[⑥] should keep its current system for now, because \[⑦] cannot be met by \[③ the platform], but it must report \[②] through an interface using group definitions, and the exception should be reviewed in \[12 months].
 
 ---
 
@@ -361,157 +397,171 @@ tags: [FinalReview, CheatSheet, OpenBook, Cases, Frameworks, AnswerTemplates]
 
 **认题型**：*Should X move to / leave the public cloud? · Which cloud model suits X? · Evaluate the costs and risks.*
 
-**要想清楚的问题**：每个 workload 的需求可预测吗？公司能自己运维吗？完整 TCO 是多少、多久回本？离开云后安全、备份和恢复谁来做？
+**第 1 步 · 在案例里划线**
 
-**去案例里找的证据**：
+| 编号 | 在案例里找                                 |
+| -- | ------------------------------------- |
+| ①  | 每个 workload（应用 / 产品）的需求：稳定，还是波动 / 不确定 |
+| ②  | 公司有没有运维团队、以前有没有自己管过服务器                |
+| ③  | 搬走后能省掉的云费用（每年）                        |
+| ④  | 自有硬件每年的运行成本（机房、电力、支持、**人员**）          |
+| ⑤  | 搬走后仍留在云上的费用（每年）                       |
+| ⑥  | 一次性成本（服务器、迁移、并行运行）                    |
+| ⑦  | 敏感数据、法规、数据驻留要求                        |
 
-- 每个 workload 的需求曲线（稳定增长 vs 突然爆发）；产品处在什么阶段
-- 运维团队的规模和经验；能不能用托管机房
-- 云账单（按 workload）、承诺合同的到期时间
-- 自有硬件的一次性成本（服务器含备用容量、迁移、并行运行）和每年成本（机房、电力、支持、人员）
-- 法规、数据驻留、客户对可用性的要求
+**先算**：年度净节省 S = ③ − ④ − ⑤；回本期 = ⑥ ÷ S
 
-**答题结构**：一句话（按 workload 决定）→ 用二维图给每个 workload 归类 → TCO 和回本 → 风险和缓解 → 分阶段建议 → 引用。
+**第 2 步 · 选结论**（每个 workload 分开判断）
 
-**标准段落（结论：搬出公有云，变成 hybrid）**：
+| 案例显示                         | 写                      |
+| ---------------------------- | ---------------------- |
+| 需求稳定 + 有运维能力 + 回本期短（约 2 年以内） | **段落 A（搬出，变成 hybrid）** |
+| 需求波动，或没有运维能力，或回本期长           | **段落 B（留在云上）**         |
+| 现在在自己的机房，需求波动或增长很快           | **段落 C（搬上云）**          |
 
-> The cloud decision should be made workload by workload, not for the whole company. Two questions decide where each workload belongs: how predictable its demand is, and whether the firm can operate servers itself.
->
-> \[Workload A, e.g. the mature product] has steady demand, and \[Company] has a skilled operations team, so it is a candidate for owned hardware in a rented data centre. \[Workload B, e.g. a new launch] has volatile demand, so the cloud's elasticity is worth the premium. \[Workload C, e.g. file storage] is costly and risky to move, so it should stay in the cloud for now.
->
-> The comparison must use full TCO. Annual net savings equal the cloud costs eliminated minus the running costs of owned hardware (colocation, power, support and operations staff) minus the cloud costs retained. With \[X] eliminated, \[Y] new running costs and \[Z] retained, the firm saves \[S] a year; with an upfront investment of \[U], payback is \[U ÷ S] years.
->
-> The main risks are migration disruption and the fact that security, backups and recovery become the firm's own job. I recommend moving \[the least critical workload] first as a pilot, then \[the main product], and reviewing the decision as products mature. As 37signals showed, infrastructure fit changes as a product matures.
+**第 3 步 · 照抄**
 
-**结论怎么写**：先按下表判断案例属于哪一种，再整段照抄对应的段落，只换 \[ ] 里的事实。
+**段落 A（搬出，变成 hybrid）**：
 
-**怎么选结论**（每个 workload 分开判断）
+> The cloud decision should be made workload by workload. \[① Workload A] has steady demand, and \[② the operations team] can run servers, so it is a candidate for owned hardware in a rented data centre. \[① Workload B] has volatile demand, so it should stay in the cloud for its elasticity. Annual net savings equal the cloud costs eliminated (\[③]) minus the running costs of owned hardware (\[④], including staff) minus the cloud costs retained (\[⑤]), which gives \[S] a year; with a one-time cost of \[⑥], payback is about \[N] years. The main risks are migration disruption and the fact that security, backups and recovery become \[Company]'s own job. I recommend moving \[the least critical workload] first, running both environments in parallel, and reviewing the decision as products mature. As 37signals showed, infrastructure fit changes as a product matures.
 
-| 案例显示                         | 结论                                     |
-| ---------------------------- | -------------------------------------- |
-| 需求稳定 + 有运维能力 + 回本期短（约 2 年以内） | 把这个 workload 搬出公有云（上面的标准段落，结果是 hybrid） |
-| 需求波动大，或没有运维能力，或回本期长          | 留在云上                                   |
-| 现在在自己的机房，需求波动大或要快速扩张         | 搬上云                                    |
+**段落 B（留在云上）**：
 
-**标准段落（结论：留在云上）**：
+> \[Company] should stay in the public cloud for now. \[① Workload] has volatile demand, and \[② the company has no team to run servers], so the cloud's elasticity and managed services are worth the premium. Moving would save only \[S] a year (\[③] − \[④] − \[⑤]) against \[⑥] upfront, a payback of \[N] years, and security, backups and recovery would become \[Company]'s own job. Instead, it should cut costs with reserved capacity for its steady base load, keep its data portable to limit lock-in, and review the decision when demand becomes predictable. As 37signals showed, the right answer depends on the workload's maturity.
 
-> \[Company] should stay in the public cloud for now. \[Workload] has \[volatile demand / no in-house operations team], so the cloud's elasticity and managed services are worth the premium. Moving would save only \[S] a year against \[U] upfront, a payback of \[N] years, and security, backups and recovery would become \[Company]'s own job. Instead, it should cut cloud costs with reserved capacity and review the decision when demand becomes predictable.
+**段落 C（搬上云）**：
 
-**标准段落（结论：搬上云）**：
-
-> \[Company] should move \[workload] to the public cloud, because its demand is \[volatile / growing fast] and buying capacity for the peak would leave servers idle most of the year. It should start with \[a non-critical workload], use SaaS for functions that are not differentiating, keep \[sensitive data] in a private environment, and negotiate data portability and an exit clause to limit lock-in.
+> \[Company] should move \[① workload] to the public cloud, because its demand is \[volatile / growing fast] and buying capacity for the peak would leave servers idle most of the year. The cloud turns capital spending into operating spending and lets \[Company] scale quickly. It should start with \[a non-critical workload], use SaaS for functions that are not differentiating, keep \[⑦ sensitive data] in a private environment, and negotiate data portability and an exit clause to limit lock-in. As 37signals showed, elasticity is most valuable when demand is unpredictable.
 
 ---
 
 ## Q6 外包 / 供应商策略（海军、Martinair、Method、Cathay 型）
 
-**认题型**：*Should X outsource \[function]? · Why did the outsourcing fail? · Should X work with a few strategic vendors or expand its vendor base? · How should X manage the vendor?*
+**认题型**：*Should X outsource \[function]? · Why did the outsourcing fail? · What should X do at renewal? · Should X work with a few strategic vendors or expand its vendor base?*
 
-**要想清楚的问题**：这是不是差异化的来源？交出去的是工作还是决策权？合同管的是结果还是方法？全成本多少？怎么退出？现在最重要的是可靠还是价格？
+**第 0 步 · 先分型**
 
-**去案例里找的证据**：
+| 题目问                     | 用      |
+| ----------------------- | ------ |
+| 为什么外包失败 / 要不要外包 / 续约怎么办 | **6A** |
+| 少数战略伙伴，还是扩大供应商、引入竞争     | **6B** |
 
-- 活动的战略地位（客户入口、接口、数据是不是核心）
-- 合同条款：谁决定什么、谁拥有代码和数据、能不能退出、有没有 benchmarking
-- 客户对供应商管得太少（没人拍板）还是太多（指定工具和方法）的迹象
-- 供应商的处境：财务、容量、员工流失、我们对它重不重要
-- 价格信号：别家不投标、没有市场价、对内部成本看不清
-- 现在的阶段：刚完成大迁移（重可靠）还是已经稳定（可以引入竞争）
+### 6A 外包失败 / 要不要外包 / 续约
 
-**答题结构（外包失败 / 要不要外包）**：战略价值 → 留下什么（决策权）、放手什么（方法）→ 全成本和退路 → 建议 → 引用。
+**第 1 步 · 在案例里划线**
 
-**标准段落（为什么失败 + 结论：继续外包 / 续约但改合同）**：
+| 编号 | 在案例里找                         |
+| -- | ----------------------------- |
+| ①  | 外包出去的是什么功能                    |
+| ②  | 它是通用的，还是差异化的（是否掌握客户入口、数据、接口）  |
+| ③  | 客户**管太少**的迹象：什么事没人能拍板         |
+| ④  | 客户**管太多**的迹象：规定了供应商用什么工具 / 方法 |
+| ⑤  | 后果：什么事卡住了；供应商员工流失多少           |
+| ⑥  | 供应商的表现：服务水平达不达标；价格和市场比        |
+| ⑦  | 合同：退出条款、数据归属、有没有 benchmarking |
 
-> \[Function] is \[a commodity / a source of differentiation] for \[Company], because \[reason]. A firm can outsource work, but it cannot outsource decision authority. In this case, \[Company] \[handed over decisions such as which applications to retire / dictated the vendor's tools and methods], which \[left nobody able to decide / drove the vendor's staff away].
->
-> I recommend that \[Company] \[outsource / keep] \[function] on three conditions. First, it keeps the decisions, the architecture and a small team able to manage the vendor. Second, the contract specifies outcomes, such as \[service levels], not methods. Third, it secures an exit: data ownership, portable interfaces and a termination clause. The full cost must include transition, coordination and exit costs, not only the vendor's price. As the US Navy and Martinair cases showed, the client should keep the decisions and let go of the methods.
+**第 2 步 · 选结论**
 
-**标准段落（结论：继续少数战略伙伴，逐步引入竞争）**：
+| 案例显示                  | 按顺序写                   |
+| --------------------- | ---------------------- |
+| ② 通用，问题主要在客户自己（③ 或 ④） | 诊断段 + **结尾「继续外包，改合同」** |
+| ② 通用，⑥ 供应商长期不达标或价格太高  | 诊断段 + **结尾「重新招标」**     |
+| ② 差异化，或者公司管不好供应商      | 诊断段 + **结尾「收回」**       |
 
-> \[Company] should keep a small set of strategic partners for its core platforms for now, and bring in competition gradually. In the current phase, reliability matters more than the lowest price: \[the firm has just migrated N% of its applications], and strategic vendors already understand the business, so transition and learning costs stay low. Paying them a premium is an acceptable compromise.
->
-> However, relying on a few vendors weakens benchmarking and creates the risk of vendor holdup, as Cathay experienced when other vendors stopped bidding. Once operations are stable, \[Company] should test the market for major purchases, open new non-core workloads to competitive bids and write benchmarking clauses into contracts. Even then, the number of vendors should stay small to avoid integration and governance costs. As in Cathay, reliability comes first, competition second.
+**第 3 步 · 照抄**
 
-**结论怎么写**：先按下表判断案例属于哪一种，再整段照抄对应的段落，只换 \[ ] 里的事实。
+**诊断段**（③ 和 ④ 只出现一个时，只写那一个）：
 
-**怎么选结论**
+> \[① Function] is \[② a commodity / a source of differentiation] for \[Company], because \[② reason]. A firm can outsource work, but it cannot outsource decision authority, and it should specify outcomes, not methods. In this case, \[Company] \[③ left nobody able to decide …] and \[④ dictated …], which \[⑤].
 
-| 题目问      | 案例显示                                | 结论                   |
-| -------- | ----------------------------------- | -------------------- |
-| 要不要外包    | 通用功能、供应商更专业、公司能管好供应商                | 外包（上面「要不要外包」段落的第二段）  |
-| 要不要外包    | 差异化来源，掌握客户入口 / 数据 / 接口，或公司没有管供应商的能力 | 不外包 / 收回             |
-| 续约       | 问题主要在客户自己（没人拍板、规定方法）                | 续约，但改合同（上面段落）        |
-| 续约       | 供应商长期达不到服务水平、价格明显高于市场               | 不按原条件续约，重新招标         |
-| 少数伙伴还是竞争 | 刚完成大迁移，现在最重要的是可靠                    | 继续少数伙伴（上面「少数战略伙伴」段落） |
-| 少数伙伴还是竞争 | 运营已经稳定，价格看不清、别家不投标                  | 引入竞争                 |
+**结尾「继续外包，改合同」**：
 
-**标准段落（结论：不外包 / 收回）**：
+> I recommend that \[Company] keep outsourcing \[①] on three conditions. First, it keeps the decisions, the architecture and a small team able to manage the vendor, including someone with the authority to \[③ decide …]. Second, the contract specifies outcomes, such as \[service levels], not methods such as \[④]. Third, it secures an exit: data ownership, portable interfaces and a termination clause. As the US Navy and Martinair cases showed, the client should keep the decisions and let go of the methods.
 
-> \[Company] should keep \[function] in-house, because it is a source of differentiation: \[it controls the customer interface / the data / the integrations]. Outsourcing it would hand over \[the knowledge and the decisions] that the business depends on. If capacity is short, \[Company] can outsource well-defined tasks such as \[testing], but it must keep the architecture, the interfaces and the data.
+**结尾「重新招标」**：
 
-**标准段落（结论：重新招标）**：
+> \[Company] should not renew on the current terms. The vendor has missed \[⑥ service levels], and its price is about \[⑥ X%] above the market. It should run a competitive tender that includes the current vendor, and write outcome-based service levels, benchmarking and an exit plan into the new contract. It must also fix its own side by \[③ appointing someone who can decide …], so that a new vendor does not face the same problem. As the US Navy case showed, the client must keep decision authority.
 
-> \[Company] should not renew on the current terms. The vendor has missed \[service levels] for \[N quarters], and its price is about \[X%] above the market. It should run a competitive tender that includes the current vendor, and write outcome-based service levels, benchmarking and an exit plan into the new contract, so that switching does not simply recreate the same dependence.
+**结尾「收回」**：
 
-**标准段落（结论：引入竞争）**：
+> \[Company] should bring \[①] back in-house, because it is a source of differentiation: \[② it controls the customer interface / data / integrations]. Outsourcing it hands over the knowledge and decisions the business depends on. If capacity is short, \[Company] can still outsource well-defined tasks such as \[testing], but it must keep the architecture, the interfaces and the data, and plan the exit using \[⑦]. As Method showed, switching vendors does not change the dependence; taking back the interface does.
 
-> Operations are now stable, so reliability no longer justifies a premium. \[Company] should open \[new or non-core workloads] to competitive bids and benchmark its strategic partners' prices against the market, while keeping the number of vendors small to limit integration costs. As in Cathay, reliability comes first, competition second.
+### 6B 少数战略伙伴 vs 引入竞争（Cathay 型）
+
+**第 1 步 · 在案例里划线**
+
+| 编号 | 在案例里找                           |
+| -- | ------------------------------- |
+| ①  | 现在的战略伙伴是谁、各管什么                  |
+| ②  | 公司处在什么阶段：刚完成大迁移（可靠最重要），还是运营已经稳定 |
+| ③  | 价格信号：别家不投标、没有市场价、经理先定买谁再问价      |
+| ④  | 新的需求：新技术、新 workload             |
+
+**第 2 步 · 选结论**
+
+| 案例显示             | 写                       |
+| ---------------- | ----------------------- |
+| ② 刚完成大迁移，可靠最重要   | **段落 A（先少数伙伴，稳定后引入竞争）** |
+| ② 运营已经稳定，③ 价格看不清 | **段落 B（现在引入竞争）**        |
+
+**第 3 步 · 照抄**
+
+**段落 A（先少数伙伴，稳定后引入竞争）**：
+
+> \[Company] should keep a small set of strategic partners for its core platforms for now, and bring in competition gradually. In the current phase, reliability matters more than the lowest price: \[② the firm has just …], and \[① the partners] already understand the business, so transition and learning costs stay low. Paying them a premium is an acceptable compromise. However, relying on a few vendors weakens benchmarking and creates the risk of vendor holdup: \[③]. Once operations are stable, \[Company] should test the market for major purchases, open \[④] to competitive bids and write benchmarking clauses into contracts, while keeping the number of vendors small. As in Cathay, reliability comes first, competition second.
+
+**段落 B（现在引入竞争）**：
+
+> \[Company] should bring in competition now. Operations are stable: \[② evidence], so reliability no longer justifies a premium. Relying on \[① the partners] has weakened benchmarking and created vendor holdup: \[③]. \[Company] should open \[④] to competitive bids, benchmark its strategic partners' prices against the market and write benchmarking clauses into contracts. It should still keep \[① the partners] for the core platforms and keep the number of vendors small to limit integration and governance costs. As in Cathay, reliability comes first, competition second.
 
 ---
 
 ## Q7 项目失控 / 重来会怎么做（HRBPS 型）
 
-**认题型**：*What went wrong with the project? · What would you have done differently? · What should the project manager tell the CEO tomorrow?*（指南样题二）
+**认题型**：*What would you have done differently? · What went wrong with the project? · What should the project manager tell the CEO tomorrow?*（指南样题二）
 
-**要想清楚的问题**：范围有没有写清、谁签字？估算用了什么方法？谁有权说不？技术警告有没有被听见？进度和花费是什么时候才被发现的？
+**第 1 步 · 在案例里划线**
 
-**去案例里找的证据**：
+| 编号 | 在案例里找                             |
+| -- | --------------------------------- |
+| ①  | 接受了多少个变更 / 增强请求；其中几个影响架构（数据模型、接口） |
+| ②  | 完成度：MVP / 第一期完成了多少                |
+| ③  | 还要多久（+%）；还要多花多少预算（+%）             |
+| ④  | 原预算 / 估算哪里有问题（照抄去年、没估算、本来就不够）     |
+| ⑤  | 谁的警告被忽视了                          |
+| ⑥  | 明天要见谁（CEO / COO / sponsor）        |
+| ⑦  | 项目还有没有业务价值：需求变了没有？重估后成本 vs 收益？    |
+| ⑧  | 反过来的迹象：项目经理拒绝所有用户意见               |
 
-- 完成度（40%）、增强请求数（22 个）、其中影响架构的（2 个改数据模型）
-- 超时和超预算的百分比（+45%、+62%）；原预算是不是本来就不够
-- 项目经理的背景和做法（「尽量满足所有请求」）
-- 被忽视的警告（谁说的、怎么被看待）
-- 有没有变更流程、委员会、sponsor 的角色
+**第 2 步 · 选结论**
 
-**答题结构**：一句诊断（不是用户参与本身错，是没有变更控制）→ 按 Initiation / Planning / Estimating / Change control / Monitoring 各写一两句 → 明天该做什么 → 引用。
+| 案例显示              | 按顺序写                        |
+| ----------------- | --------------------------- |
+| 默认：项目仍有业务价值（⑦）    | 诊断段 + 五阶段段 + **结尾「继续，但重置」** |
+| ⑦ 价值没了，或成本远大于收益   | 诊断段 + 五阶段段 + **结尾「停止」**     |
+| ⑧ 项目经理冻结一切、不让用户参与 | **段落「有边界的参与」**（单独一整段答案）     |
 
-**标准段落（默认结论：继续，但重置）**：
+**第 3 步 · 照抄**
 
-> The root cause is not that I involved users, but that I had no process to control what they asked for. With \[22] enhancement requests accepted, the MVP is only \[40%] complete, and finishing the original scope needs \[7 more months (+45%)] and \[62%] more budget.
->
-> If I could start again, I would change five things.
->
-> **Initiation:** present the budget as a range with a contingency reserve, since \[the original budget was already underfunded].
->
-> **Planning:** write a scope statement, including what is out of scope, break it into a WBS, and have the sponsor sign it. \[The lead analyst] and the architect would join the planning.
->
-> **Estimating:** cross-check the estimate with function point analysis, the Delphi technique and past projects.
->
-> **Change control:** every request would go through an RFC, be assessed by the architect (the \[two] data-model changes first) and be decided by a change advisory board chaired by the sponsor, with user representatives deciding "this release or next".
->
-> **Monitoring:** deliver a small MVP first and track progress and spending every week.
->
-> Tomorrow, I would admit the problem to \[the CEO], freeze the scope, set up the board, cut the MVP and re-estimate the rest. As in HRBPS, user involvement must be channelled through change control; otherwise listening to users becomes saying yes to everything.
+**诊断段**：
 
-**反过来的题**（项目经理冻结一切、不让用户参与）同样错：要的是**有边界的参与**——用户通过 CAB 参与决定，而不是被排除。
+> The root cause is not that I involved users, but that I had no process to control what they asked for. With \[① number] enhancement requests accepted, the MVP is only \[②] complete, and finishing the original scope needs \[③ more time (+%)] and \[③ +%] more budget.
 
-**结论怎么写**：先按下表判断案例属于哪一种，再整段照抄对应的段落，只换 \[ ] 里的事实。
+**五阶段段**：
 
-**怎么选结论**
+> If I could start again, I would change five things. **Initiation:** present the budget as a range with a contingency reserve, since \[④]. **Planning:** write a scope statement, including what is out of scope, break it into a WBS and have the sponsor sign it; \[⑤] would join the planning. **Estimating:** cross-check the estimate with function point analysis, the Delphi technique and past projects. **Change control:** every request would go through an RFC, be assessed by the architect (\[① the architecture-changing requests] first) and be decided by a change advisory board chaired by the sponsor, with users deciding "this release or next". **Monitoring:** deliver a small MVP first and track progress and spending every week.
 
-| 案例显示                   | 结论                     |
-| ---------------------- | ---------------------- |
-| 项目仍有业务价值，核心范围做得完       | 继续，但重置范围和变更控制（上面的标准段落） |
-| 业务需要已经变了，或重新估算后成本远大于收益 | 停止或大幅缩小                |
-| 反过来：项目经理冻结一切、不让用户参与    | 有边界的参与                 |
+**结尾「继续，但重置」**：
 
-**标准段落（结论：停止，替换最后一段）**：
+> Tomorrow, I would admit the problem to \[⑥], freeze the scope, set up the board, cut the MVP and re-estimate the rest. As in HRBPS, user involvement must be channelled through change control; otherwise listening to users becomes saying yes to everything.
 
-> Tomorrow, I would recommend stopping the project. After re-estimation, finishing it would cost \[X], more than its expected benefit of \[Y], and \[the business need has changed]. Continuing only because of the money already spent would be escalation of commitment. The team should keep the reusable work, and \[Company] should restart later with a signed scope, a proper estimate and change control.
+**结尾「停止」**：
 
-**标准段落（反过来的题：冻结一切）**：
+> Tomorrow, I would recommend to \[⑥] that we stop the project. After re-estimation, finishing it would cost \[③] more, which exceeds its benefit because \[⑦]. Continuing only because of the money already spent would be escalation of commitment. We should keep the reusable work and restart later with a signed scope, a proper estimate and change control.
 
-> The opposite mistake is just as harmful: by refusing all user input, \[the project manager] risks building a system that users will not accept. User involvement should be channelled, not blocked. I would have users sit on a change advisory board chaired by the sponsor, review demos at agreed milestones and decide "this release or next" for each request. As HRBPS shows, the goal is bounded involvement, not no involvement.
+**段落「有边界的参与」**（⑧ 时用这一整段）：
+
+> The root cause is the opposite of scope creep: by refusing all user input, \[the project manager] risks building a system that users will not accept. User involvement should be channelled, not blocked. If I could start again, I would still write a signed scope statement and a WBS, but I would have user representatives sit on a change advisory board chaired by the sponsor, review demos at agreed milestones and decide "this release or next" for each request through an RFC. Urgent, low-impact changes could be approved by the project manager. As HRBPS shows, the goal is bounded involvement: users shape the system through change control, not around it.
 
 ---
 
@@ -519,153 +569,195 @@ tags: [FinalReview, CheatSheet, OpenBook, Cases, Frameworks, AnswerTemplates]
 
 **认题型**：*How should X implement the ERP? · Big bang or phased? · Why did the ERP fail? · What lessons can be drawn?*
 
-**要想清楚的问题**：哪些流程是通用的（改流程适应软件）、哪些是差异化的？谁在主导，内部还是顾问？时间表有没有被压缩？上线时间是不是旺季？数据迁移和接口测过吗？
+**第 1 步 · 在案例里划线**
 
-**去案例里找的证据**：
+| 编号 | 在案例里找                                      |
+| -- | ------------------------------------------ |
+| ①  | 定制程度：是不是要大量改核心                             |
+| ②  | 谁在定需求：顾问，还是公司自己的经理                         |
+| ③  | 上线计划：一次全上？日期是不是在旺季前？时间表有没有被压缩？             |
+| ④  | 还没测好的东西：主数据、接口、外包仓库（3PL）                   |
+| ⑤  | 哪些流程和全球模板一致（例如财务）                          |
+| ⑥  | 哪些流程本地差异大、接口多（例如订单、物流）                     |
+| ⑦  | 坏消息能不能往上传（汇报是不是太乐观）                        |
+| ⑧  | 判断 big bang 行不行：公司小？流程标准？能避开旺季？测试完整？有回退计划？ |
 
-- 定制程度、clean core；顾问的角色和内部团队的能力
-- 时间表（原计划 vs 压缩后）；上线日期和业务旺季的关系
-- 上线方式（一次全部 vs 按模块、市场、工厂）
-- 主数据和接口（第三方物流、旧系统）是否测过
-- 坏消息能不能往上传（沉默文化、乐观汇报）
-- 全球模板 vs 本地需求
+**第 2 步 · 选结论**
 
-**答题结构**：一句诊断（管理问题，不是软件问题）→ 四个 ERP 决策或失败原因各一句 → 上线方式建议（按风险分阶段）→ 引用对比（Hershey vs Levi's）。
+| 案例显示                  | 按顺序写                      |
+| --------------------- | ------------------------- |
+| 默认：公司大、有本地差异、接口多、旺季临近 | 风险段 + **结尾「分阶段」**         |
+| ⑧ 五样都满足               | 风险段 + **结尾「big bang 可以」** |
 
-**标准段落（默认结论：分阶段上线）**：
+**第 3 步 · 照抄**
 
-> ERP failures are management failures, not software failures: the same software that failed elsewhere succeeded at Levi's. For \[Company], I see three risks. First, \[Company] plans to \[customise the core heavily], which raises cost and makes every upgrade expensive; it should change its standard processes, such as \[finance and purchasing], to fit the software, and customise only what differentiates it. Second, \[the consultants are defining the requirements]; managers must decide what the business needs and use consultants only for skills they lack. Third, the plan is \[a big-bang go-live before the peak season], with \[interfaces / master data] not fully tested.
->
-> I recommend a phased rollout by risk. \[Company] should first launch \[finance and data], which match the global template, and then \[order management and the logistics interface], which are locally different and technically risky, after end-to-end testing. The go-live should avoid \[the peak season] and need clear go / no-go criteria. Bad news must be able to travel upward, so the steering committee should review honest status reports. Like Hershey, a compressed schedule and a big bang before peak season can turn a data gap into lost sales, whereas Levi's succeeded with a clean core and a market-by-market rollout.
+**风险段**（三个风险里案例没有的那个，就不写）：
 
-**结论怎么写**：先按下表判断案例属于哪一种，再整段照抄对应的段落，只换 \[ ] 里的事实。
+> ERP failures are management failures, not software failures: the same software that failed elsewhere succeeded at Levi's. For \[Company], I see three risks. First, \[① heavy customisation of the core], which raises cost and makes every upgrade expensive; standard processes should change to fit the software, and only what differentiates should be customised. Second, \[② the consultants are defining the requirements]; managers must decide what the business needs. Third, \[③ the go-live plan], with \[④] not fully tested.
 
-**怎么选结论**
+**结尾「分阶段」**：
 
-| 案例显示                            | 结论             |
-| ------------------------------- | -------------- |
-| 默认：公司大、有本地差异、接口多、旺季临近           | 分阶段上线（上面的标准段落） |
-| 公司小、流程标准且和模板一致、能避开旺季、测试完整、有回退计划 | Big bang 可以接受  |
+> I recommend a phased rollout by risk. \[Company] should first launch \[⑤], which match the template, and then \[⑥], which are locally different and technically risky, after end-to-end testing. The go-live should avoid \[③ the peak season] and need clear go / no-go criteria, and the steering committee should review honest status reports so that bad news travels upward \[⑦]. Like Hershey, a compressed big bang before peak season can turn a data gap into lost sales, whereas Levi's succeeded with a clean core and a phased rollout.
 
-**标准段落（结论：Big bang 可以接受，替换建议段）**：
+**结尾「big bang 可以」**：
 
-> A big-bang go-live is acceptable here, because \[Company] is small, its processes match the standard template, and it can go live in \[a quiet month]. It avoids running two systems and building temporary interfaces. The conditions are full end-to-end testing, a dress rehearsal, clear go / no-go criteria and a tested fallback plan. If any of these is missing, \[Company] should phase the rollout instead.
+> A big-bang go-live is acceptable here, because \[⑧ Company is small, its processes match the template and it can go live in a quiet month]. It avoids running two systems and building temporary interfaces. The conditions are full end-to-end testing of \[④], a dress rehearsal, clear go / no-go criteria and a tested fallback plan. If any of these is missing, \[Company] should phase the rollout instead, as Levi's did.
 
 ---
 
 ## Q9 上线后出问题：修 / 绕 / 回滚（Zimmer 型）
 
-**认题型**：*The new system went live and problems appeared. What should the CEO do now? · Should X keep the system, use manual workarounds or roll back? · What could have been done differently?*
+**认题型**：*The new system went live and problems appeared. What should the CEO do now? · Keep the system, use manual workarounds or roll back? · What could have been done differently?*
 
-**要想清楚的问题**：根因知道吗（软件、配置、数据、接口、流程、用户）？每个选项对客户、控制和信誉的影响？回滚是不是另一次有风险的切换？我们是不是在承诺升级？哪些订单最紧急？
+**第 1 步 · 在案例里划线**
 
-**去案例里找的证据**：
+| 编号 | 在案例里找                                                                   |
+| -- | ----------------------------------------------------------------------- |
+| ①  | 谁要做决定（CEO / 董事会）                                                        |
+| ②  | 客户受到什么伤害（手术、病人、订单、发货）                                                   |
+| ③  | 原因的线索：培训只记出勤、界面看不懂（misuse）；配置和流程不配（mis-specification）；旧数据；软件 bug；供应商怎么说 |
+| ④  | 最紧急、必须先保护的订单                                                            |
+| ⑤  | 已经投入了多少钱和时间（承诺升级的压力）                                                    |
+| ⑥  | 旧系统还在不在；数据对不对得上                                                         |
+| ⑦  | 问题是在扩散，还是只在一两个流程                                                        |
+| ⑧  | 上线前怎么做的：一次全上？什么时候上？培训方式？数据有没有清理？                                        |
 
-- 客户受到的伤害（手术、订单、发货延误）；有没有监管和追溯要求
-- 原因的线索：培训只记出勤（misuse）、配置不支持流程（mis-specification）、数据迁移（寄售库存）、供应商说法矛盾
-- 上线前的过程：延期次数、big bang、假期上线、有没有 go / no-go 标准、有没有并行运行
-- 已经投入多少时间和钱（承诺升级的压力）
+**第 2 步 · 选结论**
 
-**答题结构**：一句话（在原因不明时做决定）→ 三个选项各一两句利弊 → 建议（修复 + 受控的手工通道 + 停止条件）→ 本来可以怎么做 → 引用。
+| 案例显示                        | 按顺序写                                |
+| --------------------------- | ----------------------------------- |
+| 默认：原因不明，但新系统修得好，损失可以用临时通道挡住 | 开头 + 三个选项段 + **结尾「继续修」** + 回看段      |
+| ② 安全受威胁，⑦ 问题在扩散，⑥ 旧系统还在     | 开头 + 三个选项段 + **结尾「回滚」** + 回看段       |
+| ⑦ 问题只在一两个流程                 | 开头 + 三个选项段 + **结尾「那几个流程改手工」** + 回看段 |
 
-**标准段落（默认结论：继续修 + 受控的手工通道）**：
+**第 3 步 · 照抄**（题目没问「本来可以怎么做」时，回看段不写）
 
-> \[The CEO] must decide while the cause of the problems is still unclear: it could be user training, misuse, configuration that does not fit the process, poor legacy data or software bugs.
->
-> Rolling back would restore familiar processes, but it is another risky cutover: data entered since go-live must be reconciled, the old system's costs return, and credibility suffers. Keeping the system and fixing it preserves the investment and keeps one set of records, but every unstable day risks losing \[customers such as hospitals]. Manual workarounds protect urgent orders immediately, but they create parallel records and reconciliation debt.
->
-> I recommend keeping the new system and fixing it, combined with a controlled manual channel only for \[urgent orders, such as scheduled surgeries], with a clear owner, a log and an end date. A war-room team should sort problems by root cause and track them daily. The CEO should also set an explicit threshold, such as \[order backlog above X after Y weeks], at which rollback would be reconsidered, to avoid escalation of commitment.
->
-> Looking back, \[Company] should have phased the rollout by \[site / product line], run the systems in parallel, tested users on end-to-end scenarios rather than attendance, cleaned the \[inventory] data first and set go / no-go criteria. As at Zimmer Biomet, readiness must be judged on evidence of capability, not training attendance.
+**开头**：
 
-**结论怎么写**：先按下表判断案例属于哪一种，再整段照抄对应的段落，只换 \[ ] 里的事实。
+> \[①] must decide while the cause of the problems is still unclear: \[③ the clues] point to user training, misuse, configuration that does not fit the process, poor legacy data or software bugs.
 
-**怎么选结论**
+**三个选项段**：
 
-| 案例显示                                 | 结论                     |
-| ------------------------------------ | ---------------------- |
-| 默认：原因不明，但新系统修得好，客户损失可以用临时通道挡住        | 继续修 + 受控的手工通道（上面的标准段落） |
-| 客户或病人安全受威胁、问题在扩散、短期修不好，而且旧系统还在、数据对得上 | 回滚                     |
-| 问题只在一两个流程，修复要几周                      | 系统照常用，那几个流程暂时改手工       |
+> Rolling back would restore familiar processes, but it is another risky cutover: data entered since go-live must be reconciled, the old system's costs return, and credibility suffers. Keeping the system and fixing it preserves the investment and keeps one set of records, but every unstable day risks \[②]. Manual workarounds protect urgent orders immediately, but they create parallel records and reconciliation debt.
 
-**标准段落（结论：回滚，替换建议段）**：
+**结尾「继续修」**：
 
-> I recommend rolling back now, because \[patients' safety / key customers] cannot wait, the problems are spreading, and the old system is still available. Rolling back is itself a risky cutover, so the team must reconcile the data entered since go-live and explain the reason honestly to \[customers]. \[Company] should then fix the root causes and relaunch only after meeting clear go / no-go criteria.
+> I recommend keeping the new system and fixing it, with a controlled manual channel only for \[④], with a clear owner, a log and an end date. A war-room team should sort problems by root cause and track them daily. Because \[⑤] has already been spent, the CEO should set an explicit threshold, such as \[a backlog above X after Y weeks], at which rollback would be reconsidered, to avoid escalation of commitment.
 
-**标准段落（结论：那几个流程暂时改手工，替换建议段）**：
+**结尾「回滚」**：
 
-> I recommend keeping the new system for routine work but running \[the affected process] manually for \[N weeks], with a named owner, a daily log and a fixed end date. The manual records must be entered into the new system every day, so that one set of records survives. If \[the backlog] is still above \[X] after \[N weeks], the CEO should reconsider rolling back.
+> I recommend rolling back now, because \[②] cannot wait, the problems are spreading \[⑦], and the old system is still available \[⑥]. The team must reconcile the data entered since go-live and explain the reason honestly to \[customers]. \[Company] should then fix the root causes and relaunch only after meeting clear go / no-go criteria; the \[⑤] already spent should not keep it on a failing system.
+
+**结尾「那几个流程改手工」**：
+
+> I recommend keeping the new system for routine work but running \[⑦ the affected process] manually for \[N weeks], with a named owner, a daily log and a fixed end date. The manual records must be entered into the new system every day, so that one set of records survives. If the problems continue after \[N weeks], the CEO should reconsider rolling back.
+
+**回看段**：
+
+> Looking back, \[Company] should have phased the rollout by \[site / product line] instead of \[⑧], run the systems in parallel, tested users on end-to-end scenarios rather than attendance, cleaned the \[③ data] first and set go / no-go criteria. As at Zimmer Biomet, readiness must be judged on evidence of capability, not training attendance.
 
 ---
 
 ## Q10 安全投资 / 安全事件（Equifax、Hydro 型）
 
-**认题型**：*Where should X invest its security budget? · Is the investment justified? · How should X respond to the attack? · Should X pay the ransom? · Should X disclose the breach?*
+**认题型**：*Where should X invest its security budget? · Is the investment justified? · What should X do in the next 72 hours? · Should X pay the ransom? · Should X disclose the breach?*
 
-**要想清楚的问题**：基础（补丁、MFA、测试过的备份、资产清单）做了吗？漏洞在哪个位置？预期损失多大、方案能避免多少？出事后谁决定、按什么顺序？法律要求多快报告？
+**第 0 步 · 先分型**（一道题可以同时问几个，就把几段按顺序连起来）
 
-**去案例里找的证据**：
+| 题目问                   | 用              |
+| --------------------- | -------------- |
+| 预算先花在哪 / 这个安全投资值不值    | **10A**        |
+| 出事了怎么办 / 接下来 72 小时做什么 | **10B 事件响应六步** |
+| 付不付赎金 / 要不要公开         | **10C**        |
 
-- 已知但没修的漏洞（有补丁不打）；发现得多慢（潜伏多久）
-- 业务停一天损失多少、多久发生一次 → 算 ALE
-- 有没有离线备份、手工后备流程、保险、外部支援
-- 受影响的是什么数据（个人数据 → 必须按法规通知）；适用的法律时限
-- 攻击还在不在进行；对方的要价和施压手法
+### 10A 安全投资
 
-**标准段落（安全投资，结论：批准，先补基础）**：
+**第 1 步 · 在案例里划线**
 
-> \[Company] should fix the basics before buying advanced tools. The case shows \[unpatched systems / no MFA / untested backups], and the attacker stayed undetected for \[N weeks]. Following the maturity ladder, the budget should go first to patching, MFA, tested offline backups and an asset inventory; then to controlling access paths with zero-trust principles; then to faster detection and response.
+| 编号 | 在案例里找                          |
+| -- | ------------------------------ |
+| ①  | 基础缺什么：没打补丁、没有 MFA、备份没测过、没有资产清单 |
+| ②  | 黑客潜伏了多久才被发现                    |
+| ③  | 停一天损失多少、要停几天、恢复要花多少 → SLE      |
+| ④  | 多久会发生一次 → ARO                  |
+| ⑤  | 方案每年花多少、能挡住多少损失                |
+
+**先算**：ALE = SLE × ARO；ROSI =（避免的损失 − 方案成本）÷ 方案成本
+
+**第 2 步 · 选结论**
+
+| 案例显示                      | 写               |
+| ------------------------- | --------------- |
+| ① 有缺口，或 ROSI 为正           | **段落「批准，先补基础」** |
+| ① 已经做好，方案是昂贵的高级工具，ROSI 为负 | **段落「不按原方案批」**  |
+
+**第 3 步 · 照抄**
+
+**段落「批准，先补基础」**：
+
+> \[Company] should fix the basics before buying advanced tools. The case shows \[①], and the attacker stayed undetected for \[②]. Following the maturity ladder, the budget should go first to patching, MFA, tested offline backups and an asset inventory; then to controlling access paths with zero-trust principles; then to faster detection and response. The investment can be justified with expected loss. A single incident would cost about \[③] (SLE); if it happens \[④ once every N years], the annual loss expectancy is \[SLE × ARO]. If the \[⑤ cost]-a-year programme prevents \[⑤ share] of this loss, the return on security investment is \[ROSI]. These numbers are estimates, so the board should review them every year. As Equifax showed, the costliest breaches often exploit known, patchable flaws.
+
+**段落「不按原方案批」**：
+
+> The programme is not justified as proposed. A single incident would cost about \[③] (SLE); at \[④ once every N years], the annual loss expectancy is \[ALE]. The programme costs \[⑤ cost] a year but prevents only about \[⑤ avoided loss], so the return on security investment is negative. \[Company] already has patching and backups in place; the weakest level of the maturity ladder is \[the weakest area], which a cheaper measure such as \[MFA for remote access] would address. Insurance can transfer part of the remaining risk.
+
+### 10B 事件响应六步（出事了怎么办）
+
+**第 1 步 · 在案例里划线**
+
+| 编号 | 在案例里找                 |
+| -- | --------------------- |
+| ①  | 哪些系统受影响、有多严重          |
+| ②  | 事先缺什么：书面计划、负责人、离线备份   |
+| ③  | 要隔离什么（系统、网络连接）        |
+| ④  | 攻击怎么进来的（要修的漏洞、要重设的密码） |
+| ⑤  | 最关键、最先恢复的业务           |
+| ⑥  | 受影响的人（客户、病人）；法定通知时限   |
+
+**第 2 步 · 照抄**（没有结论要选；如果还问付不付，后面接 10C）
+
+> \[Company] should follow the six steps of incident response. **Prepare:** a plan, a named leader and tested offline backups should already exist; here, \[②]. **Detect:** confirm what happened and how far it has spread: \[①]. **Contain:** isolate \[③] and preserve evidence. **Eradicate:** remove the attacker's access, reset \[④ passwords] and patch \[④ the flaw]. **Recover:** restore from clean offline backups in order of business priority, starting with \[⑤], and watch for reinfection. **Learn:** review what failed, update the plan and fix the root cause.
 >
-> The investment can be justified with expected loss. A single incident would cost about \[daily loss × days + recovery] = \[SLE]; if it happens once every \[five] years, the annual loss expectancy is \[SLE × 0.2] = \[ALE]. If the \[X]-a-year programme prevents \[most] of this loss, the return on security investment is \[(ALE avoided − cost) ÷ cost]. These numbers are estimates, so the board should review them every year. As Equifax showed, the costliest breaches often exploit known, patchable flaws.
+> Throughout, one executive leads, every decision is recorded, the team communicates out of band, and \[⑥ the regulator and affected people] are informed within \[⑥ the deadline]. As Norsk Hydro showed, a firm that has prepared can keep operating and recover without paying.
 
-**标准段落（出事了怎么办，结论：不付、公开）**：
+### 10C 付不付赎金 / 要不要公开
 
-> \[Company] should follow its incident response plan: contain the attack by isolating systems, preserve evidence, bring in \[external experts and the national cyber agency], then eradicate and recover in order of business priority. One named executive should lead, and every decision should be recorded.
->
-> I recommend not paying the ransom. Paying does not restore trust in the systems, which must be rebuilt anyway; the key may not work; payers are attacked again; and payments fund crime and may break sanctions. \[Company] can afford to refuse because it has \[backups, manual processes and insurance]. The answer could change only if no backup exists or lives are at risk.
->
-> On disclosure, \[Company] should be open about what happened, what was and was not affected and what customers should do, within the legal deadline of \[72 / 48 / 12 hours]. As Norsk Hydro showed, preparation before an attack decides whether a firm can refuse to pay, and transparency works best when the firm has a credible recovery story.
+**第 1 步 · 在案例里划线**
 
-**标准段落（事件响应六步：问「出事了怎么办」「接下来 72 小时做什么」时用）**：
+| 编号 | 在案例里找                 |
+| -- | --------------------- |
+| ①  | 有没有可用的离线备份；能不能用手工流程撑住 |
+| ②  | 生命安全或公司生存有没有受威胁       |
+| ③  | 数据有没有被偷、对方是否威胁公开      |
+| ④  | 攻击是不是还在进行；警方有没有要求暂缓公开 |
+| ⑤  | 法定通知时限（例如 GDPR 72 小时） |
 
-> \[Company] should follow the six steps of incident response. **Prepare:** a plan, a named leader and tested offline backups should already exist; here, \[what was missing, e.g. there was no written plan]. **Detect:** confirm what happened and how far it has spread, \[e.g. which systems are encrypted]. **Contain:** isolate \[the affected systems], cut \[network links to other sites] and preserve evidence. **Eradicate:** remove \[the malware / the attacker's access], reset \[passwords] and patch \[the flaw]. **Recover:** restore from \[clean offline backups] in order of business priority, starting with \[the most critical service], and watch for reinfection. **Learn:** review what failed, update the plan and fix \[the root cause].
->
-> Throughout, one executive leads, every decision is recorded, the team communicates out of band, and \[the regulator and affected customers] are informed within \[the legal deadline]. As Norsk Hydro showed, a firm that has prepared can keep operating and recover without paying.
+**第 2 步 · 选结论**（付不付选一段，公不公开选一段，按顺序连起来）
 
-**结论怎么写**：先按下表判断案例属于哪一种，再整段照抄对应的段落，只换 \[ ] 里的事实。
+| 案例显示          | 写              |
+| ------------- | -------------- |
+| ① 有备份或能手工运作   | **段落「不付」**     |
+| ① 没有，而且 ② 受威胁 | **段落「付是最后手段」** |
+| 默认            | **段落「全面公开」**   |
+| ④ 攻击还在进行或警方要求 | **段落「有限公开」**   |
 
-**怎么选结论（安全投资）**
+**第 3 步 · 照抄**
 
-| 案例显示                             | 结论                 |
-| -------------------------------- | ------------------ |
-| 基础（补丁、MFA、离线备份、资产清单）缺失，或 ROSI 为正 | 批准投资（上面「投资先花在哪」段落） |
-| 基础已经做好，方案是昂贵的高级工具，ROSI 为负        | 不按原方案批，先补最低一级或买保险  |
+**段落「不付」**：
 
-**标准段落（结论：不按原方案批）**：
+> I recommend not paying the ransom. Paying does not make the systems trustworthy again, so they must be rebuilt anyway; the key may not work; there is no guarantee that \[③ the stolen data] will be deleted; payers are often attacked again; and payments fund crime and may break sanctions. \[Company] can afford to refuse because it has \[①]. The answer would change only if no usable backup existed and lives were at risk.
 
-> The programme is not justified as proposed. It costs \[X] a year but prevents only about \[Y] of the expected annual loss of \[ALE], so the return on security investment is negative. \[Company] already has \[patching and backups]; the weakest level of the maturity ladder is \[access control], which a cheaper measure such as \[MFA for remote access] would address. Insurance can transfer part of the remaining risk.
+**段落「付是最后手段」**：
 
-**怎么选结论（付不付赎金）**
+> Paying should be a last resort, and here it may be one: \[① no usable backup exists] and \[②] is at risk. If \[Company] pays, the board must decide on legal advice, check that the payment does not break sanctions, inform the police, still rebuild the systems from scratch and assume that \[③ the stolen data] may be published anyway.
 
-| 案例显示                    | 结论               |
-| ----------------------- | ---------------- |
-| 有可用的离线备份，或能用手工流程撑住      | 不付（上面「出事了怎么办」段落） |
-| 没有任何可用备份，而且生命安全或公司生存受威胁 | 付是最后手段，但要附条件     |
+**段落「全面公开」**：
 
-**标准段落（结论：付，作为最后手段，替换付不付那一段）**：
+> On disclosure, \[Company] should be open about what happened, what was and was not affected, and what customers should do, within \[⑤]. As Norsk Hydro showed, preparation decides whether a firm can refuse to pay, and transparency builds trust when the firm has a credible recovery story.
 
-> Paying should be a last resort, and here it may be one: \[no usable backup exists] and \[patients' safety / the firm's survival] is at risk. If \[Company] pays, the board must decide on legal advice, check that the payment does not break sanctions, inform the police, still rebuild the systems from scratch and assume that the stolen data may be published anyway.
+**段落「有限公开」**：
 
-**怎么选结论（要不要公开）**
-
-| 案例显示           | 结论                      |
-| -------------- | ----------------------- |
-| 默认             | 及时、全面公开（上面段落的最后一段）      |
-| 攻击还在进行，或警方要求暂缓 | 先按时限通知监管和受影响的人，技术细节延后公开 |
-
-**标准段落（结论：有限公开）**：
-
-> \[Company] should notify \[the regulator] and affected \[customers] within \[the legal deadline], but delay publishing technical details while the attack is still active, as \[the police] requested. It must still tell customers what data was affected and what they should do, and publish a full account once the systems are secure.
+> \[Company] should notify the regulator and affected customers within \[⑤], but delay publishing technical details while \[④ the attack is still active / the police investigate]. It must still tell customers what data was affected and what they should do, and publish a full account once the systems are secure.
 
 ---
 
@@ -673,48 +765,53 @@ tags: [FinalReview, CheatSheet, OpenBook, Cases, Frameworks, AnswerTemplates]
 
 **认题型**：*Is \[technology] a disruptive technology? To whom? · Why did the market leader fail? · How should the incumbent respond?*
 
-**要想清楚的问题**：Christensen 三个问题；对谁是颠覆（公司、岗位、行业、新市场）？在位者为什么不反应？
+**第 1 步 · 在案例里划线**
 
-**去案例里找的证据**：新技术在主流维度上的表现（现在更差？）；在另一维度（便宜、小、方便）的优势；哪类客户先用；进步速度；在位者的利润结构和最好的客户怎么说。
+| 编号 | 在案例里找                                |
+| -- | ------------------------------------ |
+| ①  | 新技术叫什么；在位企业是谁                        |
+| ②  | 主流客户最看重的维度（容量、画质、功能）；新技术在这个维度上和现有产品比 |
+| ③  | 新技术在另一个维度的优势（便宜、小、方便）；哪类客户先用它        |
+| ④  | 新技术进步得多快 vs 主流客户需求涨得多快               |
+| ⑤  | 在位者最好的客户怎么说；新市场的利润高不高                |
+| ⑥  | 对谁：对公司、对某个岗位、对整个行业，影响各不同             |
 
-**标准段落（短答：判断是不是颠覆性技术，用颠覆三问）**
+**第 2 步 · 三问各判断「是 / 不是」，抄对应的那句**
 
-先逐问判断「是 / 不是」，每一问照抄对应的那句，最后按结果选结论。
+| 问                 | ✓ 是，抄这句                                                                                                                                                                             | ✗ 不是，抄这句                                                                                                                                                                    |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 一：在主流维度上，现在更差吗？   | **First, it is worse today on what mainstream customers value.** \[①] has \[② lower capacity / quality] than \[the current product], which \[mainstream customers] care about most. | **First, it is not worse on what mainstream customers value.** \[①] already matches or beats \[the current product] on \[②], so it competes head-on for the same customers. |
+| 二：在另一维度更好，有新市场看重？ | **Second, it is better on another dimension.** It is \[③ cheaper / smaller / more convenient], which \[③ a new segment] values.                                                     | **Second, it offers no different advantage.** No new group of customers prefers it for being cheaper, simpler or more convenient.                                           |
+| 三：进步得比主流需求快吗？     | **Third, it is improving faster than mainstream needs.** Its \[②] improves by \[④ rate], so it will soon be good enough for \[mainstream customers].                                | **Third, it is not improving fast enough.** Its \[②] improves slowly, so it is unlikely to meet mainstream needs soon.                                                      |
 
-> **开头：** To decide whether \[technology] is disruptive to \[incumbent], I apply Christensen's three tests.
+**第 3 步 · 按三问的结果选结论，按顺序写**
 
-**每一问：是 / 不是怎么写**
+| 三问的结果              | 按顺序写                     |
+| ------------------ | ------------------------ |
+| 三个都「是」             | 开头 + 三问各一句 + **结尾「颠覆性」** |
+| 第一问「不是」            | 开头 + 三问各一句 + **结尾「持续性」** |
+| 第一问「是」，但第二或第三问「不是」 | 开头 + 三问各一句 + **结尾「先观察」** |
+| 题目问「对谁」            | 在上面任何结尾后面再加 **「对谁」句**    |
 
-| 问                    | ✓ 是                                                                                                                                                                                                | ✗ 不是                                                                                                                                                                                         |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ① 在主流客户看重的维度上，现在更差吗？ | **First, it is worse today on what mainstream customers value.** \[Technology] has \[lower capacity / quality / range] than \[the current product], which \[mainstream customers] care about most. | **First, it is not worse on what mainstream customers value.** \[Technology] already matches or beats \[the current product] on \[dimension], so it competes head-on for the same customers. |
-| ② 在另一个维度更好，而且有新市场看重？ | **Second, it is better on another dimension.** It is \[cheaper / smaller / more convenient], which \[a new or low-end segment] values.                                                             | **Second, it offers no different advantage.** No new group of customers prefers it for being \[cheaper / simpler / more convenient].                                                         |
-| ③ 进步得比主流需求快，会变得「够用」？ | **Third, it is improving faster than mainstream needs.** Its \[performance] improves by \[rate], so it will soon be good enough for \[mainstream customers].                                       | **Third, it is not improving fast enough.** Its \[performance] improves slowly, so it is unlikely to meet mainstream needs soon.                                                             |
+**开头**：
 
-**怎么选结论**
+> To decide whether \[①] is disruptive to \[① incumbent], I apply Christensen's three tests.
 
-| 三问的结果                | 结论                   |
-| -------------------- | -------------------- |
-| 三个都「是」               | 是颠覆性技术               |
-| 第 ① 问「不是」            | 是持续性技术（在位者通常做得好）     |
-| 第 ① 问「是」，但 ② 或 ③「不是」 | 不是颠覆性技术，只是更差的产品，可以观察 |
-| 题目问「对谁」              | 分开写：对公司 / 对岗位 / 对行业  |
+**结尾「颠覆性」**：
 
-**标准段落（结论：是颠覆性技术）**：
+> Because it passes all three tests, \[①] is disruptive to \[① incumbent]. \[① Incumbent] will be tempted to ignore it, because \[⑤ its best customers do not want it yet and the new market looks small and less profitable]. That is exactly why incumbents fail: not because they cannot master the technology, but because their resources follow their best customers. I recommend an independent unit with its own targets and cost structure, as IBM did with the PC, or an acquisition, and accepting that it may cannibalise the core business.
 
-> Because it passes all three tests, \[technology] is disruptive to \[incumbent]. \[Incumbent] will be tempted to ignore it, because its best customers do not want it yet and the new market looks small and less profitable. That is exactly why incumbents fail: not because they cannot master the technology, but because their resources follow their best customers. I recommend an independent unit with its own targets and cost structure, as IBM did with the PC, or an acquisition, and accepting that it may cannibalise the core business.
+**结尾「持续性」**：
 
-**标准段落（结论：是持续性技术）**：
+> Because it fails the first test, \[①] is a sustaining technology for \[① incumbent]: it improves what existing customers already want. Incumbents usually lead in sustaining technologies, so \[① incumbent] should adopt it through its normal processes and build it into \[its current products], rather than set up a separate unit.
 
-> Because it fails the first test, \[technology] is a sustaining technology for \[incumbent]: it improves what existing customers already want. Incumbents usually lead in sustaining technologies, so \[incumbent] should adopt it through its normal processes and build it into \[its current products], rather than set up a separate unit.
+**结尾「先观察」**：
 
-**标准段落（结论：不是颠覆性技术，只需观察）**：
+> Although \[①] is worse on \[②], it fails test \[two / three]: \[no new market values it / it is not improving fast enough]. It is therefore an inferior product, not a disruptive one, for now. \[① Incumbent] should monitor its price and performance trend and revisit the decision if \[a new segment adopts it / its improvement speeds up].
 
-> Although \[technology] is worse on \[dimension], it fails test \[two / three]: \[no new market values it / it is not improving fast enough]. It is therefore an inferior product, not a disruptive one, for now. \[Incumbent] should monitor \[its price and performance trend] and revisit the decision if \[a new segment adopts it / its improvement speeds up].
+**「对谁」句**：
 
-**标准段落（「对谁」：可以加在任何结论后面）**：
-
-> The answer also depends on to whom. \[Technology] may be sustaining for \[the firm], because it \[improves quality and speed for current clients], but disruptive to \[junior staff's tasks / the industry's business model], because \[clients could do good-enough work themselves].
+> The answer also depends on to whom. \[①] may be sustaining for \[⑥ the firm], because it \[improves quality and speed for current clients], but disruptive to \[⑥ a job or the industry], because \[clients could do good-enough work themselves].
 
 ---
 
@@ -722,47 +819,70 @@ tags: [FinalReview, CheatSheet, OpenBook, Cases, Frameworks, AnswerTemplates]
 
 **认题型**：*Should X commit to \[AI transformation] now or wait? · Why have AI tools not improved performance? · How should X drive adoption and overcome resistance? · How will AI change the organisation?*
 
-**要想清楚的问题**：价值在任务、流程还是商业模式层？证据是采用（用户数）还是影响（周期、成本、收入）？技术在 hype cycle 的哪里？管理层有没有余力？每个相关方要做什么、会怎样抵触？
+**第 0 步 · 先分型**（一道题问几个，就把几段按顺序连起来）
 
-**去案例里找的证据**：
+| 题目问                    | 用       |
+| ---------------------- | ------- |
+| 现在投入还是等 / 为什么 AI 没带来效果 | **12A** |
+| 怎样推动采用、克服抵触            | **12B** |
+| AI 会怎样改变组织             | **12C** |
 
-- 任务层面的收益（20 分钟 → 30 秒）vs 流程是否改变（还是五步顺序手工）
-- 用户数、应用数（采用）；有没有端到端的业务指标（影响）
-- 同时进行的大项目（Neue Klasse）；行业失败率；有没有先例
-- 谁会抵触：资深员工、中层、法务合规、供应商
-- 公司的独特资产（自有知识）；初级岗位的工作内容
+### 12A 现在投入还是等
 
-**标准段落（现在投入还是等，默认结论：快速跟随 + 试点）**：
+**第 1 步 · 在案例里划线**
 
-> \[Company]'s AI tools have created task gains, not business impact. \[Tool] cuts \[task] from \[20 minutes to 30 seconds], but the end-to-end process is unchanged: employees still act as human middleware between isolated tools. Real value requires redesigning the process first: remove unnecessary steps, optimise the rest, and only then automate.
->
-> However, a company-wide transformation now would be a risky big bet. Agentic AI is still before the trough of the hype cycle, no firm has yet redesigned itself around it, and management attention is absorbed by \[the Neue Klasse launch]. I recommend a fast-follower approach with structure: pilot one redesigned process that needs cross-team coordination, such as \[indirect procurement], with a dedicated team and clear measures of cycle time and cost, and scale once the technology and the evidence mature. This is not a pure technology project: senior managers, middle managers, employees, compliance and suppliers must all change. As BMW showed, intelligent islands do not add up to an intelligent enterprise.
+| 编号 | 在案例里找                              |
+| -- | ---------------------------------- |
+| ①  | 任务层的收益：某个任务从 X 分钟降到 Y              |
+| ②  | 采用的数字：多少人在用、做了多少工具                 |
+| ③  | 端到端流程没变的证据：还要几步、几天、靠邮件交接           |
+| ④  | 同时在进行的其他大项目；管理层有没有精力               |
+| ⑤  | 会担心或抵触的人                           |
+| ⑥  | 一个适合试点的流程                          |
+| ⑦  | 有没有**流程层**的证据（试点后周期或成本下降）；竞争对手在做什么 |
+| ⑧  | 数据和治理的状况（数据散不散、有没有规则）              |
 
-**标准段落（怎样推动采用、克服抵触）**：
+**第 2 步 · 选结论**
 
-> Adoption is a change-management task, not a technical one. \[Company] should follow the steps McKinsey used for Lilli: show a working demo rather than a memo to win leaders' support; build a coalition with a senior champion and \[legal, security and risk] in the team; earn trust with citations, validation and guardrails; pilot with volunteers; roll out in waves with leaders using the tool visibly; and track usage with dashboards and keep improving. Each step answers a source of resistance: uncertainty, fragmented accountability, fear of wrong answers and indifference. Adoption should then be judged by impact, not usage alone.
+| 案例显示                    | 按顺序写                    |
+| ----------------------- | ----------------------- |
+| 默认：只有 ①②，没有 ⑦；④ 占用管理层精力 | 诊断段 + **结尾「快速跟随 + 试点」** |
+| ⑦ 已经有流程层证据，管理层有精力，对手在领先 | 诊断段 + **结尾「现在扩大」**      |
+| 没有明确的业务问题，⑧ 没准备好        | **段落「暂不投入」**（单独一整段答案）   |
 
-**标准段落（组织怎么变）**：
+**第 3 步 · 照抄**
 
-> AI automates much of the junior work, such as \[desk research and first drafts], so the traditional pyramid is likely to become \[a diamond, with fewer entry-level roles and a thicker experienced middle]. The risk is that fewer juniors thin the pipeline of future \[partners / managers], so \[Company] must redesign how people learn on the job. As McKinsey's Lilli showed, proprietary knowledge is the moat, and productivity gains force a rethink of the talent pyramid and of pricing.
+**诊断段**：
 
-**结论怎么写**：先按下表判断案例属于哪一种，再整段照抄对应的段落，只换 \[ ] 里的事实。
+> \[Company]'s AI tools have created task gains, not business impact. \[① The tool] cuts \[① the task] from \[X] to \[Y], and \[② N people] use it, but adoption is not impact: \[③]. Employees still act as human middleware between isolated tools. Real value requires redesigning the process first: remove unnecessary steps, optimise the rest, and only then automate.
 
-**怎么选结论**
+**结尾「快速跟随 + 试点」**：
 
-| 案例显示                                       | 结论                    |
-| ------------------------------------------ | --------------------- |
-| 默认：技术还不成熟、只有任务层收益、管理层被别的大项目占满              | 快速跟随 + 结构化试点（上面的标准段落） |
-| 已经有**流程层**的证据（试点证明周期或成本下降）、管理层有精力、竞争对手已经领先 | 现在扩大投入                |
-| 没有明确的业务问题，数据和治理都没准备好                       | 暂不投入，先打基础             |
+> However, a company-wide transformation now would be a risky big bet. Agentic AI is still before the trough of the hype cycle, and management attention is absorbed by \[④]. I recommend a fast-follower approach with structure: pilot one redesigned process, such as \[⑥], with a dedicated team and clear measures of cycle time and cost, and scale once the evidence matures. \[⑤] must be involved, because this is a change programme, not a technology project. As BMW showed, intelligent islands do not add up to an intelligent enterprise.
 
-**标准段落（结论：现在扩大投入，替换第二段）**：
+**结尾「现在扩大」**：
 
-> \[Company] should scale now. The pilot in \[process] has already cut \[cycle time / cost] by \[X], which is business impact, not just task gains; management has the capacity to lead the change, and \[competitors] are moving. Scaling should go process by process, each with a dedicated team, clear measures and rules for what agents may do, and adoption should be managed as a change programme.
+> \[Company] should scale now. The pilot in \[⑦ process] has already cut \[⑦ cycle time / cost] by \[X], which is business impact, not just task gains; management has the capacity to lead the change, and \[⑦ competitors] are moving. Scaling should go process by process, each with a dedicated team, clear measures and rules for what agents may do, and \[⑤] should be brought in through change management. As BMW showed, value comes from redesigned processes, not more tools.
 
-**标准段落（结论：暂不投入，替换第二段）**：
+**段落「暂不投入」**：
 
-> \[Company] should not invest in \[the AI programme] yet. There is no clear business problem it would solve, \[its data is scattered across N systems], and there are no rules for who approves what an AI tool does. It should first \[clean and connect its data and set governance rules], then pick one process with a measurable problem and revisit the decision in \[12 months].
+> \[Company] should not invest in \[the AI programme] yet. There is no clear business problem it would solve, \[⑧ its data is scattered across N systems], and there are no rules for who approves what an AI tool does. Buying tools now would create intelligent islands: tasks would get faster, but processes and results would not change. \[Company] should first clean and connect its data and set governance rules, then pick one process with a measurable problem, such as \[⑥], and revisit the decision in \[12 months]. As BMW showed, adoption is not impact.
+
+### 12B 怎样推动采用、克服抵触
+
+**第 1 步 · 在案例里划线**：① 谁在抵触、为什么（不确定、责任不清、怕答错、无所谓）· ② 可以当 champion 的资深的人 · ③ 法务、安全、风险部门 · ④ 可以先试的自愿人群 · ⑤ 用什么衡量效果
+
+**第 2 步 · 照抄**（没有结论要选）：
+
+> Adoption is a change-management task, not a technical one. \[Company] should follow the steps McKinsey used for Lilli: show a working demo rather than a memo to win leaders' support; build a coalition with \[② a senior champion] and \[③] in the team; earn trust with citations, validation and guardrails; pilot with volunteers such as \[④]; roll out in waves with leaders using the tool visibly; and track usage with dashboards and keep improving. Each step answers a source of resistance among \[①]: uncertainty, fragmented accountability, fear of wrong answers and indifference. Adoption should then be judged by impact, such as \[⑤], not usage alone.
+
+### 12C 组织怎么变
+
+**第 1 步 · 在案例里划线**：① 被 AI 做掉的初级工作 · ② 公司独有的知识或数据 · ③ 公司怎么收费（按工时 / 按人头）
+
+**第 2 步 · 照抄**（没有结论要选）：
+
+> AI automates much of the junior work, such as \[①], so the traditional pyramid is likely to become a diamond, with fewer entry-level roles and a thicker experienced middle. The risk is that fewer juniors thin the pipeline of future \[partners / managers], so \[Company] must redesign how people learn on the job. Pricing based on \[③] also comes under pressure, because the same work needs fewer hours. As McKinsey's Lilli showed, proprietary knowledge such as \[②] is the moat, and productivity gains force a rethink of the talent pyramid and of pricing.
 
 ---
 
