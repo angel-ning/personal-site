@@ -1,0 +1,472 @@
+---
+title:
+  en: "Final Review · Study Path, Bullet by Bullet Through the Final Guide (ISOM 5190)"
+  zh: "期末复习 · 按 Final Guide 逐条学（ISOM 5190）"
+summary:
+  en: "A study path that follows Prof. Dias's final exam guide exactly: the six Modules in the guide's order and every bullet under them, nothing else. For each bullet: what to understand in one sentence, why it works that way, which slides it comes from, how the 29 review questions test it, and a simulator or drill to check yourself. Lec 1 is examined only on static and default route configuration; labs are not examined."
+  zh: "完全按老师 Final Exam Guide 的顺序走：6 个 Module、每个 bullet 一节，不多不少。每一条写清：一句话要懂什么、为什么是这样、出自哪几页课件、29 道 review 题怎么考它、用哪个模拟器或点选题自测。Lec 1 只考 Static and Default Route Configuration；Lab 不考。"
+week: 0
+date: 2026-12-09
+tags: [FinalReview, StudyPath, Static Route, RIP, EIGRP, ACL, VLAN, NAT]
+---
+
+# 按 Final Guide 逐条学
+
+**主题：Final guide 一共 6 个 Module、34 个 bullet。这一页就按这个清单从上往下走，每个 bullet 一节；全部过完，范围就覆盖完了。**
+
+> 优先级：🔴 必考核心 · 🟡 需要理解 · 🟢 了解即可
+>
+> **范围**：只有 guide 列的 bullet + 29 道 review 题。**Lec 1 只考 Static and Default Route Configuration**（DV / LS 分类等不考）；**Lab 1–6 不考**；OSPF、Lec 7–8 不考。老师 review 课强调：**EIGRP（Module 3）和 ACL（Module 4）是重点**。
+>
+> **Open book 的用法**：每一节先读「为什么」，能自己推出来的就不用背；真正要查的数字和命令在本地打印的 cheat sheet（`ISOM5190_cheatsheet.pdf`）。
+
+**每一节的固定格式**：**懂什么**（一句话）→ **为什么**（能推出来就不用背）→ **课件**（页码）→ **考法**（哪道 review 题）→ **练**（模拟器 / 点选题 / 深讲页）。
+
+## 本页大纲
+
+{/* OUTLINE */}
+
+- **[Module 1 · Static and Default Route Configuration](#module-1--static-and-default-route-configuration)**
+- **[Module 2 · RIP Configuration · Administrative Distance](#module-2--rip-configuration--administrative-distance)**
+- **[Module 3 · EIGRP 🔴 重点](#module-3--eigrp--重点)**
+- **[Module 4 · ACL 🔴 重点](#module-4--acl--重点)**
+- **[Module 5 · VLANs](#module-5--vlans)**
+- **[Module 6 · Private Addressing · NAT · PAT](#module-6--private-addressing--nat--pat)**
+- **[过完以后：自测清单](#过完以后自测清单)**
+---
+
+## Module 1 · Static and Default Route Configuration
+
+**这一讲只考这一条。** Lec 1 的其他内容（DV / LS / hybrid 分类、AS、IGP / EGP）不在 guide 里，只在 Q7、Q10 的选项里出现，到 Module 2、3 顺带说。
+
+### 1.1 🔴 Static and Default Route Configuration
+
+**懂什么**：路由器天生只知道自己**直连**的网段（`C`）；不直连的网络，要么管理员用 `ip route` 手工告诉它（static），要么用 `0.0.0.0 0.0.0.0` 告诉它「其他都往这儿送」（default），要么靠路由协议学（dynamic）。
+
+**为什么**：
+
+- 路由器转发只看路由表。两台路由器刚配好接口时，各自不知道对方后面的 LAN，所以互相 ping 不通对方的 LAN。
+- `ip route <网络> <掩码> <下一跳 | 出接口>`：前两项说「去哪」，最后一项说「交给谁」。所以它在**全局配置模式**打（改的是整台路由器）。
+- **两个方向都要配**：A 知道怎么去 B 的 LAN 只解决了去程；回包要 B 也知道怎么回 A 的 LAN。
+- 默认路由 `0.0.0.0/0` 匹配所有地址，但前缀长度是 0、最不具体，所以只有其他行都不匹配时才轮到它。没有默认路由 → 找不到路就**丢弃**。
+- 出接口写法只适合点对点串口：串口对面只有一台路由器，「从 S1 出去」一定到它。
+
+| 写法 | 命令 | 路由表里 |
+|---|---|---|
+| 下一跳 | `ip route 172.16.1.0 255.255.255.0 172.16.2.1` | `S 172.16.1.0/24 [1/0] via 172.16.2.1` |
+| 出接口 | `ip route 172.16.1.0 255.255.255.0 s1` | `S 172.16.1.0/24 is directly connected, Serial1` |
+| 默认 | `ip route 0.0.0.0 0.0.0.0 <下一跳>` | `S* 0.0.0.0/0 [1/0] via …` + `Gateway of last resort is …` |
+
+**课件**：Lec 1 Slides 5–8（直连、路由表、三种学路方式）、9–12（static，两种写法）、13–14（default）、15–16（读 `show ip route`）、36（为什么用 static：stub 网络）。
+
+**考法**：Q8（这条 `ip route` 是静态还是默认、在哪个模式、包往哪送 → I、III、IV）；Q11（路由器怎么知道路 → manual configuration + updates from other routers）。简答：给两三台路由器的拓扑，写每台的 `ip route`，两个方向。
+
+**练**：
+
+<RoutingSortQuiz set="route" />
+
+深讲：[路由从零讲 §1–§4](../final-2-routing/#3--静态路由ip-routeq8) · 简答练习 [SA2](../final-6-sa/)
+
+---
+
+## Module 2 · RIP Configuration · Administrative Distance
+
+### 2.1 🔴 RIP Configuration
+
+**懂什么**：两条命令。`Router(config)# router rip` 开启 RIP；`Router(config-router)# network <classful 网络号>` 把接口拉进 RIP。
+
+**为什么**：
+
+- `network` 不是「通告这个网络」那么简单：路由器拿这个 classful 网络号去比**自己每个接口**，属于它的接口做三件事——**发**更新、**收**更新、**通告**这个接口的网段。
+- 所以写 classful 网络号就够了（172.16.4.1/24 和 172.16.5.1/24 都在 B 类 172.16.0.0 里，一条就圈进来）；**漏写一条，那个接口三件事都不做**。
+- 漏写的如果正好是连向邻居的链路，这台路由器的 LAN 传不出去，邻居的路也传不进来。
+
+【RIP 的四个特点，Q10 要用】distance vector · metric = hop count · 超过 15 跳丢弃 · 每 30 秒广播整张表。路由表代码 `R`，`[120/3]` = [AD / 跳数]。
+
+**课件**：Lec 2 Slides 4（特点）、5–6（两条命令）、7–8（network 只认 classful、三件事）、9–10（漏写 network 的例子）、11（收到更新以后）。
+
+**考法**：Q5（C 漏了连 B 的 network，谁到不了谁 → D）；Q6（`R … [120/3]` → RIP）；Q9（`Router(config)# router rip`）；Q10（DV、30 秒、hop count）。简答：给拓扑和每台的 network 命令，推谁缺哪些网络、怎么补。
+
+**练**：先按题目原样看 A、B、C 的路由表，再换「修好以后」的预设对比。
+
+<RipNetworkLab set="final" />
+
+深讲：[路由 §6](../final-2-routing/#6--ripq5q6q9q10) · [SA1](../final-6-sa/)
+
+### 2.2 🔴 Administrative Distance
+
+**懂什么**：同一个目的地有几个来源时，先比**最长前缀**，再比 **AD（越小越可信）**，再比 metric。老师强调：**default AD table** 和 **AD can be changed**。
+
+**为什么**：
+
+- 不同协议的 metric 单位不一样（RIP 数跳数，EIGRP 算带宽延迟），没法直接比，所以给每种来源一个「可信度」。
+- 数字的逻辑：直连 **0**（接口就在我身上）\< 静态 **1**（管理员亲手写的）\< EIGRP **90**（metric 考虑带宽和延迟）\< RIP **120**（只数跳数）\< 255（不信，不用）。表在 cheat sheet 里查，不用背。
+- **AD 可以改**：静态路由末尾加一个数就是这条路的 AD。写成 130（比 RIP 120 大）→ 平时输给动态路由，动态路由断了才顶上 = **浮动静态路由**（floating static route）。
+
+**课件**：Lec 2 Slides 12–14（Slide 14 的标题是 **Default** Administrative Distance）。
+
+**考法**：选择题里给 `[90/…]`、`[120/…]` 认协议；简答：几个来源报同一目的地，哪条进路由表、断了以后换谁（[SA4](../final-6-sa/)）。
+
+**练**：改来源、改 metric、断链路，看哪条进表。
+
+<AdLab />
+
+<RoutingSortQuiz set="ad" />
+
+---
+
+## Module 3 · EIGRP 🔴 重点
+
+### 3.1 🔴 EIGRP Overview
+
+**懂什么**：Cisco 私有的 **advanced distance vector** 协议，借了 link-state 的两个特点（**Hello 主动发现邻居**、**拓扑变了只发变化部分**）→ 所以叫 **hybrid**。metric = bandwidth + delay；AD 90；路由表代码 `D`。
+
+**为什么收敛快**（老师强调）：它在 topology table 里**事先挑好一条保证不成环的备份路**（feasible successor）。主路断了直接换上去，不用重新算。RIP 没有备份路，只能等邻居的下一次更新。
+
+**课件**：Lec 3 Slides 3–4。
+
+**考法**：Q7（结合 DV 和 LS 特点的高级协议 → EIGRP）；Q4（可靠传输用 RTP——课件没讲，选项里只有它名字里带「可靠传输」）。
+
+深讲：[EIGRP §1](../final-2b-eigrp/#1--eigrp-overviewslides-34q7)
+
+### 3.2 🔴 Neighbor Table
+
+**懂什么**：EIGRP 维护**三张表**：neighbor、topology、routing（Q2）。Neighbor table 记谁是我的邻居：邻居地址、从哪个接口认识的、**Hold time**。
+
+**为什么**：邻居定期发 Hello。Hold time 倒数到 0 还没收到下一个 Hello → 认为邻居死了，经它的路全部作废。RIP 不建邻居关系，所以要等更新超时才发现。
+
+**课件**：Lec 3 Slides 5–7（Slide 7 是 `show ip eigrp neighbors` 的输出）。
+
+**考法**：Q2（三张表 → topology、neighbor、routing）。
+
+<RoutingSortQuiz set="eigrptable" />
+
+### 3.3 🔴 Topology Table
+
+**懂什么**：装**所有邻居报来的所有路**。每条路两个数：**(经这个邻居的总距离 / 邻居报的 RD)**。所有总距离里最小的叫 **FD**。
+
+| 词 | 意思 |
+|---|---|
+| RD（reported distance） | 邻居说「我到目的地多远」 |
+| 总距离 | 我到这个邻居的 link cost + 它的 RD |
+| FD（feasible distance） | 最小的总距离 |
+| P / A | Passive = 稳定可用；Active = DUAL 正在重算 |
+
+**为什么**：读 `show ip eigrp topology` 时，successor 那一行括号里的**第一个数就是 FD**（老师强调「first number」），和首行的「FD is …」、路由表里 `[90/FD]` 是同一个数；第二个数是 RD。
+
+```
+P 170.32.0.0/16, 1 successors, FD is 2195456
+     via 199.55.32.10 (2195456/2169856), Ethernet0   ← successor
+     via 200.10.10.5  (2681856/2169856), Serial0     ← RD 2169856 < FD → FS
+```
+
+**课件**：Lec 3 Slides 8–12。
+
+**考法**：简答题给 `show ip eigrp topology` 输出，问 P / A、谁是 S / FS、路由表显示什么（[SA6b](../final-6-sa/)）。
+
+<RoutingSortQuiz set="eigrpshow" />
+
+### 3.4 🔴 DUAL Finite-state Machine (FSM)
+
+**懂什么**：
+
+1. 总距离 = FD 的那条 → **successor**，放 **routing table + topology table**。
+2. 其余每条：**RD \< FD**（严格小于）→ **feasible successor**，只放 **topology table**（Q3：备份路 = FS）。比的是 RD，不是总距离。
+3. successor 断了：有 FS → **直接升级**；**No S, no FS, then run the DUAL** → 路由变 Active，向邻居发 Query 重算。
+
+**为什么 RD \< FD 就不会成环**：邻居到目的地比我现在的最短距离还近，它的路就不可能绕回来经过我。
+
+**课件**：Lec 3 Slides 13–15。
+
+**考法**：Q3；简答必考型：给每个邻居的 link cost 和 RD，算总距离、FD、successor、FS，再问断一条以后怎样（[SA5](../final-6-sa/)）。
+
+**练**：先自己算，再在模拟器里断开 successor 的链路，看 FS 直接升级还是变 Active。
+
+<EigrpDualLab set="final" />
+
+<RoutingSortQuiz set="eigrpfs" />
+
+深讲：[EIGRP §5–§6](../final-2b-eigrp/#5--successor-和-feasible-successorslides-1315q3)
+
+---
+
+## Module 4 · ACL 🔴 重点
+
+29 道 review 题里 13 道是 ACL（Q12–Q24）。Guide 列了 15 个 bullet，几乎是 Lec 4 每一页，按顺序走。
+
+### 4.1 🔴 ACL concepts
+
+**懂什么**：ACL = 一组**按顺序**的 permit / deny 语句，挂在路由器某个接口的某个方向上，决定包能不能过。
+
+**为什么**：路由器处理一个包是四步——拆帧 → **入站 ACL** → 查路由表 → **出站 ACL**。所以同一个 ACL 挂在 in 和 out，检查的包不一样：in 是「从这个口进来的」，out 是「要从这个口出去的」。站在路由器里看方向。
+
+**课件**：Lec 4 Slides 3–12。
+
+### 4.2 🔴 Basic ACL Creation Steps
+
+**懂什么**：两步。① `Router(config)# access-list …` 建清单（**全局模式**，老师强调）；② `interface …` → `ip access-group N in|out` 挂到接口。
+
+**为什么**：清单是整台路由器的，可以被多个接口用，所以在全局模式建；「这个接口用哪张」是接口的事，所以挂在接口模式。只建不挂 = 不起作用（Slide 59 常见错误）。
+
+**课件**：Slides 13–14。**考法**：Q16（提示符）、Q19（只有 `ip access-group` 是挂接口的命令）。
+
+<RoutingSortQuiz set="finalmode" />
+
+### 4.3 🔴 Flowchart of ACL Test Matching Process
+
+**懂什么**：从第一行往下比；**第一条匹配的就执行**（permit 或 deny），后面不再看；都不匹配 → 末尾的 implicit deny。
+
+**为什么**：所以**顺序决定结果**：老师说 specific to general（先具体主机、后整个网段），常匹配的放前面（每个包都要比，省 CPU）。
+
+**课件**：Slides 15–17。**考法**：Q20（匹配后 → 执行 permit / deny、后面不检查）。
+
+<AclLab presets="board3a,board3b,slide13" />
+
+### 4.4 🔴 Wildcard Mask
+
+**懂什么**：通配符告诉路由器**哪些位要比**：0 = 要比，1 = 不管。
+
+**为什么**：它和子网掩码正好相反（掩码 1 = 网络位）。要匹配一个子网，就是「网络位要比，主机位不管」→ 通配符 = 255.255.255.255 − 子网掩码。
+
+**课件**：Slides 18–24。
+
+### 4.5 🔴 Finding the Right Wildcard Mask to Match a Subnet
+
+**懂什么**：`/24` → `0.0.0.255`；`/16` → `0.0.255.255`；`172.16.32.0/20` → `0.0.15.255`（匹配 172.16.32.0–172.16.47.255）。
+
+**为什么**：255.255.255.255 − 255.255.240.0 = 0.0.15.255。第三段的 15 = 低 4 位不管，所以第三段可以是 32 到 32+15。
+
+**课件**：Slides 25–26。**考法**：Q24（挡整个 /24 要 `0.0.0.255`，`0.0.0.0` 只挡一台）。
+
+<WildcardLab />
+
+### 4.6 🔴 Keywords Any and Host
+
+**懂什么**：`host X` = `X 0.0.0.0`（一台）；`any` = `0.0.0.0 255.255.255.255`（全部）。
+
+**为什么**：老师强调——**standard ACL 可以省略 host**：不写通配符时默认就是 0.0.0.0；**extended 不能省**，因为 extended 的位置是固定的（源、源通配符、目的、目的通配符），省了就分不清哪个是哪个。
+
+**课件**：Slides 27–28。**考法**：Q12（`host X 0.0.0.0` 重复了 ✗）、Q14（省略通配符 = 0.0.0.0）、Q23（`deny 10.213.177.76` 隐含 host）。
+
+### 4.7 🔴 Implicit Deny Any Statement
+
+**懂什么**：每个 ACL 末尾都有一条看不见的 `deny any`。没挂 ACL 时接口全放行；一挂上，这个方向就变成「没被 permit 的都丢」。
+
+**为什么**：所以只有 deny 的 ACL 会把这个方向的流量全挡掉——要放行其他人，最后写 `permit any`（standard）或 `permit ip any any`（extended）。
+
+**课件**：Slide 29。**考法**：Q15（都不匹配 → implicit deny → 丢弃）、Q12 选项 A（只有 deny，没 permit）。
+
+### 4.8 🔴 Permit and Deny Statements
+
+**懂什么**：除特殊情况外，**每个 ACL 至少要有一条 permit**。
+
+**为什么**：就是 4.7 的直接推论：只有 deny + implicit deny = 全部拒绝。
+
+**课件**：Slide 30。
+
+### 4.9 🔴 Syntax Details for Configuring Standard IP ACLs
+
+**懂什么**：`access-list <1–99 | 1300–1999> {permit|deny} <源> [<通配符>]`。Standard **只看源 IP**，只写一个地址。
+
+**为什么**：编号决定类型，类型决定格式。所以判断选项时先看编号，再看写法对不对得上：编号是 standard 但写了协议、目的、端口 → 错。
+
+**课件**：Slides 31–37。**考法**：Q12、Q16、Q17（编号和写法对不上）、Q23（读 running-config 里的 ACL 99）。
+
+<RoutingSortQuiz set="aclnum" />
+
+### 4.10 🔴 Standard ACLs Example 1, 2 and 3
+
+**懂什么**：课件三个例子：Example #1（一行 permit：每个 LAN 只放另一个 LAN 进来，cloud 来的靠 implicit deny 挡掉）、Example #2（挡一台主机 A 进 Network X；第二行课件说「could and should have been `access-list 1 permit any`」）、Example #3（挡整个 172.16.4.0 网段，第二行 permit any 放其余）。
+
+**为什么**：三个例子分别练 implicit deny 当「其余全挡」用、`any` 的写法、deny + permit any 的标准组合。后两个里 permit any 把 implicit deny 抵消了。
+
+**课件**：Slides 38–40。
+
+<AclLab presets="slide38,slide39,slide40" />
+
+### 4.11 🔴 Configuring Extended ACLs
+
+**懂什么**：Extended 能同时看**协议、源、目的、端口**；一行里的条件是 AND，全部满足才算匹配。
+
+**为什么**：所以它能做 standard 做不到的「只挡某人访问某台服务器的网页」。
+
+**课件**：Slides 41、43（端口号表，开卷查）。
+
+### 4.12 🔴 Extended ACLs – Creating an extended ACL
+
+**懂什么**：`access-list <100–199> {permit|deny} <协议> <源> <源通配符> [端口] <目的> <目的通配符> [端口]`；**协议、源、目的三样必写**（老师强调）。
+
+**为什么**：缺了目的，路由器就把后面的 `eq 23` 当成别的东西——Q21 选项 E 就是缺目的地址。
+
+**课件**：Slides 42、44–45。**考法**：Q21（哪两个 extended 写对了 → B、C）。
+
+<RoutingSortQuiz set="aclsyntax" />
+
+### 4.13 🔴 Extended ACLs Commands and logic
+
+**懂什么**：运算符 `eq / neq / gt / lt / range`；**只有 tcp / udp 能写端口**；`eq` 跟在**目的**地址后 = 目的端口，跟在**源**地址后 = 源端口。
+
+**为什么**：端口在 TCP / UDP 头里，写 `ip` 或 `icmp` 就没有端口可比。客户端访问服务器时，**目的端口 = 服务的端口**（Telnet 23、www 80），所以常用的是「`eq` 放目的后面」。`deny tcp any eq telnet any` 挡的是**源**端口 23 的包（Telnet 服务器发出的回复）。
+
+**课件**：Slides 46–51。
+
+### 4.14 🔴 Extended ACLs Example 1 and 2
+
+**懂什么**：Example 1：172.16.4.0 不能 FTP（20、21）到 172.16.3.0，其他流量都放行；Example 2：172.16.4.0 不能 Telnet（23），其他全部放行。
+
+**课件**：Slides 52–53。
+
+<AclLab presets="slide52,slide53" />
+
+### 4.15 🔴 Locating ACLs
+
+**懂什么**：**Standard 放离目的地近，extended 放离源近**（Q13）。做题四步：哪台路由器 → 哪个接口 → 哪个方向 → 命令。
+
+**为什么**：Standard 只看源——放在源附近，这个源去**任何地方**都被挡了，误伤；所以只能放到目的地门口。Extended 看得够细，不会误伤，就尽早在源附近丢，不浪费带宽。
+
+**课件**：Slides 54–55。**考法**：Q13、Q19（Router2 E0 out）、Q22（Sales Fa0/0 out）、Q24（Shannon Fa0/0，ACL 56）。简答必考型：给拓扑 + 需求，写 ACL + 放哪 + 为什么（[SA7、SA8](../final-6-sa/)）。
+
+**练**：同一个需求，standard 放对、standard 放错（误伤）、extended 三个预设对比。
+
+<AclLab presets="board1std,board1bad,board1ext" />
+
+<RoutingSortQuiz set="acl" />
+
+深讲：[ACL 页](../final-3-acl/) 的 §9 把 review 的四张拓扑都放进了模拟器。
+
+---
+
+## Module 5 · VLANs
+
+### 5.1 🔴 VLAN's
+
+**懂什么**：VLAN = 在交换机上用软件把端口分成几个**逻辑**的 LAN，按功能 / 部门 / 应用分，不管物理位置。
+
+**为什么**：传统 LAN 是按物理位置（同一台 hub / 交换机）分的；VLAN 让一台交换机变成几个互相隔离的二层网络。人搬了座位，只要还在同一个 VLAN，地址不用改。
+
+**课件**：Lec 5 Slides 2–4。
+
+<RoutingSortQuiz set="vlan" />
+
+### 5.2 🔴 VLAN Characteristics
+
+**懂什么**：**1 个 VLAN = 1 个广播域 = 1 张 switching（bridging）table**（老师：# of VLAN = # of switching table）。
+
+**为什么**：交换机只在同一个 VLAN 里转发帧，所以每个 VLAN 要单独记「哪个 MAC 在哪个端口」。广播（例如 ARP 找网关）也只在本 VLAN 里传。
+
+**课件**：Slides 5–6。**考法**：Q25（3 个 VLAN → 3 张表，和 hub、端口数无关）、Q26（VLAN1 的广播 → 两台交换机上 VLAN1 的主机都收到）。
+
+<VlanLab preset="board" />
+
+### 5.3 🔴 The Role of Routers in VLANs
+
+**懂什么**：不同 VLAN 之间通信必须经过**路由器**；每个 VLAN 一个**唯一的网段**，路由器在这个网段上的接口就是它的网关。
+
+**为什么**：VLAN 之间是两个隔离的二层网络 = 两个网段；跨网段只能靠三层设备查路由表。上面的模拟器选「跨 VLAN」的包：IP (S, D) 不变，MAC (S, D) 每一段换。
+
+**课件**：Slide 7。
+
+### 5.4 🔴 Benefits of VLANs
+
+**懂什么**：搬位置不改地址 · **控制广播**（广播域变小）· 安全。
+
+**课件**：Slides 8–9。
+
+### 5.5 🔴 VLANs Improve Network Security
+
+**懂什么**：限制每个 VLAN 的人数 · 没经 VLAN 管理程序批准不能加入 · **没用的端口放进低服务的默认 VLAN**。
+
+**为什么**：不同 VLAN 的广播互相看不到，敏感部门单独一个 VLAN；跨 VLAN 必须经过路由器，就能在路由器上用 ACL 管。
+
+**课件**：Slide 10。
+
+### 5.6 🔴 Trunking Concepts
+
+**懂什么**：**Access 口只属于一个 VLAN；trunk 口属于所有 VLAN**（老师原话）。Trunk = 两台交换机之间一根带多个 VLAN 的线。
+
+**为什么**：不用 trunk，每个 VLAN 都要一根自己的线（access 口只能带一个）→ **线数 = VLAN 个数**；用 trunk 只要一根。
+
+**课件**：Slides 11–13。**考法**：Q27（不用 trunk → 3 根）、Q28（同 VLAN 跨交换机 → 端口设成 trunk）。
+
+### 5.7 🔴 Frame Tagging
+
+**懂什么**：帧上 trunk 时在帧头加一个 VLAN 标识，对面交换机看标识就知道它属于哪个 VLAN；**离开 backbone 时最后一台交换机把标识去掉**，PC 收到普通帧。两种：**ISL**（Cisco 私有）、**802.1Q**（IEEE 标准）。
+
+**为什么**：一根 trunk 上混着几个 VLAN 的帧，不标就分不清。
+
+**课件**：Slides 14–17。
+
+<TrunkLab />
+
+深讲：[VLAN 页 §1–§6](../final-4-vlan-nat/) · [SA11、SA12](../final-6-sa/)
+
+---
+
+## Module 6 · Private Addressing · NAT · PAT
+
+### 6.1 🔴 Private Addressing
+
+**懂什么**：公网地址整个 Internet **唯一**；私网地址（RFC 1918：10.0.0.0/8、172.16.0.0–172.31.255.255、192.168.0.0/16）只在内部用，**Internet 路由器直接丢掉**。
+
+**为什么**：公网地址不够分，所以留出三段谁都可以在内部重复用的地址；代价是它们出不了门，要靠 NAT 换成公网地址。
+
+**课件**：Lec 6 Slides 2–4。**考法**：Q1（公网地址必须在整个 Internet 唯一 → B）。
+
+### 6.2 🔴 Network Address Translation (NAT)
+
+**懂什么**：边界路由器把包的地址换掉：**出去改源，回来改目的**。四个术语：inside local（内部主机自己的地址）、inside global（外面看到的代表它的公网地址）、outside local、outside global。
+
+**为什么**：inside / outside = **谁的**地址；local / global = **在哪边**看到。内部主机出去时，路由器记一条「inside local ↔ inside global」，回包靠这条找回是谁。
+
+**课件**：Slides 5、13–16。
+
+<RoutingSortQuiz set="natterm" />
+
+### 6.3 🔴 Static NAT
+
+**懂什么**：**一对一、固定**的映射。
+
+**为什么**：外面的人要**主动**连进来（例如公司 web server），就必须事先知道一个不变的公网地址；所以 static NAT 给服务器用。它不省地址。
+
+**课件**：Slides 19–20（Dynamic NAT 在 Slides 17–18，guide 没列，只作对比：地址池、临时一对一、池用完就丢包）。
+
+### 6.4 🔴 Port Address Translation (PAT)
+
+**懂什么**：**多对一**（overload）：很多内部主机共用一个公网 IP，靠**源端口**区分。挑端口：① 尽量保留原端口 → ② 被占了找第一个可用的 → ③ 这个 IP 用完换下一个 IP → ④ 全满才丢。
+
+**为什么**：回包只能靠 (公网 IP, 端口) 找回内部主机，所以每个组合同一时间只能给一个会话。一个公网 IP 有几万个端口，几百人共用绰绰有余。
+
+**课件**：Slides 6–12（端口号基础）、21–24。**考法**：Q29（/29 只有 6 个可用公网地址，300 人同时上网 → RFC 1918 + PAT）。简答：填 NAT 表和每一段的 IP:port (S, D)（[SA13](../final-6-sa/)）。
+
+**练**：内部两台主机用同一个源端口出去，看 PAT 怎么改第二台的端口；回包怎么找回去。
+
+<NatLab preset="board" />
+
+<RoutingSortQuiz set="nattype" />
+
+### 6.5 🔴 NAT Benefits
+
+**懂什么**：Slide 25 一共**四条**：① 换 ISP 不用给每台主机重新编址 ② 端口复用**节省公网地址** ③ 保护网络：私网不对外通告地址和内部拓扑 ④ **失去端到端可追踪性**——黑客很难找到原始地址（课件把它列在**好处**里）。
+
+**为什么**：①③ 都来自「内部用私网地址、对外只露公网地址」；② 来自 PAT；④ 是③ 的另一面。
+
+**课件**：Slide 25（Slide 26 的代价——延迟、CPU 看每个包——guide 没列）。
+
+深讲：[NAT 页 §7–§11](../final-4-vlan-nat/#7--公网地址-vs-私网地址q1) · [SA14、SA15](../final-6-sa/)
+
+---
+
+## 过完以后：自测清单
+
+每一行都能**不看笔记**说出「为什么」，这个 bullet 就过了；说不出来的回到对应小节。
+
+| Module | 能做到 |
+|---|---|
+| 1 | 给两台路由器写两个方向的 `ip route`；说出静态和默认路由在路由表里怎么显示；找不到路时会怎样 |
+| 2 | 给拓扑和 network 命令，推谁到不了谁；读 `[120/3]`；几个来源选哪条；浮动静态路由为什么能当备份 |
+| 3 | 三张表各装什么；给 cost 和 RD 算 FD / S / FS；读 topology 输出的第一个数；successor 断了两种情况 |
+| 4 | 写 standard 和 extended ACL；通配符；host / any 什么时候能省；first match、implicit deny；放哪台哪个口哪个方向、为什么 |
+| 5 | 几个 VLAN 几张表；广播谁收到；不用 trunk 几根线；access vs trunk；为什么跨 VLAN 要路由器 |
+| 6 | 公网 vs 私网；四个 NAT 术语；static vs PAT 各给谁用；PAT 挑端口的顺序；四条好处 |
+
+全部过完 → 做 [29 题解析](../final-1-mcq/)，再手写 [简答题](../final-6-sa/) 的 SA5、SA6b、SA7、SA11、SA13。
