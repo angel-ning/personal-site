@@ -989,7 +989,7 @@ access-list 101 deny tcp any gt 1023 host 10.1.1.1 eq 23
 
 ### 4.14 🔴 Extended ACLs Example 1 and 2
 
-**懂什么**：Example 1（Slide 52）：172.16.4.0 不能 FTP（20、21）到 172.16.3.0，其他流量都放行；Example 2（Slide 53）：172.16.4.0 不能 Telnet（23），其他全部放行。
+**懂什么**：Example 1（Slide 52）：`deny tcp 172.16.4.0 0.0.0.255 172.16.3.0 0.0.0.255 eq 21` + `permit ip 172.16.4.0 0.0.0.255 0.0.0.0 255.255.255.255`：172.16.4.0 不能 FTP（课件只挡 21 = FTP control）到 172.16.3.0，4.0 的其他流量放行，其余被 implicit deny 挡掉；Example 2（Slide 53）：172.16.4.0 不能 Telnet（23），其他全部放行。
 
 **课件**：Slides 52–53。
 
