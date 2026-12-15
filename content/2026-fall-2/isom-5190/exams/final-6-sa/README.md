@@ -370,12 +370,12 @@ tags: [FinalReview, Short Answer, Diagram, RIP, EIGRP, ACL, VLAN, NAT]
 >
 > ☐ \[1 分] 3 根：access 口只属于一个 VLAN  
 > ☐ \[2 分] 发往 trunk 时加 VLAN 标签；接收交换机读标签送到对应 VLAN；离开 backbone 时最后一台交换机去掉标签  
-> ☐ \[2 分] ISL：Cisco 私有（封装整帧）；802.1Q：IEEE 标准（插入 4 字节标签）  
+> ☐ \[2 分] ISL：Cisco 私有（Slide 17 的图：整帧包起来）；802.1Q：IEEE 标准  
 > ☐ \[1 分] 每台 3 张（一个 VLAN 一张），hub 不影响
 >
 > **English**
 >
-> (a) Three links. Without trunking each inter-switch link is an access link that belongs to only one VLAN, so each VLAN needs its own link. (b) A trunk is a single link that does not belong to one VLAN. When a switch forwards a frame onto the trunk, it adds a tag identifying the frame's VLAN; the receiving switch reads the tag and forwards the frame only to ports in that VLAN; the last switch removes the tag before the frame leaves the backbone, so hosts receive normal frames. (c) ISL is Cisco proprietary and encapsulates the whole frame; IEEE 802.1Q is the open standard and inserts a 4-byte tag into the frame. (d) Three per switch, one switching (bridging) table per VLAN; hubs have no tables and do not change this.
+> (a) Three links. Without trunking each inter-switch link is an access link that belongs to only one VLAN, so each VLAN needs its own link. (b) A trunk is a single link that does not belong to one VLAN. When a switch forwards a frame onto the trunk, it adds a tag identifying the frame's VLAN; the receiving switch reads the tag and forwards the frame only to ports in that VLAN; the last switch removes the tag before the frame leaves the backbone, so hosts receive normal frames. (c) ISL is Cisco proprietary and encapsulates the whole frame; IEEE 802.1Q is the IEEE standard tagging scheme. (d) Three per switch, one switching (bridging) table per VLAN; hubs have no tables and do not change this.
 >
 > **中文解析**
 >
@@ -451,25 +451,24 @@ tags: [FinalReview, Short Answer, Diagram, RIP, EIGRP, ACL, VLAN, NAT]
 >
 > Review Q29 的延伸版。Static NAT 给服务器是 Slide 19 原话：hosts which must have a consistent address that is accessible from the Internet。
 
-**\[Short Question · 5 marks · 60–100 words] SA15 🟡. Give three benefits of NAT (the final guide lists NAT Benefits). Optional: two disadvantages, and why a NAT router alone is not a complete security control.**
+**\[Short Question · 4 marks · 60–100 words] SA15 🟡. Give the benefits of NAT listed in the course (the final guide lists NAT Benefits) and explain briefly why each one holds.**
 
 *（网页版此处有作答框：先自己写，再点开参考答案，按得分点自评）*
 
 > **得分点 / Scoring points**
 >
-> ☐ \[1 分] 好处：换 ISP 不用重新编址  
-> ☐ \[1 分] 好处：节省公网地址（端口复用）  
-> ☐ \[1 分] 好处：隐藏内部地址和拓扑  
-> ☐ \[1 分] 问题：增加延迟、CPU 要看每个包；失去端到端可追踪性  
-> ☐ \[1 分] 不是完整安全控制：不按内容 / 规则过滤，static NAT 还把服务器直接暴露；要配合 ACL / 防火墙
+> ☐ \[1 分] 换 ISP 时内部主机不用重新编址（内部用私网地址，只改边界的公网地址）  
+> ☐ \[1 分] 节省公网地址：端口复用（PAT），多台主机共用一个公网地址  
+> ☐ \[1 分] 保护网络：私网不对外通告自己的地址和内部拓扑  
+> ☐ \[1 分] 失去端到端可追踪性：外面只看到公网地址，黑客很难找到原始源 / 目的地址
 >
 > **English**
 >
-> NAT means hosts need not be readdressed when changing ISP, conserves public addresses through port multiplexing, and protects the network because private addresses and the internal topology are not advertised. Its disadvantages are added delay from translation, CPU load because every packet must be examined, and the loss of end-to-end IP traceability. NAT only hides addresses; it does not inspect or filter traffic by rules, and a static mapping exposes the inside server directly, so it must be combined with ACLs or a firewall.
+> NAT removes the need to re-address every host when the company changes ISP, because the inside network keeps its private addresses and only the public address on the border router changes. It conserves public addresses through port-level multiplexing: with PAT many inside hosts share one public address. It protects the network, because private networks do not advertise their addresses or internal topology. Finally, packets become much harder to trace end to end, so an attacker who wants the original source or destination address finds it difficult.
 >
 > **中文解析**
 >
-> Lec 6 Slide 25 是重点（guide 列了 NAT Benefits）；Slide 26 的问题和最后一问 guide 没列，是延伸。
+> Lec 6 Slide 25 一共四条，第四条「loss of end-to-end IP traceability」课件放在**好处**里（对黑客来说难追踪）。Slide 26 的代价（延迟、CPU 要看每个包）guide 没列，答题时不用写。
 
 ---
 

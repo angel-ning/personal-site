@@ -437,7 +437,7 @@ const Q24_PACKETS = [
   { src: "8.8.8.8", dst: "192.0.2.10", label: "④ Internet → Shannon LAN（要放）" },
 ];
 
-// The two example ACLs from the final-review page (deny 192.168.1.10; deny its SSH to 10.0.0.5). Addresses of the second server are mine.
+// The two example ACLs from the final-review page (deny 192.168.1.10; deny its Telnet to 10.0.0.5). Addresses of the second server are mine.
 const SNIP_TOPO = {
   label: "复习页例子：R1（192.168.1.0）— R2（10.0.0.0、172.16.1.0）",
   routers: [
@@ -447,10 +447,10 @@ const SNIP_TOPO = {
 };
 const SNIP_HOSTS = { "192.168.1.10": "PC 192.168.1.10（被限制的人）", "192.168.1.20": "PC 192.168.1.20", "10.0.0.5": "服务器 10.0.0.5", "172.16.1.9": "另一台服务器 172.16.1.9" };
 const SNIP_PACKETS = [
-  { src: "192.168.1.10", dst: "10.0.0.5", proto: "tcp", sport: 50000, dport: 22, label: "① .10 → 10.0.0.5 SSH（tcp 22）" },
+  { src: "192.168.1.10", dst: "10.0.0.5", proto: "tcp", sport: 50000, dport: 23, label: "① .10 → 10.0.0.5 Telnet（tcp 23）" },
   { src: "192.168.1.10", dst: "10.0.0.5", proto: "tcp", sport: 50001, dport: 80, label: "② .10 → 10.0.0.5 网页（tcp 80）" },
-  { src: "192.168.1.10", dst: "172.16.1.9", proto: "tcp", sport: 50002, dport: 22, label: "③ .10 → 172.16.1.9 SSH" },
-  { src: "192.168.1.20", dst: "10.0.0.5", proto: "tcp", sport: 50003, dport: 22, label: "④ .20 → 10.0.0.5 SSH" },
+  { src: "192.168.1.10", dst: "172.16.1.9", proto: "tcp", sport: 50002, dport: 23, label: "③ .10 → 172.16.1.9 Telnet" },
+  { src: "192.168.1.20", dst: "10.0.0.5", proto: "tcp", sport: 50003, dport: 23, label: "④ .20 → 10.0.0.5 Telnet" },
 ];
 
 export const ACL_PRESETS = [
@@ -477,8 +477,8 @@ export const ACL_PRESETS = [
   {
     id: "snipext",
     label: "例子 · Extended ACL 110，放 R1 G0/0 in（离源近）",
-    note: "只挡 .10 → 10.0.0.5 的 SSH（tcp 22）。条件够细，放在离源最近的 R1 G0/0 in，被拒的包一进 R1 就丢，不占串口带宽；其他流量都不受影响。",
-    acl: "access-list 110 deny tcp host 192.168.1.10 host 10.0.0.5 eq 22\naccess-list 110 permit ip any any",
+    note: "只挡 .10 → 10.0.0.5 的 Telnet（tcp 23）。条件够细，放在离源最近的 R1 G0/0 in，被拒的包一进 R1 就丢，不占串口带宽；其他流量都不受影响。",
+    acl: "access-list 110 deny tcp host 192.168.1.10 host 10.0.0.5 eq 23\naccess-list 110 permit ip any any",
     topo: SNIP_TOPO,
     hosts: SNIP_HOSTS,
     apply: [{ router: "R1", iface: "G0/0", dir: "in" }],

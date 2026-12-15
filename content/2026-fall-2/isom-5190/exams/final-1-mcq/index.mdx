@@ -443,7 +443,7 @@ Sales fa0/0 out 只影响往 Payroll 那边走的包，.63 去 Internet 走 S0/0
 
 <MCQ q="28. How should an administrator configure the ports on switches ACC-1 and ACC-2 to allow hosts on the same VLAN to communicate across the two switches?" a="as trunks" b="as access ports" c="as channels" d="as inter-VLAN ports" e="as bridge ports" answer="A">
 
-**A. trunks**。两台交换机共同的 VLAN 有 **VLAN1 和 VLAN3** 两个，一根线要带多个 VLAN → 两端的 Fa0/23 都设成 trunk：`switchport mode trunk`。
+**A. trunks**。两台交换机共同的 VLAN 有 **VLAN1 和 VLAN3** 两个，一根线要带多个 VLAN → 两端的 Fa0/23 都设成 trunk。
 
 - B：access 口只属于一个 VLAN，只能带一个。
 - C：channel（EtherChannel）是把几根线捆成一根，不解决多 VLAN 问题。

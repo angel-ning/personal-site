@@ -3,8 +3,8 @@ title:
   en: "Final Review · ACLs from Zero (Lec 4): Standard, Extended, Wildcards, Placement"
   zh: "期末复习 · ACL 从零讲（Lec 4）：Standard、Extended、通配符、放在哪里"
 summary:
-  en: "Lec 4 rebuilt for someone who has never seen it, because 13 of the 29 review questions are ACLs: what an ACL does and where a router checks it (in / out), the two configuration steps (access-list + ip access-group), numbers, first match and the implicit deny, wildcard masks (host / any, mask → wildcard), standard and extended syntax read token by token, port numbers and operators, why standard goes near the destination and extended near the source, a four-step method for 'which interface, which direction' questions, the four review exhibits replayed in a simulator, rules, common errors and show commands."
-  zh: "Final Review 29 题里 13 题是 ACL，所以把 Lec 4 按「完全没学过」重讲：ACL 是干什么的、路由器在哪一步检查（in / out）；配置两步（access-list + ip access-group）；编号；first match 和 implicit deny；通配符（host / any、掩码 → 通配符）；standard 和 extended 逐个词读懂；端口号和运算符；为什么 standard 放离目的地近、extended 放离源近；「哪个接口、哪个方向」四步做题法；review 四张图在模拟器里重放；规则、常见错误和查看命令。"
+  en: "Lec 4 rebuilt for someone who has never seen it, because 13 of the 29 review questions are ACLs: what an ACL does and where a router checks it (in / out), the two configuration steps (access-list + ip access-group), numbers, first match and the implicit deny, wildcard masks (host / any, mask → wildcard), standard and extended syntax read token by token, port numbers and operators, why standard goes near the destination and extended near the source, a four-step method for 'which interface, which direction' questions, the four review exhibits replayed in a simulator, and the rules and common errors from Slides 56–59."
+  zh: "Final Review 29 题里 13 题是 ACL，所以把 Lec 4 按「完全没学过」重讲：ACL 是干什么的、路由器在哪一步检查（in / out）；配置两步（access-list + ip access-group）；编号；first match 和 implicit deny；通配符（host / any、掩码 → 通配符）；standard 和 extended 逐个词读懂；端口号和运算符；为什么 standard 放离目的地近、extended 放离源近；「哪个接口、哪个方向」四步做题法；review 四张图在模拟器里重放；Slides 56–59 的规则和常见错误。"
 week: 0
 date: 2026-12-09
 tags: [FinalReview, ACL, Standard ACL, Extended ACL, Wildcard Mask, Implicit Deny, access-group]
@@ -15,7 +15,7 @@ tags: [FinalReview, ACL, Standard ACL, Extended ACL, Wildcard Mask, Implicit Den
 
 > 优先级：🔴 必考核心 · 🟡 需要理解 · 🟢 了解即可
 >
-> **依据**：Final guide Module 4 一共列了 15 个标题，几乎是 Lec 4 Slides 3–55 每一页；老师在 review 课上说 **ACL 和 EIGRP 是最重点**。Final Review **Q12–Q24 共 13 题**（占 45%）。简答题最可能考：给拓扑写 ACL + 说放在哪台路由器、哪个接口、哪个方向、为什么。原始笔记：[第 4 周](../../lectures/week-04/) · [Lab 4](../../labs/lab-04/)。
+> **依据**：Final guide Module 4 一共列了 15 个标题，几乎是 Lec 4 Slides 3–55 每一页；老师在 review 课上说 **ACL 和 EIGRP 是最重点**。Final Review **Q12–Q24 共 13 题**（占 45%）。简答题最可能考：给拓扑写 ACL + 说放在哪台路由器、哪个接口、哪个方向、为什么。**Lab 不考**，命令只用课件里的。原始笔记：[第 4 周](../../lectures/week-04/)。
 
 > **🧠 老师 review 课上强调的（我的课堂笔记）**
 >
@@ -48,7 +48,7 @@ tags: [FinalReview, ACL, Standard ACL, Extended ACL, Wildcard Mask, Implicit Den
 | Extended ACLs Example 1 and 2                     | Slides 52–53 | [§6.5](#65--extended-acl-example-1-和-2slides-5253)                   |
 | Locating ACLs                                     | Slides 54–55 | [§7](#7--放在哪里standard-近目的地extended-近源q13q19q22q24)                   |
 
-Guide **没列**的：Slides 56–59（规则、常见错误）→ 降为 🟢，放在 [§10](#10--规则常见错误查看命令)，其中老师口头强调过的两条（具体在前、常用在前）已经放进 §3.3。
+Guide **没列**的：Slides 56–59（规则、常见错误）→ 降为 🟢，放在 [§10](#10--规则和常见错误slides-5659)，其中老师口头强调过的两条（具体在前、常用在前）已经放进 §3.3。
 
 ## 本页大纲
 
@@ -62,7 +62,7 @@ Guide **没列**的：Slides 56–59（规则、常见错误）→ 降为 🟢�
 - **[7. 🔴 放在哪里：Standard 近目的地，Extended 近源（Q13、Q19、Q22、Q24）](#7--放在哪里standard-近目的地extended-近源q13q19q22q24)**
 - **[8. 🔴 两个例子逐词读懂，并放进模拟器](#8--两个例子逐词读懂并放进模拟器)**
 - **[9. 🔴 Final Review 的四张拓扑：在模拟器里重放](#9--final-review-的四张拓扑在模拟器里重放)**
-- **[10. 🟢 规则、常见错误、查看命令](#10--规则常见错误查看命令)**
+- **[10. 🟢 规则和常见错误（Slides 56–59）](#10--规则和常见错误slides-5659)**
 - **[11. 点选练习和自测题](#11-点选练习和自测题)**
 
 ---
@@ -90,7 +90,7 @@ Router(config-if)# ip access-group <编号> in|out
 
 ## 1. 🔴 ACL 是什么，路由器在哪一步检查
 
-**ACL (Access Control List，访问控制列表)**：一组按顺序排的 **permit（放行）/ deny（拒绝）** 语句，路由器用它检查经过某个接口的包，决定让不让过。最常见的用途是**过滤流量**（例如不让学生访问考试服务器）；Lab 6 里它还被用来**挑出要做 NAT 的地址**。
+**ACL (Access Control List，访问控制列表)**：一组按顺序排的 **permit（放行）/ deny（拒绝）** 语句，路由器用它检查经过某个接口的包，决定让不让过。用途是**过滤流量**（例如不让学生访问考试服务器）。
 
 ### 1.1 Inbound vs Outbound（板书 p.2）
 
@@ -115,7 +115,7 @@ Router(config-if)# ip access-group <编号> in|out
 
 ### 1.2 一个接口能挂几个
 
-**每个接口、每个方向、每种协议，最多一个 ACL**（课外常说 one ACL per protocol, per direction, per interface）。同一个接口可以 in 挂一个、out 挂一个。
+**每个接口、每个方向、每种协议，最多一个 ACL**。同一个接口可以 in 挂一个、out 挂一个。
 
 ---
 
@@ -543,7 +543,7 @@ Lab-X(config-if)# ip access-group 101 out
 | 源        | 地址 + 通配符，或 `host X`，或 `any`            | `192.168.1.0 0.0.0.255` |
 | 源端口（可选）  | 运算符 + 端口，**紧跟在源后面**                    | 很少写                     |
 | 目的       | 同上                                     | `host 10.0.0.5`         |
-| 目的端口（可选） | 运算符 + 端口，**紧跟在目的后面**                   | `eq 22`                 |
+| 目的端口（可选） | 运算符 + 端口，**紧跟在目的后面**                   | `eq 23`                 |
 
 - **至少要写三样**：协议、源、目的（Slide 42）。所以 `permit ip any any` 两个 any 都不能省；Q21 的选项 E `access-list 128 permit tcp host 192.168.100.31 eq 23` 缺目的地址 → 错。
 - 一行里所有条件是 **AND**：全部满足才算匹配（Slide 41）。
@@ -559,21 +559,19 @@ Lab-X(config-if)# ip access-group 101 out
 | `lt`    | 小于      | `lt 1024`（知名端口）     |
 | `range` | 一段（含两端） | `range 20 21`       |
 
-### 6.3 要背的端口（Slide 43 + 课外）
+### 6.3 端口号（Slide 43，考场上查表即可）
 
-| 端口      | 协议      | 服务             | 关键字            |
-| ------- | ------- | -------------- | -------------- |
-| 20 / 21 | TCP     | FTP 数据 / 控制    | ftp-data / ftp |
-| 22      | TCP     | **SSH**（课外，常考） | —              |
-| 23      | TCP     | **Telnet**     | telnet         |
-| 25      | TCP     | SMTP（发邮件）      | smtp           |
-| 53      | TCP、UDP | DNS            | domain         |
-| 69      | UDP     | TFTP           | tftp           |
-| 80      | TCP     | **HTTP（Web）**  | www            |
-| 110     | TCP     | POP3（收邮件）      | pop3           |
-| 161     | UDP     | SNMP           | snmp           |
-| 443     | TCP     | HTTPS（课外）      | —              |
-| 520     | UDP     | RIP            | rip            |
+| 端口      | 协议      | 服务            | 关键字            |
+| ------- | ------- | ------------- | -------------- |
+| 20 / 21 | TCP     | FTP 数据 / 控制   | ftp-data / ftp |
+| 23      | TCP     | **Telnet**    | telnet         |
+| 25      | TCP     | SMTP（发邮件）     | smtp           |
+| 53      | TCP、UDP | DNS           | domain         |
+| 69      | UDP     | TFTP          | tftp           |
+| 80      | TCP     | **HTTP（Web）** | www            |
+| 110     | TCP     | POP3（收邮件）     | pop3           |
+| 161     | UDP     | SNMP          | snmp           |
+| 520     | UDP     | RIP           | rip            |
 
 > **⚠️ eq 写在哪个地址后面，就是比哪边的端口**
 >
@@ -808,8 +806,8 @@ Router2(config-if)# ip access-group 10 out
 access-list 10 deny host 192.168.1.10
 access-list 10 permit any
 
-! 扩展 ACL：只拒绝 192.168.1.10 访问 10.0.0.5 的 SSH
-access-list 110 deny tcp host 192.168.1.10 host 10.0.0.5 eq 22
+! 扩展 ACL：只拒绝 192.168.1.10 访问 10.0.0.5 的 Telnet
+access-list 110 deny tcp host 192.168.1.10 host 10.0.0.5 eq 23
 access-list 110 permit ip any any
 ```
 
@@ -827,17 +825,17 @@ access-list 110 permit ip any any
 
 ### 8.2 扩展 ACL 逐词
 
-| 词                       | 意思                                  |
-| ----------------------- | ----------------------------------- |
-| `110`                   | 100–199 → **extended**              |
-| `deny`                  | 匹配上就丢                               |
-| `tcp`                   | 只管 TCP 包（SSH 跑在 TCP 上）              |
-| `host 192.168.1.10`     | 源 IP = 192.168.1.10                 |
-| `host 10.0.0.5`         | 目的 IP = 10.0.0.5                    |
-| `eq 22`                 | **目的端口** = 22（SSH）；写在目的地址后面，所以是目的端口 |
-| 第二行 `permit ip any any` | 所有协议、任何源、任何目的都放行（`ip` = 所有 IP 包）    |
+| 词                       | 意思                                              |
+| ----------------------- | ----------------------------------------------- |
+| `110`                   | 100–199 → **extended**                          |
+| `deny`                  | 匹配上就丢                                           |
+| `tcp`                   | 只管 TCP 包（Telnet 跑在 TCP 上）                       |
+| `host 192.168.1.10`     | 源 IP = 192.168.1.10                             |
+| `host 10.0.0.5`         | 目的 IP = 10.0.0.5                                |
+| `eq 23`                 | **目的端口** = 23（Telnet，Slide 43）；写在目的地址后面，所以是目的端口 |
+| 第二行 `permit ip any any` | 所有协议、任何源、任何目的都放行（`ip` = 所有 IP 包）                |
 
-所以：.10 访问 10.0.0.5 的网页（tcp 80）、.10 SSH 别的服务器、别人 SSH 10.0.0.5，都**不受影响**，只有「.10 → 10.0.0.5 的 SSH」被挡。
+所以：.10 访问 10.0.0.5 的网页（tcp 80）、.10 Telnet 别的服务器、别人 Telnet 10.0.0.5，都**不受影响**，只有「.10 → 10.0.0.5 的 Telnet」被挡。
 
 ### 8.3 在模拟器里对比
 
@@ -853,12 +851,12 @@ access-list 10 permit any
 ! 挂在 R2 G0/0 out
 ```
 
-| 包                            | 结果       | 在哪里被判              |
-| ---------------------------- | -------- | ------------------ |
-| ① .10 → 10.0.0.5 SSH（tcp 22） | **⛔ 丢弃** | 第 1 行（R2 G0/0 out） |
-| ② .10 → 10.0.0.5 网页（tcp 80）  | **⛔ 丢弃** | 第 1 行（R2 G0/0 out） |
-| ③ .10 → 172.16.1.9 SSH       | **✅ 通过** | 路径上没有 ACL          |
-| ④ .20 → 10.0.0.5 SSH         | **✅ 通过** | 第 2 行              |
+| 包                               | 结果       | 在哪里被判              |
+| ------------------------------- | -------- | ------------------ |
+| ① .10 → 10.0.0.5 Telnet（tcp 23） | **⛔ 丢弃** | 第 1 行（R2 G0/0 out） |
+| ② .10 → 10.0.0.5 网页（tcp 80）     | **⛔ 丢弃** | 第 1 行（R2 G0/0 out） |
+| ③ .10 → 172.16.1.9 Telnet       | **✅ 通过** | 路径上没有 ACL          |
+| ④ .20 → 10.0.0.5 Telnet         | **✅ 通过** | 第 2 行              |
 
 **例子 · 同一个 Standard ACL 放错：R1 G0/0 in（离源近）**：standard 放在离源近的地方：.10 去哪里都不行了（③ 去 172.16.1.9 也被挡），这就是「standard 要放离目的地近」的原因。
 
@@ -868,34 +866,34 @@ access-list 10 permit any
 ! 挂在 R1 G0/0 in
 ```
 
-| 包                            | 结果       | 在哪里被判             |
-| ---------------------------- | -------- | ----------------- |
-| ① .10 → 10.0.0.5 SSH（tcp 22） | **⛔ 丢弃** | 第 1 行（R1 G0/0 in） |
-| ② .10 → 10.0.0.5 网页（tcp 80）  | **⛔ 丢弃** | 第 1 行（R1 G0/0 in） |
-| ③ .10 → 172.16.1.9 SSH       | **⛔ 丢弃** | 第 1 行（R1 G0/0 in） |
-| ④ .20 → 10.0.0.5 SSH         | **✅ 通过** | 第 2 行             |
+| 包                               | 结果       | 在哪里被判             |
+| ------------------------------- | -------- | ----------------- |
+| ① .10 → 10.0.0.5 Telnet（tcp 23） | **⛔ 丢弃** | 第 1 行（R1 G0/0 in） |
+| ② .10 → 10.0.0.5 网页（tcp 80）     | **⛔ 丢弃** | 第 1 行（R1 G0/0 in） |
+| ③ .10 → 172.16.1.9 Telnet       | **⛔ 丢弃** | 第 1 行（R1 G0/0 in） |
+| ④ .20 → 10.0.0.5 Telnet         | **✅ 通过** | 第 2 行             |
 
-**例子 · Extended ACL 110，放 R1 G0/0 in（离源近）**：只挡 .10 → 10.0.0.5 的 SSH（tcp 22）。条件够细，放在离源最近的 R1 G0/0 in，被拒的包一进 R1 就丢，不占串口带宽；其他流量都不受影响。
+**例子 · Extended ACL 110，放 R1 G0/0 in（离源近）**：只挡 .10 → 10.0.0.5 的 Telnet（tcp 23）。条件够细，放在离源最近的 R1 G0/0 in，被拒的包一进 R1 就丢，不占串口带宽；其他流量都不受影响。
 
 ```
-access-list 110 deny tcp host 192.168.1.10 host 10.0.0.5 eq 22
+access-list 110 deny tcp host 192.168.1.10 host 10.0.0.5 eq 23
 access-list 110 permit ip any any
 ! 挂在 R1 G0/0 in
 ```
 
-| 包                            | 结果       | 在哪里被判             |
-| ---------------------------- | -------- | ----------------- |
-| ① .10 → 10.0.0.5 SSH（tcp 22） | **⛔ 丢弃** | 第 1 行（R1 G0/0 in） |
-| ② .10 → 10.0.0.5 网页（tcp 80）  | **✅ 通过** | 第 2 行             |
-| ③ .10 → 172.16.1.9 SSH       | **✅ 通过** | 第 2 行             |
-| ④ .20 → 10.0.0.5 SSH         | **✅ 通过** | 第 2 行             |
+| 包                               | 结果       | 在哪里被判             |
+| ------------------------------- | -------- | ----------------- |
+| ① .10 → 10.0.0.5 Telnet（tcp 23） | **⛔ 丢弃** | 第 1 行（R1 G0/0 in） |
+| ② .10 → 10.0.0.5 网页（tcp 80）     | **✅ 通过** | 第 2 行             |
+| ③ .10 → 172.16.1.9 Telnet       | **✅ 通过** | 第 2 行             |
+| ④ .20 → 10.0.0.5 Telnet         | **✅ 通过** | 第 2 行             |
 
-| 包                      | Standard 放 R2 G0/0 out | Standard 放 R1 G0/0 in | Extended 放 R1 G0/0 in |
-| ---------------------- | ---------------------- | --------------------- | --------------------- |
-| ① .10 → 10.0.0.5 SSH   | ⛔                      | ⛔                     | ⛔                     |
-| ② .10 → 10.0.0.5 网页    | ⛔                      | ⛔                     | ✅                     |
-| ③ .10 → 172.16.1.9 SSH | ✅                      | ⛔ 误伤                  | ✅                     |
-| ④ .20 → 10.0.0.5 SSH   | ✅                      | ✅                     | ✅                     |
+| 包                         | Standard 放 R2 G0/0 out | Standard 放 R1 G0/0 in | Extended 放 R1 G0/0 in |
+| ------------------------- | ---------------------- | --------------------- | --------------------- |
+| ① .10 → 10.0.0.5 Telnet   | ⛔                      | ⛔                     | ⛔                     |
+| ② .10 → 10.0.0.5 网页       | ⛔                      | ⛔                     | ✅                     |
+| ③ .10 → 172.16.1.9 Telnet | ✅                      | ⛔ 误伤                  | ✅                     |
+| ④ .20 → 10.0.0.5 Telnet   | ✅                      | ✅                     | ✅                     |
 
 ---
 
@@ -1159,11 +1157,11 @@ access-list 124 permit ip any any
 
 ---
 
-## 10. 🟢 规则、常见错误、查看命令
+## 10. 🟢 规则和常见错误（Slides 56–59）
 
 > **📌 Final guide 没列 Slides 56–59**
 >
-> 这一节降为 🟢。其中「具体在前」「常用在前」「implicit deny」老师口头强调过，已经放在 §3；查看命令属于「all the commands」，扫一眼。
+> 这一节降为 🟢：大部分是前面各节的重复。其中「具体在前」「常用在前」「implicit deny」老师口头强调过，已经放在 §3；「改之前先拿下来」「编号 ACL 只能整张删」两条命令在 [命令页 §3.3](../final-5-commands/#33-改和删slides-5657)。常见错误表正好是 ACL 改错题（SA9）的检查清单。
 
 ### 10.1 规则（Slides 56–58）
 
@@ -1185,16 +1183,6 @@ access-list 124 permit ip any any
 | 没挂到接口上    | 只写了 access-list，没写 ip access-group      |
 | 方向反了      | 应该 out 写成 in（Q22 选项 C）                  |
 | 忘了 permit | 只写 deny → implicit deny 挡掉所有人（Q12 选项 A） |
-
-### 10.3 查看命令（Lab 4）
-
-| 命令                          | 看什么                                                                      |
-| --------------------------- | ------------------------------------------------------------------------ |
-| `show access-lists`         | 每条语句 + 被匹配了几次 (matches)                                                  |
-| `show ip interface g0/0`    | 这个接口挂了哪个 ACL：`Outgoing access list is 10` / `Inbound access list is 110` |
-| `show running-config`       | 全部配置，`access-list` 行和接口下的 `ip access-group` 行（Q23 的 exhibit 就是这个）        |
-| `no access-list 10`         | 删掉整个 ACL 10                                                              |
-| `no ip access-group 10 out` | 把 ACL 从接口上拿下来（ACL 本身还在）                                                  |
 
 ---
 

@@ -3,8 +3,8 @@ title:
   en: "Final Review · Routing from Zero (Lec 1–2): Static, Default, RIP, Administrative Distance"
   zh: "期末复习 · 路由从零讲（Lec 1–2）：静态、默认、RIP、管理距离"
 summary:
-  en: "Lec 1–2 rebuilt for someone who has never seen them, following the final guide's Module 1 (static and default route configuration) and Module 2 (RIP configuration, administrative distance): what a routing table holds and how a router looks up a packet, the three ways to learn paths, static and default routes (ip route), RIP (features, V1 vs V2, router rip + classful network, what a missing network command breaks, reading [120/3]), the default AD table and changing AD with a floating static route, plus a short RIP vs EIGRP summary. EIGRP itself has its own page. With simulators, drills and self-test questions."
-  zh: "把 Lec 1–2 按「完全没学过」重新讲一遍，跟着 final guide 的 Module 1（静态和默认路由配置）和 Module 2（RIP 配置、管理距离）：路由表里有什么、路由器怎么查表；三种学路方式；静态路由和默认路由（ip route）；RIP（特点、V1 vs V2、router rip + classful network、漏写 network 的后果、读 [120/3]）；默认 AD 表和用浮动静态路由改 AD；最后一张 RIP vs EIGRP 摘要。EIGRP 单独一页。配模拟器、点选练习和自测题。"
+  en: "Lec 1–2 rebuilt for someone who has never seen them, following the final guide's Module 1 (static and default route configuration) and Module 2 (RIP configuration, administrative distance): what a routing table holds and how a router looks up a packet, the three ways to learn paths, static and default routes (ip route), RIP (features, router rip + classful network, what a missing network command breaks, reading [120/3]), the default AD table and changing AD with a floating static route, plus a short RIP vs EIGRP summary. EIGRP itself has its own page. With simulators, drills and self-test questions."
+  zh: "把 Lec 1–2 按「完全没学过」重新讲一遍，跟着 final guide 的 Module 1（静态和默认路由配置）和 Module 2（RIP 配置、管理距离）：路由表里有什么、路由器怎么查表；三种学路方式；静态路由和默认路由（ip route）；RIP（特点、router rip + classful network、漏写 network 的后果、读 [120/3]）；默认 AD 表和用浮动静态路由改 AD；最后一张 RIP vs EIGRP 摘要。EIGRP 单独一页。配模拟器、点选练习和自测题。"
 week: 0
 date: 2026-12-09
 tags: [FinalReview, Routing, Static Route, Default Route, RIP, EIGRP, Administrative Distance]
@@ -16,7 +16,7 @@ tags: [FinalReview, Routing, Static Route, Default Route, RIP, EIGRP, Administra
 
 > 优先级：🔴 必考核心 · 🟡 需要理解 · 🟢 了解即可
 >
-> **依据**：Final guide 的 Module 1（Static and Default Route Configuration）、Module 2（RIP Configuration、Administrative Distance）；Final Review Q5、Q6、Q8–Q11。Module 3 EIGRP 是重点，单独放在 [EIGRP 专题页](../final-2b-eigrp/)。Q5 是看图推结果的题，最可能出成简答 / 画图。原始笔记：[第 1 周](../../lectures/week-01/) · [第 2 周](../../lectures/week-02/) · [Lab 1](../../labs/lab-01/) · [Lab 2](../../labs/lab-02/)。
+> **依据**：Final guide 的 Module 1（Static and Default Route Configuration）、Module 2（RIP Configuration、Administrative Distance）；Final Review Q5、Q6、Q8–Q11。Module 3 EIGRP 是重点，单独放在 [EIGRP 专题页](../final-2b-eigrp/)。Q5 是看图推结果的题，最可能出成简答 / 画图。**Lab 不考**，所以只用课件里的命令。原始笔记：[第 1 周](../../lectures/week-01/) · [第 2 周](../../lectures/week-02/)。
 
 ## 本页大纲
 
@@ -27,7 +27,7 @@ tags: [FinalReview, Routing, Static Route, Default Route, RIP, EIGRP, Administra
 - **[2. 🔴 三种学路方式（Q11）](#2--三种学路方式q11)**
 - **[3. 🔴 静态路由：ip route（Q8）](#3--静态路由ip-routeq8)**
 - **[4. 🔴 默认路由](#4--默认路由)**
-- **[5. 🟡 动态路由协议的分类（Q7）](#5--动态路由协议的分类q7)**
+- **[5. 🟢 只为 Q7、Q10 需要的分类知识](#5--只为-q7q10-需要的分类知识)**
 - **[6. 🔴 RIP（Q5、Q6、Q9、Q10）](#6--ripq5q6q9q10)**
 - **[7. 🔴 管理距离 AD：几个来源选哪个](#7--管理距离-ad几个来源选哪个)**
 - **[8. 🔴 EIGRP（Q2–Q4、Q7）→ 单独一页](#8--eigrpq2q4q7-单独一页)**
@@ -79,7 +79,7 @@ tags: [FinalReview, Routing, Static Route, Default Route, RIP, EIGRP, Administra
 ### 1.3 查表的规则
 
 1. 拿目的 IP 和每一行的「网络 + 掩码」比：**网络部分 (N part) 一样就算匹配**。
-2. 匹配上 → 从那一行的出接口送出去。有好几行都匹配时，选**掩码最长**（最具体）的那行（最长前缀匹配，[Lab 2](../../labs/lab-02/) 讲过）。
+2. 匹配上 → 从那一行的出接口送出去。有好几行都匹配时，选**掩码最长**（最具体）的那行（最长前缀匹配：越具体的信息越可信）。
 3. **一行都不匹配**：
    - 没配默认路由 → **丢弃 (discard)**；
    - 配了默认路由 → 送给默认路由指的那个地方（gateway of last resort）。
@@ -155,7 +155,7 @@ S    172.16.1.0/24 [1/0] via 172.16.2.1              ← 下一跳写法：[AD 1
 
 <Callout type="warn" title="出接口写法只适合点对点链路（串口）">
 
-串口另一头只有一台路由器，「从 S1 发出去」一定到对方。以太网口后面可能有很多台设备，只说出接口，路由器不知道交给谁，所以以太网上要写下一跳。（[Lab 1](../../labs/lab-01/)）
+串口另一头只有一台路由器，「从 S1 发出去」一定到对方。以太网口后面可能有很多台设备，只说出接口，路由器不知道交给谁，所以以太网上要写下一跳。
 
 另外 Slide 10：**出接口不通时，这条静态路由不会进路由表。**
 
@@ -193,57 +193,25 @@ Router(config)# ip route 0.0.0.0 0.0.0.0 <下一跳 IP | 出接口>
 
 </Callout>
 
-<StaticPingLab />
 
 ---
 
-## 5. 🟡 动态路由协议的分类（Q7）
+## 5. 🟢 只为 Q7、Q10 需要的分类知识
 
-<Callout type="note" title="Final guide 没单独列这一节">
+<Callout type="note" title="Final guide 没列这一节">
 
-Guide 的 Module 1 只写了 **Static and Default Route Configuration**。这一节只为 Q7（hybrid = EIGRP）和看懂 EIGRP 的定位服务：记住「RIP = 距离矢量、EIGRP = 混合」就够，OSPF、BGP、IS-IS 不考细节。
+Guide 的 Module 1 只写了 **Static and Default Route Configuration**，DV / LS 分类、AS、IGP / EGP 都不在清单里。但 Q7、Q10 的选项会用到这些词，所以只留**判断选项需要的最少知识**。
 
 </Callout>
 
-### 5.1 为什么要动态路由（Lec 1 Slides 17–18）
+**为什么要动态路由**（Lec 1 Slides 17–18）：网络大了靠人写静态路由写不过来，断一条线还要一台台改；路由协议让路由器自己互相交换信息、自动适应变化。
 
-网络大了，靠人手写静态路由写不过来；断了一条线，人还得一台台去改。路由协议让路由器**自己互相交换路由信息**，拓扑变了自动更新。
-
-### 5.2 三类：距离矢量、链路状态、平衡混合
-
-| | **Distance Vector** 距离矢量 | **Link-State** 链路状态 | **Balanced Hybrid** 平衡混合 |
+| | Distance Vector（RIP） | Link-State（OSPF，不考） | Balanced Hybrid（EIGRP） |
 |---|---|---|---|
-| 怎么看网络 | 只听**邻居**说：去某网络「往哪个方向、多远」(distance + direction)，**不知道整张拓扑** | 每台路由器有**整张拓扑**（topological database） | 用距离矢量，但 metric 更准 |
-| 发什么 | **整张路由表**发给邻居 | **LSA**（每台路由器描述自己的链路） | 只发变了的部分 |
-| 什么时候发 | **定期** (periodic)，不管有没有变化 | **拓扑变化时** (event-triggered) | 拓扑变化时 |
-| 怎么算 | 邻居报的距离 + 自己到邻居的距离 | 以自己为根跑 **SPF**（Dijkstra）算最短路径树 | DUAL |
-| 收敛 | **慢** | 快 | 快 |
-| 代价 | 简单，资源少 | 要更多 CPU、内存 | 中等 |
-| 例子 | **RIP**、IGRP | **OSPF** | **EIGRP**、IS-IS |
+| 知道多少 | 只听邻居说「往哪边、多远」，没有全网地图 | 每台都有整张拓扑 | 本质是距离矢量 |
+| 什么时候发 | **定期**发整张表（RIP 30 秒） | 拓扑变化时 | 借了 LS 的两点：**Hello 发现邻居**、**变化时只发部分更新** |
 
-<Figure src="images/l1_p35.png" caption="Distance-Vector vs Link-State：从邻居的角度看拓扑 vs 全网统一视图；把距离矢量一台台加起来 vs 算到其他路由器的最短路径；频繁定期更新、收敛慢 vs 事件触发、收敛快；传路由表副本 vs 传链路状态更新" source="Lec 1 Slide 35" />
-
-**小白类比**：距离矢量像问路——邻居说「去机场往东 3 公里」，你就信了，再告诉下一个人「往我这边 4 公里」；你自己从来没看过地图。链路状态像每个人都拿到一张完整地图，自己规划路线。
-
-Q7 问「结合距离矢量和链路状态特点的高级协议」→ **EIGRP**（Lec 1 Slide 30 的 balanced hybrid；Lec 3 Slide 4 说它是 advanced distance vector，带链路状态的 partial updates 和 neighbor discovery）。
-
-<RoutingSortQuiz set="proto" />
-
-### 5.3 自治系统、IGP、EGP（Lec 1 Slides 31–34）
-
-- **AS (Autonomous System)**：归同一个管理机构管的一组路由器（例如一家公司、一个 ISP）。AS 号是 16 位，由 **IANA** 分配。
-- **IGP (Interior Gateway Protocol)**：在**一个 AS 内部**用 → RIP、IGRP、OSPF、EIGRP。
-- **EGP (Exterior Gateway Protocol)**：在**不同 AS 之间**用 → **BGP**（课件把它归为 distance vector exterior protocol）。
-
-| 协议 | 类型 | 内部 / 外部 |
-|---|---|---|
-| RIP | distance vector | interior |
-| IGRP | Cisco 的 distance vector | interior |
-| OSPF | link-state | interior |
-| EIGRP | Cisco 的 advanced distance vector | interior |
-| BGP | distance vector | **exterior** |
-
-<RoutingSortQuiz set="gp" />
+推理 Q7：「结合距离矢量和链路状态特点的高级协议」→ 只有 EIGRP 符合（Lec 1 Slide 30、Lec 3 Slide 4）。Q10：`router rip` → 距离矢量、hop count、30 秒广播。
 
 ---
 
@@ -260,27 +228,15 @@ Q7 问「结合距离矢量和链路状态特点的高级协议」→ **EIGRP**�
 
 再加上：**AD = 120**；Cisco 的实现在拓扑变化时会**额外**立刻发 **triggered update**（Slide 11）。
 
-### 6.2 RIP V1 vs V2（Lec 2 Slide 3）
+### 6.2 🟢 RIP V1 vs V2（Lec 2 Slide 3）
 
-| | RIP V1 | RIP V2 |
-|---|---|---|
-| RFC | 1058 | 2453 |
-| 更新里带不带掩码 | 不带 → **classful**，不支持 VLSM | 带 → 支持 **VLSM** |
-| 怎么发 | **广播** 255.255.255.255 | **组播** 224.0.0.9（只有跑 RIP V2 的设备收） |
-| 认证 | 无 | 有 |
-| 相同的 | hop count、最大 15 跳、30 秒定期更新、防环机制（split horizon、route poisoning、holddown） | 同左 |
-
-**一句话**：V2 = V1 + 带掩码 + 组播 + 认证。
-
-<RoutingSortQuiz set="ripver" />
+一句话就够：**V2 = V1 + 更新里带掩码（支持 VLSM）+ 用组播 224.0.0.9 代替广播 + 认证**。29 道 review 题没考，Q10 的「broadcast every 30 seconds」说的是课件 Slide 4 的通用描述。
 
 ### 6.3 配置 RIP：两条命令（Lec 2 Slides 5–6，Q9）
 
 ```
 Router(config)# router rip                    ← 开启 RIP 进程，提示符变成 (config-router)#
 Router(config-router)# network 192.5.5.0      ← 把一个 classful 网络加进 RIP
-Router(config-router)# version 2              ← （Lab 2）用 V2
-Router(config-router)# no auto-summary        ← （Lab 2）不在大网边界自动汇总
 ```
 
 Q9：`router rip` 必须在 **`Router(config)#`** 下打。`Router#` 是特权模式，不能改配置。
@@ -344,7 +300,7 @@ R    172.16.3.0/24 [120/3] via 172.16.2.2, 00:00:27, Serial0/0
 
 <Figure src="images/l2_p14.png" caption="Default Administrative Distance：Connected 0、Static 1、EIGRP summary 5、External BGP 20、Internal EIGRP 90、IGRP 100、OSPF 110、IS-IS 115、RIP 120、EIGRP external 170、Internal BGP 200、Unknown 255" source="Lec 2 Slide 14" />
 
-**要背的**：Connected **0** · Static **1** · EIGRP **90** · RIP **120** · Unknown **255**（不可信，不会被用）。OSPF 110 在表里，但 OSPF 不在期末范围，认得就行。
+**这张表不用背，考场上查**（老师说的 default AD table，在 cheat sheet 里）。要**理解**的是数字的逻辑：越是「亲眼看到」的越可信——直连 **0**（接口就在我身上）\< 静态 **1**（管理员亲手写的）\< EIGRP **90**（metric 考虑带宽和延迟，比较准）\< RIP **120**（只数跳数，最粗糙）\< Unknown **255**（不信，不用）。OSPF 110 在表里，OSPF 不考，认得就行。
 
 **选路的顺序**：
 
@@ -367,8 +323,6 @@ R1(config)# ip route 10.5.0.0 255.255.0.0 192.168.9.2 130
 - EIGRP 那条路断了 → 路由表里只剩这条静态路由 → 自动顶上。
 - 不写 130 的话，静态路由 AD = 1，永远压过 EIGRP，就不是备份了。
 
-🟢 课外：路由协议的 AD 也能改，例如 `router rip` 下面写 `distance 80`，RIP 的路就比 EIGRP（90）更优先。考试知道「AD 可以改、改小就更优先」即可。
-
 <AdLab />
 
 <RoutingSortQuiz set="ad" />
@@ -387,7 +341,6 @@ EIGRP 是 final guide 的两个重点之一，已经单独做成 **[EIGRP 专题
 | 表 | 路由表 | **neighbor / topology / routing** |
 | 备用路 | 无 | **feasible successor**（RD \< FD，只在 topology table） |
 | AD / 代码 | **120** / **R** | **90** / **D** |
-| 配置 | `router rip` + `network` | `router eigrp <AS>` + `network` |
 
 ---
 

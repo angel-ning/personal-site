@@ -16,7 +16,7 @@ tags: [FinalReview, EIGRP, DUAL, Feasible Successor, Topology Table, Neighbor Ta
 
 > 优先级：🔴 必考核心 · 🟡 需要理解 · 🟢 了解即可
 >
-> **依据**：Final guide Module 3 列了 **EIGRP Overview、Neighbor Table、Topology Table、DUAL Finite-state Machine (FSM)**，就是 Lec 3 Slides 3–15 全部；老师在 review 课上说 EIGRP 和 ACL 是**最重点**。Final Review Q2、Q3、Q4、Q7 考 EIGRP。原始笔记：[第 3 周](../../lectures/week-03/) · [Lab 3](../../labs/lab-03/)。
+> **依据**：Final guide Module 3 列了 **EIGRP Overview、Neighbor Table、Topology Table、DUAL Finite-state Machine (FSM)**，就是 Lec 3 Slides 3–15 全部；老师在 review 课上说 EIGRP 和 ACL 是**最重点**。Final Review Q2、Q3、Q4、Q7 考 EIGRP。课件只要求**读懂** EIGRP 的表和 show 输出，不要求配置（配置命令只在 Lab 3，Lab 不考）。原始笔记：[第 3 周](../../lectures/week-03/)。
 
 <Callout type="memo" title="老师 review 课上的原话（我的课堂笔记）">
 
@@ -41,10 +41,9 @@ tags: [FinalReview, EIGRP, DUAL, Feasible Successor, Topology Table, Neighbor Ta
 - **[5. 🔴 Successor 和 Feasible Successor（Slides 13–15，Q3）](#5--successor-和-feasible-successorslides-1315q3)**
 - **[6. 🔴 DUAL 有限状态机：successor 断了以后](#6--dual-有限状态机successor-断了以后)**
 - **[7. 🔴 读 show 输出里的数字](#7--读-show-输出里的数字)**
-- **[8. 🟡 配置命令（Lab 3）](#8--配置命令lab-3)**
-- **[9. 🔴 RIP vs EIGRP](#9--rip-vs-eigrp)**
-- **[10. 🟢 课外：RTP 和 PDM（Q4）](#10--课外rtp-和-pdmq4)**
-- **[11. 自测题和英文答题模板](#11-自测题和英文答题模板)**
+- **[8. 🔴 RIP vs EIGRP](#8--rip-vs-eigrp)**
+- **[9. 🟢 课件外：RTP（Q4）](#9--课件外rtpq4)**
+- **[10. 自测题和英文答题模板](#10-自测题和英文答题模板)**
 ---
 
 ## 0. 核心地图
@@ -401,30 +400,7 @@ D    10.1.1.0/24 [90/2172416] via 192.168.1.2, 00:01:12, Serial0/0/0
 
 ---
 
-## 8. 🟡 配置命令（Lab 3）
-
-```
-R1(config)# router eigrp 101               ← 101 是 AS 号；邻居之间必须一样，否则建不了邻居
-R1(config-router)# network 172.16.0.0      ← 和 RIP 一样，宣告直连网段（classful 网络号）
-R1(config-router)# network 192.168.1.0
-R1(config-router)# no auto-summary         ← 不自动汇总，子网才能正确传出去
-R1(config-router)# exit
-R1(config)# interface s0/0/0
-R1(config-if)# bandwidth 64                ← 接口带宽（kbps），会改变 EIGRP 的 metric
-```
-
-| 查看命令 | 看哪张表 / 什么 |
-|---|---|
-| `show ip eigrp neighbors` | Neighbor table |
-| `show ip eigrp topology` | Topology table（括号 = 总距离 / RD） |
-| `show ip route` | Routing table（D 开头的行） |
-| `show ip protocols` | 跑了哪些路由协议、AS 号、宣告了哪些网段 |
-
-**和 RIP 对比**：RIP 是 `router rip` 后面**没有数字**；EIGRP 是 `router eigrp <AS 号>`，**必须带数字**。
-
----
-
-## 9. 🔴 RIP vs EIGRP
+## 8. 🔴 RIP vs EIGRP
 
 | | RIP | EIGRP |
 |---|---|---|
@@ -436,29 +412,23 @@ R1(config-if)# bandwidth 64                ← 接口带宽（kbps），会改�
 | 表 | 路由表 | **neighbor / topology / routing** 三张 |
 | 备用路 | 不存（只存最好的，等价的可以多条） | **topology table 里存 FS** |
 | 收敛 | 慢 | **快**（FS 直接升级） |
-| 算法 | Bellman-Ford | **DUAL** |
-| VLSM | V1 不支持、V2 支持 | 支持 |
+| 算法 | 邻居报的跳数 + 1 | **DUAL** |
 | **AD** | **120** | **90** |
 | 路由表代码 | **R** | **D** |
-| 配置 | `router rip` + `network` | `router eigrp <AS>` + `network` |
 
 <RoutingSortQuiz set="ripeigrp" />
 
 ---
 
-## 10. 🟢 课外：RTP 和 PDM（Q4）
+## 9. 🟢 课件外：RTP（Q4）
 
-课件没讲，但 Final Review Q4 问了，记住答案就行：
-
-- **RTP (Reliable Transport Protocol)**：EIGRP 自己的传输层协议，负责**可靠地**传路由更新（要对方确认，丢了重发）。EIGRP 直接跑在 IP 上，**不用 TCP 也不用 UDP**。Q4 答案 **D. RTP**。
-- **PDM (Protocol-Dependent Modules)**：给每种 routed protocol 一个模块，所以 EIGRP 能为 IP、IPX、AppleTalk 各维护一套表。
-- 四个缩写别混：**DUAL 算路 · RTP 传输 · PDM 多协议 · FD / RD 距离**。
+课件没讲，但 Q4 问了。推理：选项里只有 **RTP (Reliable Transport Protocol)** 名字里就带「可靠传输」；DUAL 是算路的算法，不是传输协议；EIGRP 直接跑在 IP 上，不用 TCP / UDP。答案 **D. RTP**。
 
 ---
 
-## 11. 自测题和英文答题模板
+## 10. 自测题和英文答题模板
 
-### 11.1 Review 原题（详细解释见 [选择题页](../final-1-mcq/#2-eigrpq2q4q7)）
+### 10.1 Review 原题（详细解释见 [选择题页](../final-1-mcq/#2-eigrpq2q4q7)）
 
 | 题 | 答案 | 一句话 |
 |---|---|---|
@@ -467,7 +437,7 @@ R1(config-if)# bandwidth 64                ← 接口带宽（kbps），会改�
 | Q4 可靠传输用什么 | **RTP** | DUAL 是算法，不是传输协议 |
 | Q7 结合距离矢量和链路状态的协议 | **EIGRP** | balanced hybrid |
 
-### 11.2 自测题
+### 10.2 自测题
 
 <QA q="1. R1 去 10.9.0.0 的拓扑表有三行：via B (20/10)、via C (25/15)、via D (30/22)。FD 是多少？successor、FS 各是谁？">
 
@@ -506,7 +476,7 @@ EIGRP keeps all learned routes in its topology table and pre-computes a loop-fre
 
 </QA>
 
-### 11.3 英文答题模板
+### 10.3 英文答题模板
 
 <Callout type="memo" title="简答题可以直接套">
 

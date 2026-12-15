@@ -1,4 +1,26 @@
 {
+  "finalmode": {
+    "title": "这条命令要在哪个提示符下打？（只用课件里出现的命令）",
+    "options": [
+      { "id": "priv", "label": "Privileged EXEC  Router#" },
+      { "id": "global", "label": "Global config  Router(config)#" },
+      { "id": "intf", "label": "Interface  Router(config-if)#" },
+      { "id": "rtr", "label": "Router  Router(config-router)#" }
+    ],
+    "items": [
+      { "q": "configure terminal（config t）", "a": "priv", "why": "从 Router# 进入 Router(config)#（Lec 4 Slide 13：Router#config t）" },
+      { "q": "show ip route", "a": "priv", "why": "show 只看不改，在 Router# 下（Lec 1 Slide 16）" },
+      { "q": "ip route 172.16.1.0 255.255.255.0 172.16.2.1", "a": "global", "why": "静态路由是整台路由器的配置（Q8 选项 III）" },
+      { "q": "ip route 0.0.0.0 0.0.0.0 s0/0", "a": "global", "why": "默认路由也是 ip route，同一个模式" },
+      { "q": "router rip", "a": "global", "why": "Lec 2 Slide 6：Router(config)#router rip，打完进入 config-router（Q9）" },
+      { "q": "network 192.168.4.0", "a": "rtr", "why": "Lec 2 Slide 6：Router(config-router)#network network-number" },
+      { "q": "access-list 50 deny 192.168.1.0 0.0.0.255", "a": "global", "why": "Lec 4 Slide 13：access-list 是 global configuration command（Q16）" },
+      { "q": "interface Ethernet0", "a": "global", "why": "从全局模式进入某个接口" },
+      { "q": "ip access-group 50 out", "a": "intf", "why": "Lec 4 Slide 13：挂 ACL 要先进接口（Q19）" },
+      { "q": "no ip access-group 101 out", "a": "intf", "why": "Lec 4 Slide 56：改 ACL 之前先从接口上拿下来，和挂上去同一个模式" },
+      { "q": "no access-list 101", "a": "global", "why": "Lec 4 Slide 57：编号 ACL 不能改某一行，只能整个删掉重建" }
+    ]
+  },
   "route": {
     "title": "这条路由是怎么来的？Connected / Static / Default / Dynamic",
     "options": [

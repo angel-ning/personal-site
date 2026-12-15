@@ -15,7 +15,7 @@ tags: [FinalReview, VLAN, Bridge, Trunk, 802.1Q, NAT, PAT, RFC 1918]
 
 > 优先级：🔴 必考核心 · 🟡 需要理解 · 🟢 了解即可
 >
-> **依据**：Final guide 的 **Module 5**（VLAN's、VLAN Characteristics、The Role of Routers in VLANs、Benefits of VLANs、VLANs Improve Network Security、Trunking Concepts、Frame Tagging）和 **Module 6**（Private Addressing、NAT、Static NAT、PAT、NAT Benefits）；Final Review Q25–Q28 是 VLAN（含 bridging table），Q1、Q29 是公网地址和 PAT。原始笔记：[第 5 周](../../lectures/week-05/) · [第 6 周](../../lectures/week-06/) · [Lab 5](../../labs/lab-05/) · [Lab 6](../../labs/lab-06/)。
+> **依据**：Final guide 的 **Module 5**（VLAN's、VLAN Characteristics、The Role of Routers in VLANs、Benefits of VLANs、VLANs Improve Network Security、Trunking Concepts、Frame Tagging）和 **Module 6**（Private Addressing、NAT、Static NAT、PAT、NAT Benefits）；Final Review Q25–Q28 是 VLAN（含 bridging table），Q1、Q29 是公网地址和 PAT。原始笔记：[第 5 周](../../lectures/week-05/) · [第 6 周](../../lectures/week-06/)。**Lab 不考**：Lec 5、Lec 6 的课件没有配置命令，这两个 Module 只考概念和看图。
 
 > **🧠 老师 review 课上强调的（我的课堂笔记）**
 >
@@ -27,8 +27,8 @@ tags: [FinalReview, VLAN, Bridge, Trunk, 802.1Q, NAT, PAT, RFC 1918]
 > Guide 列了 **Private Addressing、NAT、Static NAT、PAT、NAT Benefits**，这些都是 🔴。
 >
 > - **端口号（Slides 6–12）**：guide 没有单独列这几页的标题，但 **PAT = Port Address Translation**，就是靠改写源端口区分内网主机的；extended ACL 的 `eq 21 / 23 / 80` 也要用。所以按 🔴 学：知道源端口和目的端口的区别、三个端口范围、常用端口号。
-> - **Dynamic NAT（Slides 17–18）**：guide 没列，降为 🟡，主要用来和 Static、PAT 对比。
-> - **NAT 的问题（Slide 26）**：guide 只列了 NAT Benefits，降为 🟢。
+> - **Dynamic NAT（Slides 17–18）**：guide 没列，只作为 Static 和 PAT 之间的对照（🟡）。
+> - **NAT 的问题（Slide 26）**：guide 只列了 NAT Benefits，不展开。
 > - **Bridge 和 bridging table** 不在 guide 标题里，但 Q25 直接考了，保留 🔴。
 
 ## 本页大纲
@@ -44,7 +44,7 @@ tags: [FinalReview, VLAN, Bridge, Trunk, 802.1Q, NAT, PAT, RFC 1918]
 - **[8. 🔴 NAT 怎么改地址 + 四个术语](#8--nat-怎么改地址--四个术语)**
 - **[9. 🔴 Static NAT 和 PAT（Dynamic 🟡）（Q29）](#9--static-nat-和-patdynamic-q29)**
 - **[10. 🔴 端口号（PAT 的基础）](#10--端口号pat-的基础)**
-- **[11. 🔴 NAT 的好处（问题 🟢）](#11--nat-的好处问题-)**
+- **[11. 🔴 NAT 的好处（Slide 25）](#11--nat-的好处slide-25)**
 - **[12. 自测题](#12-自测题)**
 
 ---
@@ -214,105 +214,7 @@ Lec 5 Slide 7 · The Role of Routers in VLANs：
 2. 连接网络的其他部分（例如 Internet）；
 3. **每个 VLAN 必须有一个唯一的三层网段**（例如 VLAN 10 = 192.168.10.0/24，VLAN 20 = 192.168.20.0/24），路由器在每个网段上有一个接口，当这个 VLAN 的**默认网关**。
 
-Lab 5 讲了三种做法：
-
-| 做法                          | 怎么接                                               | 特点                                                                     |
-| --------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------- |
-| **Legacy**（每个 VLAN 一个路由器接口） | 交换机每个 VLAN 拉一根线到路由器的一个物理接口                        | 简单，但 VLAN 多了接口不够                                                       |
-| **Router-on-a-stick**       | 交换机和路由器之间**一根 trunk**；路由器上建**子接口**，每个子接口负责一个 VLAN | 省接口；命令 `interface g0/0.10` + `encapsulation dot1q 10` + `ip address …` |
-| **三层交换机**                   | 交换机自己做路由                                          | 最快，企业常用                                                                |
-
-*（网页版此处可以切换 legacy / router-on-a-stick、勾选常见的配错，看每一段的 VLAN 标签、MAC 和 IP；下面是预设的结果）*
-
-**Step 3：Legacy（G0/0 + G0/1 两根线）**：ping 成功。Reply from 10.0.20.2：两个 VLAN 之间靠 R1 路由
-
-```text
-S1(config)# vlan 10
-S1(config-vlan)# name VLAN10
-S1(config)# vlan 20
-S1(config-vlan)# name VLAN20
-S1(config)# interface fa0/1
-S1(config-if)# switchport mode access
-S1(config-if)# switchport access vlan 10
-S1(config)# interface fa0/2
-S1(config-if)# switchport mode access
-S1(config-if)# switchport access vlan 20
-S1(config)# interface fa0/3
-S1(config-if)# switchport mode access
-S1(config-if)# switchport access vlan 10
-S1(config)# interface fa0/4
-S1(config-if)# switchport mode access
-S1(config-if)# switchport access vlan 20
-
-R1(config)# interface g0/0
-R1(config-if)# ip address 10.0.10.1 255.255.255.0
-R1(config-if)# no shutdown
-R1(config)# interface g0/1
-R1(config-if)# ip address 10.0.20.1 255.255.255.0
-R1(config-if)# no shutdown
-```
-
-| 方向 | 这一段                | VLAN 标签           | MAC (S → D)        | IP (S → D)            |
-| -- | ------------------ | ----------------- | ------------------ | --------------------- |
-| 去  | PC1 → S1 Fa0/1     | 无（access 口）       | MAC-PC1 → MAC-G0/0 | 10.0.10.2 → 10.0.20.2 |
-| 去  | S1 Fa0/3 → R1 G0/0 | 无（access VLAN 10） | MAC-PC1 → MAC-G0/0 | 10.0.10.2 → 10.0.20.2 |
-| 路由 | R1                 | —                 | —                  | 10.0.10.2 → 10.0.20.2 |
-| 去  | R1 G0/1 → S1 Fa0/4 | 无（access VLAN 20） | MAC-G0/1 → MAC-PC2 | 10.0.10.2 → 10.0.20.2 |
-| 去  | S1 Fa0/2 → PC2     | 无（交换机去掉标签）        | MAC-G0/1 → MAC-PC2 | 10.0.10.2 → 10.0.20.2 |
-| 回  | PC2 → R1 G0/1      | 无                 | MAC-PC2 → MAC-G0/1 | 10.0.20.2 → 10.0.10.2 |
-| 回  | R1 G0/0 → PC1      | 无                 | MAC-G0/0 → MAC-PC1 | 10.0.20.2 → 10.0.10.2 |
-
-**Step 5–6：Router-on-a-stick**：ping 成功。Reply from 10.0.20.2：两个 VLAN 之间靠 R1 路由
-
-```text
-S1(config)# vlan 10
-S1(config-vlan)# name VLAN10
-S1(config)# vlan 20
-S1(config-vlan)# name VLAN20
-S1(config)# interface fa0/1
-S1(config-if)# switchport mode access
-S1(config-if)# switchport access vlan 10
-S1(config)# interface fa0/2
-S1(config-if)# switchport mode access
-S1(config-if)# switchport access vlan 20
-S1(config)# interface fa0/3
-S1(config-if)# switchport mode trunk
-
-R1(config)# interface g0/0
-R1(config-if)# no ip address
-R1(config-if)# no shutdown
-R1(config)# interface g0/0.10
-R1(config-subif)# encapsulation dot1q 10
-R1(config-subif)# ip address 10.0.10.1 255.255.255.0
-R1(config)# interface g0/0.20
-R1(config-subif)# encapsulation dot1q 20
-R1(config-subif)# ip address 10.0.20.1 255.255.255.0
-```
-
-| 方向 | 这一段                          | VLAN 标签                   | MAC (S → D)        | IP (S → D)            |
-| -- | ---------------------------- | ------------------------- | ------------------ | --------------------- |
-| 去  | PC1 → S1 Fa0/1               | 无（access 口）               | MAC-PC1 → MAC-G0/0 | 10.0.10.2 → 10.0.20.2 |
-| 去  | S1 Fa0/3（trunk） → R1 G0/0.10 | 802.1Q VLAN 10            | MAC-PC1 → MAC-G0/0 | 10.0.10.2 → 10.0.20.2 |
-| 路由 | R1                           | —                         | —                  | 10.0.10.2 → 10.0.20.2 |
-| 去  | R1 G0/0.20 → S1 Fa0/3（trunk） | 802.1Q VLAN 20            | MAC-G0/0 → MAC-PC2 | 10.0.10.2 → 10.0.20.2 |
-| 去  | S1 Fa0/2 → PC2               | 无（交换机去掉标签）                | MAC-G0/0 → MAC-PC2 | 10.0.10.2 → 10.0.20.2 |
-| 回  | PC2 → R1 G0/0.20             | 802.1Q VLAN 20（在 trunk 上） | MAC-PC2 → MAC-G0/0 | 10.0.20.2 → 10.0.10.2 |
-| 回  | R1 G0/0.10 → PC1             | 802.1Q VLAN 10（在 trunk 上） | MAC-G0/0 → MAC-PC1 | 10.0.20.2 → 10.0.10.2 |
-
-**忘了配 trunk**：在 S1 → R1 断了。Fa0/3 是 access 口，帧不带标签进 R1；子接口只收 dot1Q 10 / 20 的帧，没标签的帧没人要 → 丢弃
-
-| 方向 | 这一段            | VLAN 标签     | MAC (S → D)        | IP (S → D)            |
-| -- | -------------- | ----------- | ------------------ | --------------------- |
-| 去  | PC1 → S1 Fa0/1 | 无（access 口） | MAC-PC1 → MAC-G0/0 | 10.0.10.2 → 10.0.20.2 |
-
-**dot1q 编号写错**：在 S1 断了。子接口把帧打上了 VLAN 30，交换机没有 VLAN 30（PC2 在 VLAN 20）→ 丢弃。ARP 请求也一样，R1 根本学不到 PC2 的 MAC
-
-| 方向 | 这一段                          | VLAN 标签          | MAC (S → D)        | IP (S → D)            |
-| -- | ---------------------------- | ---------------- | ------------------ | --------------------- |
-| 去  | PC1 → S1 Fa0/1               | 无（access 口）      | MAC-PC1 → MAC-G0/0 | 10.0.10.2 → 10.0.20.2 |
-| 去  | S1 Fa0/3（trunk） → R1 G0/0.10 | 802.1Q VLAN 10   | MAC-PC1 → MAC-G0/0 | 10.0.10.2 → 10.0.20.2 |
-| 路由 | R1                           | —                | —                  | 10.0.10.2 → 10.0.20.2 |
-| 去  | R1 G0/0.20 → S1 Fa0/3（trunk） | 802.1Q VLAN 30 ✗ | MAC-G0/0 → MAC-PC2 | 10.0.10.2 → 10.0.20.2 |
+**为什么必须是路由器**：VLAN 把一台交换机切成几个互相隔离的二层网络（广播域），交换机只在同一个 VLAN 里转发帧。要从 VLAN 10 到 VLAN 20，就是跨网段，跨网段只能靠三层设备查路由表——和两个独立 LAN 之间要路由器是同一个道理。§3 的模拟器里选「跨 VLAN」的包，可以看到两段帧的 MAC (S, D) 和不变的 IP (S, D)。
 
 ---
 
@@ -332,12 +234,11 @@ Lec 5 Slides 8–10：
 
 ### 6.1 Access 口 vs Trunk 口
 
-|           | Access port                                            | Trunk port                                                      |
-| --------- | ------------------------------------------------------ | --------------------------------------------------------------- |
-| 属于几个 VLAN | **一个**（老师：access belongs to one VLAN）                  | **所有 VLAN**（老师：trunk belongs to all the VLANs；课件：不属于某一个特定 VLAN） |
-| 接什么       | PC、打印机                                                 | 另一台交换机、路由器（router-on-a-stick）                                   |
-| 帧有没有标签    | 没有                                                     | 有（native VLAN 除外）                                               |
-| 命令        | `switchport mode access` + `switchport access vlan 10` | `switchport mode trunk`                                         |
+|           | Access port                           | Trunk port                                                      |
+| --------- | ------------------------------------- | --------------------------------------------------------------- |
+| 属于几个 VLAN | **一个**（老师：access belongs to one VLAN） | **所有 VLAN**（老师：trunk belongs to all the VLANs；课件：不属于某一个特定 VLAN） |
+| 接什么       | PC、打印机                                | 另一台交换机                                                          |
+| 帧有没有标签    | 没有（PC 只认普通帧）                          | 有：一根线上有好几个 VLAN 的帧，必须标出每个帧属于谁                                   |
 
 **Trunk**（Lec 5 Slides 11–13）：名字来自电话公司——一条主干线同时传很多通电话。在网络里是**两台交换机之间的一条物理 + 逻辑连接**，一根线带多个 VLAN 的流量；它用特殊的封装来区分不同 VLAN 的帧。
 
@@ -359,12 +260,7 @@ Lec 5 Slides 8–10：
 
 *Q28：ACC-1（VLAN1、2、3）Fa0/23 — Fa0/23 ACC-2（VLAN1、3、4）（Final Review Q28）*
 
-共同的 VLAN 有 VLAN1、VLAN3 两个，一根线要带两个 VLAN → 两端 Fa0/23 都设成 **trunk**：
-
-```
-ACC-1(config)# interface fa0/23
-ACC-1(config-if)# switchport mode trunk
-```
+共同的 VLAN 有 VLAN1、VLAN3 两个，一根线要带两个 VLAN → 两端 Fa0/23 都设成 **trunk**（access 口只能属于一个 VLAN，带不了两个）。
 
 ### 6.4 打标签 Frame tagging（Lec 5 Slides 14–17）
 
@@ -377,11 +273,10 @@ ACC-1(config-if)# switchport mode trunk
 
 标签工作在第 2 层，开销很小。两种方式：
 
-|         | **ISL** (Inter-Switch Link)               | **IEEE 802.1Q**                          |
-| ------- | ----------------------------------------- | ---------------------------------------- |
-| 谁的      | **Cisco 私有**                              | **IEEE 标准**，各厂商都支持                       |
-| 怎么加（课外） | 把整个原帧**包起来**：前面 26 字节 ISL 头 + 后面 4 字节 CRC | 在原帧里**插入 4 字节**标签（含 12 位 VLAN ID），重算 FCS |
-| 现在      | 基本淘汰                                      | 主流；有 **native VLAN**（不打标签）               |
+|                  | **ISL** (Inter-Switch Link)          | **IEEE 802.1Q**    |
+| ---------------- | ------------------------------------ | ------------------ |
+| 谁的               | **Cisco 私有**                         | **IEEE 标准**，各厂商都支持 |
+| 怎么加（Slide 17 的图） | 把整个原帧**包起来**（ISL \| Frame），到下一台交换机去掉 | 在帧头里放一个标签          |
 
 ![ISL：① VLAN 200 的帧从 Port A 进 Y；② Y 往 trunk 上发时变成 ISL | Frame；③ 到 Z 后去掉 ISL，从 VLAN 200 的 Port C 发出](images/l5_p17.png)
 
@@ -522,7 +417,7 @@ Guide 列的是 **Static NAT** 和 **PAT**；Dynamic NAT 没列，放在中间�
 3. 这个公网 IP 的端口都用完了 → 换池子里的**下一个 IP** 再找；
 4. 所有 IP、所有端口都用完 → 丢包。
 
-例（Lab 6 p.21）：两台主机都用源端口 1444，翻译后共用 209.165.200.225，第一台保留 1444，第二台被改成 1445。
+**为什么是这个顺序**：回包只能靠 (公网 IP, 端口) 找回内部主机，所以每个 (公网 IP, 端口) 组合同一时间只能给一个会话；能不改端口就不改（第 1 步），冲突了才换（第 2、3 步）。例：两台主机都用源端口 1444 出去，第一台翻译成 公网IP:1444，第二台 1444 已被占 → 公网IP:1445。
 
 *（网页版此处可交互：选 Static / Dynamic / PAT，让内部主机往外发包、对方回包、外面主动连进来，看 NAT 表和被改掉的字段；下面是几个预设的结果）*
 
@@ -620,32 +515,6 @@ Guide 列的是 **Static NAT** 和 **PAT**；Dynamic NAT 没列，放在中间�
 3. 方案：内部用 **RFC 1918 私网地址**，出口做 **PAT**，大家共用这几个公网地址，靠源端口区分。一个公网 IP 就有 6 万多个端口可用。
 4. 答案：**RFC 1918 and port address translation**。
 
-### 9.3 🟡 配置（Lab 6，简答可能要写）
-
-```
-! Static NAT
-R2(config)# ip nat inside source static 192.168.10.254 209.165.201.5
-
-! Dynamic NAT：地址池 + ACL（只用来挑要翻译的地址）+ 绑定
-R2(config)# ip nat pool NAT-POOL1 209.165.200.226 209.165.200.240 netmask 255.255.255.224
-R2(config)# access-list 1 permit 192.168.0.0 0.0.255.255
-R2(config)# ip nat inside source list 1 pool NAT-POOL1
-
-! PAT：最后加 overload（用出接口地址，或用地址池）
-R2(config)# ip nat inside source list 1 interface serial 0/1/1 overload
-R2(config)# ip nat inside source list 1 pool NAT-POOL1 overload
-
-! 三种都要标出 inside / outside 接口
-R2(config)# interface serial 0/1/0
-R2(config-if)# ip nat inside
-R2(config)# interface serial 0/1/1
-R2(config-if)# ip nat outside
-
-! 查看
-R2# show ip nat translations
-R2# clear ip nat translation *
-```
-
 ---
 
 ## 10. 🔴 端口号（PAT 的基础）
@@ -683,17 +552,16 @@ Lec 6 Slides 6–12：IP 把包送到**电脑**，端口号把数据交给电脑
 
 ---
 
-## 11. 🔴 NAT 的好处（问题 🟢）
+## 11. 🔴 NAT 的好处（Slide 25）
 
-| 🔴 好处（Slide 25，guide 列了 NAT Benefits） | 🟢 问题（Slide 26，guide 没列）                  |
-| ------------------------------------- | ----------------------------------------- |
-| 换 ISP 时内部主机**不用重新编址**                 | 翻译会**增加延迟**                               |
-| 通过端口复用**节省公网地址**                      | CPU 要看**每个包**决定要不要翻译                      |
-| **保护网络**：私网地址和内部拓扑不对外公开               | **失去端到端的 IP 可追踪性**：很难追到包的原始地址（对黑客难，对排错也难） |
+| Slide 25 原文                                                                   | 为什么成立                                           |
+| ----------------------------------------------------------------------------- | ----------------------------------------------- |
+| Eliminates re-assigning each host a new IP address when changing to a new ISP | 内部用私网地址，换 ISP 只改边界路由器上的公网地址                     |
+| Conserves addresses through application port-level multiplexing               | PAT 用端口区分会话，很多台主机共用一个公网地址（Q29）                  |
+| Protects network security                                                     | 私网不对外通告自己的地址和内部拓扑                               |
+| Loss of end-to-end IP traceability                                            | 外面只看到公网地址，**黑客**很难找到包的原始源 / 目的地址（课件把它列在**好处**里） |
 
-> **➕ 课外：NAT 不是防火墙**
->
-> NAT 隐藏了内部地址，外面的人没法主动连进来（没有 NAT 条目），所以有一点安全作用（Slide 19：limited level of security）。但它不检查内容、不按规则过滤，真正的过滤要靠 ACL / 防火墙。Static NAT 更是让内部服务器直接暴露在外。
+Slide 26 的代价只有两条，一句话带过：翻译**增加延迟**；CPU 要看**每个包**决定要不要翻译。
 
 ---
 
@@ -705,27 +573,19 @@ Lec 6 Slides 6–12：IP 把包送到**电脑**，端口号把数据交给电脑
 
 **2. 同一台交换机上 VLAN 10 的 PC 发 ARP 广播，VLAN 20 的 PC 能收到吗？要怎样两个 VLAN 才能通信？**
 
-> 收不到，广播只在本 VLAN 里传。要通信必须经过三层设备：路由器（每个 VLAN 一个接口或子接口，router-on-a-stick）或三层交换机；每个 VLAN 要有自己的网段，路由器接口当网关。
+> 收不到，广播只在本 VLAN 里传。要通信必须经过三层设备：路由器（Lec 5 Slide 7）；每个 VLAN 要有自己唯一的网段，路由器在这个网段上的接口当网关。
 
 **3. 两台交换机都有 VLAN 10、20、30、40，不用 trunk 要几根线？用 trunk 呢？trunk 上怎么区分 VLAN？**
 
-> 不用 trunk：4 根（每根 access 线只属于一个 VLAN）。用 trunk：1 根。靠帧标签（802.1Q 在帧里插 4 字节标签，含 VLAN ID；Cisco 的 ISL 把整帧包起来）；最后一台交换机把标签去掉再交给 PC。
+> 不用 trunk：4 根（每根 access 线只属于一个 VLAN）。用 trunk：1 根。靠帧标签（frame tagging：在帧头放一个 VLAN 标识；ISL 是 Cisco 私有，802.1Q 是 IEEE 标准）；最后一台交换机把标签去掉再交给 PC。
 
 **4. 172.20.5.9、172.32.1.1、192.168.300.1、10.250.0.1 哪些是私网地址？**
 
 > 172.20.5.9 ✅（172.16–172.31 之间）；172.32.1.1 ❌（超出 172.31）；192.168.300.1 不是合法地址（300 > 255）；10.250.0.1 ✅。
 
-**5. 公司的 web server（内部 10.1.1.80）要让 Internet 上的人随时用 203.0.113.80 访问。用哪种 NAT？写出命令。**
+**5. 公司的 web server（内部 10.1.1.80）要让 Internet 上的人随时用 203.0.113.80 访问。用哪种 NAT？为什么？**
 
-> Static NAT（固定一对一，外面能主动连进来）：
->
-> ```
-> Router(config)# ip nat inside source static 10.1.1.80 203.0.113.80
-> Router(config)# interface g0/0
-> Router(config-if)# ip nat inside
-> Router(config)# interface s0/0
-> Router(config-if)# ip nat outside
-> ```
+> Static NAT。外面的人要**主动**连进来，就必须事先知道一个**固定不变**的公网地址；Static NAT 是固定的一对一映射（Slide 19：for hosts which must have a consistent address that is accessible from the Internet）。Dynamic NAT / PAT 的条目只有内部先往外发包才会建立，而且会超时，外面连不进来。
 
 **6. PAT 下，内部 10.0.0.5:3000 和 10.0.0.6:3000 同时访问外部服务器，公网地址只有 200.1.1.1。NAT 表可能长什么样？**
 

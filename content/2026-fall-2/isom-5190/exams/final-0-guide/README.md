@@ -15,7 +15,9 @@ tags: [FinalReview, ExamScope, RIP, EIGRP, ACL, VLAN, NAT]
 
 > 优先级：🔴 必考核心 · 🟡 需要理解 · 🟢 了解即可
 >
-> **依据**：① 老师的 **Final Exam Guide**（`5190 final guide.pptx`，6 个 Module 的标题清单）；② 老师 review 课上口头强调的（我的课堂笔记）；③ Final Review 29 题（`5190 review q.pptx`）；④ 各讲板书和 Lab 1–6 的命令。Lec 7（VLSM / 汇总）和 Lec 8（AI 趋势）不在 guide 里。
+> **依据**：① 老师的 **Final Exam Guide**（`5190 final guide.pptx`，6 个 Module 的标题清单）；② 老师 review 课上口头强调的（我的课堂笔记）；③ Final Review 29 题（`5190 review q.pptx`）；④ 各讲板书。**Lab 1–6 不考**；Lec 7（VLSM / 汇总）和 Lec 8（AI 趋势）不在 guide 里。
+>
+> **Open book，所以这些页面以理解为主**：每个知识点讲「为什么」，能推出来的不用背；真正要查的数字和命令放在本地打印的 cheat sheet（`ISOM 5190/final/ISOM5190_cheatsheet.pdf`）。
 
 ## 复习页面
 
@@ -26,7 +28,7 @@ tags: [FinalReview, ExamScope, RIP, EIGRP, ACL, VLAN, NAT]
 | [**EIGRP 专题（Lec 3）**](../final-2b-eigrp/)                  | **Module 3（重点）** | Overview、Neighbor Table、Topology Table、DUAL FSM；读 show 输出；练习预设           |
 | [**ACL 从零讲（Lec 4）**](../final-3-acl/)                      | **Module 4（重点）** | guide 的 15 个标题逐个讲，课件的 Standard Example 1–3、Extended Example 1–2 都能在模拟器里跑 |
 | [VLAN、Bridge、Trunk、NAT、PAT（Lec 5–6）](../final-4-vlan-nat/) | Module 5、6       | VLAN 特性、路由器的角色、好处、trunk、标签；私网地址、NAT、Static NAT、PAT、好处                    |
-| [IOS 命令大全](../final-5-commands/)                           | 全部               | 老师说「all the commands」：每条命令在哪个提示符下打、参数意思、陷阱                               |
+| [课件里的 IOS 命令](../final-5-commands/)                        | 全部               | 老师说「all the commands」= 课件里出现的命令（Lab 不考）：在哪个提示符下打、每个词的意思、review 题里的陷阱     |
 | [简答题与画图题练习](../final-6-sa/)                                | 全部               | 16 道考试形式的题：作答框 + 得分点 + 英文参考答案 + 中文解析                                     |
 
 ## 本页大纲
@@ -109,7 +111,7 @@ Bridge 和 bridging table 不在标题里，但 Q25 直接考了：[VLAN §1](..
 | Network Address Translation (NAT) | Slides 5、13–16 | [NAT §8](../final-4-vlan-nat/#8--nat-怎么改地址--四个术语)                                                       |
 | Static NAT                        | Slides 19–20   | [NAT §9](../final-4-vlan-nat/#9--static-nat-和-patdynamic-q29)                                           |
 | Port Address Translation (PAT)    | Slides 21–24   | [NAT §9.1](../final-4-vlan-nat/#91-pat-怎么挑端口slide-24)；端口号基础在 [§10](../final-4-vlan-nat/#10--端口号pat-的基础) |
-| NAT Benefits                      | Slide 25       | [NAT §11](../final-4-vlan-nat/#11--nat-的好处问题-)                                                          |
+| NAT Benefits                      | Slide 25       | [NAT §11](../final-4-vlan-nat/#11--nat-的好处slide-25)                                                     |
 
 ---
 
@@ -120,7 +122,7 @@ Bridge 和 bridging table 不在标题里，但 Q25 直接考了：[VLAN §1](..
 | 老师说的                                                                 | 意思                                                      | 去哪看                                                                       |
 | -------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------- |
 | Default AD table                                                     | 背默认 AD：直连 0、静态 1、EIGRP 90、RIP 120                       | [路由 §7](../final-2-routing/#7--管理距离-ad几个来源选哪个)                            |
-| All the commands                                                     | 每条命令都要会，包括在哪个提示符下打                                      | [命令大全](../final-5-commands/)                                              |
+| All the commands                                                     | 课件里出现的命令都要会读、会判断对错，包括在哪个提示符下打（Lab 的命令不考）                | [课件里的命令](../final-5-commands/)                                            |
 | Static and default route configuration                               | `ip route` 两种写法 + 默认路由                                  | [路由 §3–§4](../final-2-routing/#3--静态路由ip-routeq8)                         |
 | `config# router rip`                                                 | `router rip` 在全局配置模式下打                                  | [路由 §6.3](../final-2-routing/#63-配置-rip两条命令lec-2-slides-56q9)             |
 | AD can be changed                                                    | 静态路由命令最后加 AD（浮动静态路由）                                    | [路由 §7.1](../final-2-routing/#71--ad-可以改老师-review-课强调)                    |
@@ -141,16 +143,18 @@ Bridge 和 bridging table 不在标题里，但 Q25 直接考了：[VLAN §1](..
 
 ## 3. Guide 没列、不考或降级的
 
-| 内容                                         | 处理   | 理由                                              |
-| ------------------------------------------ | ---- | ----------------------------------------------- |
-| **OSPF**                                   | ❌ 不考 | 老师说不考；只需要认得 `O`、AD 110，用来排除选择题选项                |
-| Lec 1 的 DV / LS / hybrid 分类、AS / IGP / EGP | 🟡   | Guide Module 1 只写了静态和默认路由；Q7 考了「hybrid = EIGRP」 |
-| RTP、PDM                                    | 🟢   | 课件没讲；Q4 考了 RTP，记住答案即可                           |
-| ACL 规则和常见错误（Lec 4 Slides 56–59）            | 🟢   | Guide 没列；其中「具体在前、常用在前」老师口头讲过，算 🔴               |
-| Dynamic NAT（Lec 6 Slides 17–18）            | 🟡   | Guide 只写 Static NAT 和 PAT；用来对比                  |
-| 端口号（Lec 6 Slides 6–12）                     | 🔴   | Guide 没单列，但 PAT 和 extended ACL 都要用              |
-| NAT 的问题（Lec 6 Slide 26）                    | 🟢   | Guide 只写 NAT Benefits                           |
-| Lec 7 VLSM / 汇总、Lec 8                      | ❌    | 不在 guide 里                                      |
+| 内容                                         | 处理   | 理由                                                                                                                        |
+| ------------------------------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------- |
+| **Lab 1–6**                                | ❌ 不考 | 已确认。Lab 才出现的命令（`router eigrp`、`switchport`、`ip nat …`、`no shutdown`、各种 `show`）都不收；Lec 5、Lec 6 课件没有配置命令，VLAN / NAT 只考概念和看图 |
+| **OSPF**                                   | ❌ 不考 | 老师说不考；只需要认得 `O`、AD 110，用来排除选择题选项                                                                                          |
+| Lec 1 的 DV / LS / hybrid 分类、AS / IGP / EGP | 🟢   | Guide Module 1 只写了静态和默认路由；只留 Q7（hybrid = EIGRP）、Q10（RIP = 距离矢量）需要的最少知识                                                    |
+| RIP V1 vs V2（Lec 2 Slide 3）                | 🟢   | Guide 写的是 RIP Configuration；review 题没考，一句话带过                                                                              |
+| RTP                                        | 🟢   | 课件没讲；Q4 考了 RTP，能从名字推出答案即可                                                                                                 |
+| ACL 规则和常见错误（Lec 4 Slides 56–59）            | 🟢   | Guide 没列；其中「具体在前、常用在前」老师口头讲过，算 🔴                                                                                         |
+| Dynamic NAT（Lec 6 Slides 17–18）            | 🟡   | Guide 只写 Static NAT 和 PAT；用来对比                                                                                            |
+| 端口号（Lec 6 Slides 6–12、Lec 4 Slide 43）      | 🔴   | Guide 没单列，但 PAT 和 extended ACL 都要用；只用课件表里的端口（没有 SSH 22、HTTPS 443）                                                         |
+| NAT 的问题（Lec 6 Slide 26）                    | 🟢   | Guide 只写 NAT Benefits；注意 Slide 25 把「难以追踪」列在**好处**里                                                                        |
+| Lec 7 VLSM / 汇总、Lec 8                      | ❌    | 不在 guide 里                                                                                                                |
 
 ---
 
@@ -229,12 +233,14 @@ Internet（只认公网地址；私网地址的包被直接丢掉）
 
 ## 7. 🔴 考前一页纸
 
+考场上用的是本地打印的 cheat sheet PDF（排版更紧凑、按「要做什么 → 用什么命令」查）。这里是网页版的同一份要点。
+
 **Module 1–2 · 静态路由、RIP、AD**
 
 - 路由表代码：**C** 直连 · **S** 静态 · **S\*** 默认 · **R** RIP · **D** EIGRP
 - 默认 AD：直连 **0** · 静态 **1** · EIGRP **90** · RIP **120** · EIGRP 外部 170 · 未知 255。**小的赢**；先比最长前缀，再比 AD，再比 metric。**AD 可以改**：`ip route <网络> <掩码> <下一跳> 130` = 浮动静态路由。
 - 静态：`ip route <网络> <掩码> <下一跳|出接口>`（全局模式）；默认：`ip route 0.0.0.0 0.0.0.0 <下一跳>`
-- **RIP**：距离矢量 · hop count · 最多 15 跳（16 不可达）· 30 秒广播 · AD 120 · V2 组播 224.0.0.9 + VLSM + 认证 · `router rip`（`(config)#`）+ `network <classful>` · network = 发、收、通告
+- **RIP**：距离矢量 · hop count · 最多 15 跳（16 不可达）· 30 秒广播 · AD 120 · `router rip`（`(config)#`）+ `network <classful>` · network = 发、收、通告
 
 **Module 3 · EIGRP**
 
@@ -244,7 +250,7 @@ Internet（只认公网地址；私网地址的包被直接丢掉）
 - **FS：RD < FD**（等于不算），只在 topology table；**S 两张表都有**
 - 收敛快：successor 断了 → FS 立刻升级，保持 Passive；**没有 FS → Active，DUAL 发 Query**
 - `show ip eigrp topology` 括号 **(第一个数 = 总距离 / FD，第二个数 = RD)**；`show ip route` 方括号 **\[AD / metric]**
-- 配置 `router eigrp <AS>` + `network`；RTP 可靠传输（🟢）
+- RTP = EIGRP 的可靠传输（🟢，Q4）；课件不要求配置 EIGRP，只要求读懂表和 show 输出
 
 **Module 4 · ACL**
 
@@ -255,14 +261,14 @@ Internet（只认公网地址；私网地址的包被直接丢掉）
 - 通配符 = 255.255.255.255 − 掩码；0 要比、1 不管 · `host X` = `X 0.0.0.0` · `any` = `0.0.0.0 255.255.255.255` · **standard 可省 host（默认 0.0.0.0），extended 不能省**
 - **Standard 近目的地（out）· Extended 近源（in）**
 - 只有 tcp / udp 能写端口；`eq` 紧跟目的地址 = 目的端口，紧跟源地址 = 源端口
-- 端口：FTP 20/21 · SSH 22 · Telnet 23 · SMTP 25 · DNS 53 · HTTP 80（www）
+- 端口（Slide 43）：FTP 20/21 · Telnet 23 · SMTP 25 · DNS 53 · TFTP 69 · HTTP 80（www）· POP3 110 · SNMP 161 · RIP 520
 
 **Module 5 · VLAN**
 
 - 一个 VLAN = 一个广播域 = **一张 switching（bridging）表**；**几个 VLAN 几张表**
 - **access 口属于一个 VLAN；trunk 口属于所有 VLAN**
 - 不用 trunk：几个 VLAN 几根线；用 trunk：1 根 + 标签
-- 标签：上 trunk 时加、最后一台交换机去掉 · **ISL** Cisco 私有（包整帧）· **802.1Q** IEEE 标准（插 4 字节）
+- 标签：上 trunk 时加、最后一台交换机去掉 · **ISL** Cisco 私有（包整帧）· **802.1Q** IEEE 标准
 - 跨 VLAN 要路由器，每个 VLAN 一个唯一网段 + 一个网关
 - 好处：搬位置不改地址、控制广播、安全（没用的端口放低权限 VLAN）
 
@@ -273,7 +279,7 @@ Internet（只认公网地址；私网地址的包被直接丢掉）
 - **Static NAT** 1:1 固定（给外部要访问的服务器）· **PAT / overload** 多对一靠源端口 · Dynamic NAT 地址池、用完丢包（🟡）
 - PAT：保留原端口 → 找第一个可用端口 → 换下一个 IP → 都没有才丢
 - 端口范围：0–1023 well-known · 1024–49151 registered · 49152–65535 dynamic
-- 好处：换 ISP 不用重新编址 · 省公网地址 · 隐藏内部网络
+- 好处（Slide 25 四条）：换 ISP 不用重新编址 · 省公网地址（端口复用）· 不对外通告内部地址和拓扑 · 难以追踪（黑客找不到原始地址）
 - 出去改源，回来改目的；/n 有 2^(32−n) 个地址，减 2 个可用
 
 ---
@@ -293,9 +299,8 @@ Internet（只认公网地址；私网地址的包被直接丢掉）
 | Standard 放哪 vs Extended 放哪         | 只看源的放目的地附近；看得细的放源附近                                              |
 | host 省略                            | standard 可以；extended 不行                                          |
 | 静态路由 vs 默认路由                       | 默认路由的网络和掩码是 0.0.0.0 0.0.0.0，路由表里 S\*                             |
-| RIP V1 vs V2                       | 广播 / 组播 224.0.0.9；不带掩码 / 带掩码                                     |
 | Access 口 vs Trunk 口                | 一个 VLAN / 所有 VLAN                                                |
-| ISL vs 802.1Q                      | Cisco 私有包整帧 / IEEE 标准插 4 字节                                      |
+| ISL vs 802.1Q                      | Cisco 私有 / IEEE 标准（Slide 16）                                     |
 | Inside local vs Inside global      | 内部主机的私网地址 / 它对外的公网地址                                             |
 | Static NAT vs PAT                  | 一对一固定 / 多对一靠端口                                                   |
 
@@ -308,6 +313,6 @@ Internet（只认公网地址；私网地址的包被直接丢掉）
 3. **[29 题解析](../final-1-mcq/)**：自己做一遍，记下错题号，回到对应页。
 4. **[路由](../final-2-routing/)**：静态 / 默认路由命令、RIP 的 network（Q5）、默认 AD 表和「AD 可以改」。
 5. **[VLAN + NAT](../final-4-vlan-nat/)**：几个 VLAN 几张表、access vs trunk、trunk 线数、RFC 1918、Static NAT、PAT 的端口规则。
-6. **[命令大全](../final-5-commands/)**：老师说 all the commands，重点看 §0 提示符和 §10 陷阱表。
+6. **[课件里的命令](../final-5-commands/)**：老师说 all the commands，重点看 §0 提示符和 §5 陷阱表。
 7. **[简答题](../final-6-sa/)**：手写 SA5、SA6b、SA7、SA11、SA13 这五道画图题，再对得分点。
 8. 考前再看一遍本页 §2、§7、§8。
