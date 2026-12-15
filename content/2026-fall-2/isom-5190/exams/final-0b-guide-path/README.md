@@ -21,7 +21,7 @@ tags: [FinalReview, StudyPath, Static Route, RIP, EIGRP, ACL, VLAN, NAT, PAT]
 
 **每一节的固定格式**：**懂什么**（一句话）→ **为什么** → **课件**（页码）→ 🎥 **复习课怎么讲的**（录播时间点）→ **原题**（点选项作答）→ **简答练习** → **自测**。
 
-> 🎥 录播时间点来自 12 月 9 日复习课（共 3 小时 20 分）**前 64 分钟**的同学整理稿：这 64 分钟 Percy 正好按 guide 把 6 个 Module 过了一遍；之后他计划讲选择题。录播里的拓扑例子是课件图片，文字层里查不到，这里按整理稿转述。
+> 🎥 录播时间点来自 12 月 9 日复习课（共 3 小时 20 分）**前 64 分钟**的同学整理稿：这 64 分钟 Percy 正好按 guide 把 6 个 Module 过了一遍；之后他计划讲选择题。录播里的拓扑例子都能在课件里找到（Lec 1 S11–12、Lec 2 S5、Lec 4 S38、S48、Lec 5 S14、Lec 6 S5、S21–22），课件图就放在对应的方框旁边；ACL 50 先 permit .10 的例子和 Waycross 的默认路由课件上没有，是老师口头讲的。
 
 ## 本页大纲
 
@@ -101,7 +101,15 @@ exit = 退一层 · end / Ctrl-Z = 回 Router#
 
 **课件**：Lec 1 Slides 5–8（直连、路由表、三种学路方式）、9–12（static 两种写法）、13–14（default）、15–16（读 `show ip route`）、36（为什么用 static：stub 网络）。
 
-> **📌 🎥 复习课 06:18–10:49 · 三台路由器 Sterling — Hoboken — Waycross**
+![Sterling — Hoboken — Waycross：最后一项写出接口（s1、s0）](images/l1s11.jpg)
+
+*Sterling — Hoboken — Waycross：最后一项写出接口（s1、s0）（Lec 1 Slide 11）*
+
+![同一张图，最后一项写下一跳（对端接口 172.16.2.1、172.16.4.2）](images/l1s12.jpg)
+
+*同一张图，最后一项写下一跳（对端接口 172.16.2.1、172.16.4.2）（Lec 1 Slide 12）*
+
+> **📌 🎥 复习课 06:18–10:49 · Lec 1 Slides 11–12 的 Sterling — Hoboken — Waycross**
 >
 > 图上三台路由器从左到右：Sterling、Hoboken、Waycross，网段都是 /24。Percy 让大家**站在中间的 Hoboken 看**：
 >
@@ -246,7 +254,11 @@ R  172.16.3.0/24 [120/3] via 172.16.2.2, 00:00:27, Serial0/0
 
 **课件**：Lec 2 Slides 4（特点）、5–6（两条命令）、7–8（network 只认 classful、三件事）、9–10（漏写 network 的例子）、11（收到更新以后）。
 
-> **📌 🎥 复习课 10:49–14:31 · BHM 的 network 命令**
+![BHM — GAD — BOAZ 三台的 RIP 配置](images/l2s05.jpg)
+
+*BHM — GAD — BOAZ 三台的 RIP 配置（Lec 2 Slide 5）*
+
+> **📌 🎥 复习课 10:49–14:31 · Lec 2 Slide 5 的 BHM 的 network 命令**
 >
 > 11:27 先看提示符：`router rip` 在 `(config)#`，`network` 在 `(config-router)#`。
 >
@@ -1419,6 +1431,10 @@ access-list N {permit|deny} 协议 源 源通配符 [源端口] 目的 目的通
 
 **为什么**：三个例子分别练 implicit deny 当「其余全挡」用、`any` 的写法、deny + permit any 的标准组合。后两个里 permit any 把 implicit deny 抵消了。
 
+![Standard ACL Example #1：access-list 1 permit 172.16.0.0 0.0.255.255，挂 E0 out、E1 out](images/l4s38.jpg)
+
+*Standard ACL Example #1：access-list 1 permit 172.16.0.0 0.0.255.255，挂 E0 out、E1 out（Lec 4 Slide 38）*
+
 > 🎥 36:50 Percy 讲了 Example #1：只 permit 172.16.0.0/16，挂 E0 out 和 E1 out。两个内部 LAN 互访，源地址符合条件；外面 cloud 来的去 LAN 落到 implicit deny；反过来从 S0 出去的包不经过这两个 out，不受影响。老师让大家回去看三个例子。
 
 *（网页版此处可交互：可以直接改 access-list 语句、选 ACL 挂在哪个接口的 in / out、自己设包，逐行看比对过程；下面是预设的结果）*
@@ -1540,7 +1556,11 @@ access-list 1 permit any
 
 **为什么**：端口在 TCP / UDP 头里，写 `ip` 或 `icmp` 就没有端口可比。客户端访问服务器时，**目的端口 = 服务的端口**（Telnet 23、www 80），所以常见的是 `eq` 跟在目的地址后面。`deny tcp any eq telnet any` 挡的是**源**端口 23 的包（Telnet 服务器发出的回复）。
 
-> **📌 🎥 复习课 41:46 · 逐字段读一条 extended ACL**
+![Extended ACL 逐条解释：第二行就是复习课读的那条](images/l4s48.jpg)
+
+*Extended ACL 逐条解释：第二行就是复习课读的那条（Lec 4 Slide 48）*
+
+> **📌 🎥 复习课 41:46 · 逐字段读 Lec 4 Slide 48 的第二条**
 >
 > ```
 > access-list 101 deny tcp any gt 1023 host 10.1.1.1 eq 23
@@ -2070,6 +2090,10 @@ access-list 110 permit ip any any
 
 **为什么**：一根 trunk 上混着几个 VLAN 的帧，不标就分不清该查哪张表。
 
+![Frame tagging：VLAN1/2/3 的帧在 backbone 上带标签](images/l5s14.jpg)
+
+*Frame tagging：VLAN1/2/3 的帧在 backbone 上带标签（Lec 5 Slide 14）*
+
 > 🎥 50:23 Percy 的例子：VLAN 200 的帧从 access 口进来，上 trunk 时加 VLAN 标识，经过中间的 trunk 一直带着，最后从目标 access 口出去时去掉。这样每台交换机都知道该查 VLAN 200 的表。
 
 **课件**：Slides 14–17。
@@ -2172,7 +2196,11 @@ access-list 110 permit ip any any
 
 **记法**：inside / outside = **谁的**地址；local / global = **在哪边**看到。
 
-> 🎥 53:33 Percy 的例子：去程把**源** 10.1.1.1 换成 200.1.1.1，目的服务器 170.1.1.1 不动；回程服务器是源，路由器把**目的** 200.1.1.1 换回 10.1.1.1。
+![NAT：去程改源 10.1.1.1 → 200.1.1.1，回程改目的](images/l6s05.jpg)
+
+*NAT：去程改源 10.1.1.1 → 200.1.1.1，回程改目的（Lec 6 Slide 5）*
+
+> 🎥 53:33 Percy 的例子（Lec 6 Slide 5）：去程把**源** 10.1.1.1 换成 200.1.1.1，目的服务器 170.1.1.1 不动；回程服务器是源，路由器把**目的** 200.1.1.1 换回 10.1.1.1。
 
 **课件**：Slides 5、13–16。
 
@@ -2227,7 +2255,11 @@ access-list 110 permit ip any any
 
 **为什么**：回包只能靠 (公网 IP, 端口) 找回是哪台内部主机，所以每个组合同一时间只能给一个会话。一个公网 IP 有几万个端口，几百人共用绰绰有余。
 
-> **📌 🎥 复习课 56:18–59:29 · 三台电脑访问同一台服务器**
+![PAT：三台 PC 共用 200.1.1.2，第二台端口 1024 → 1025](images/l6s22.jpg)
+
+*PAT：三台 PC 共用 200.1.1.2，第二台端口 1024 → 1025（Lec 6 Slide 22（Slide 21 是同一个场景））*
+
+> **📌 🎥 复习课 56:18–59:29 · Lec 6 Slides 21–22 的三台电脑访问同一台服务器**
 >
 > | Inside local  | Inside global      | 服务器          |
 > | ------------- | ------------------ | ------------ |
