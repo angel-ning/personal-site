@@ -10,7 +10,7 @@ tags: [Final, MockExam, MCQ, Timed, AAIA, PDPO, PCPD]
 ---
 # ISOM 6200C 期末模拟卷 · 50 题计时版
 
-[全解析　](../final-review/)[课堂案例　](../final-cases/)[Mock Questions　](../final-mock/)[Case Mock · 案例卷](../final-case-mock/)
+[全解析　](../final-review/)[课堂案例　](../final-cases/)[Mock Questions　](../final-mock/)[Case Mock · 案例卷　](../final-case-mock/)[六讲题库　](../final-bank/)[期中原题重做](../final-midterm/)
 
 **配套页面**：[期末复习（逐页解析）](../final-review/) · 各讲笔记 [L1](../../lectures/week-01/) · [L2](../../lectures/week-02/) · [L3](../../lectures/week-03/) · [L4](../../lectures/week-04/) · [L5](../../lectures/week-05/) · [L6](../../lectures/week-06/) · [Kent 嘉宾演讲](../../talks/speaker-1-kent-lung/)
 

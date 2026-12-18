@@ -10,7 +10,7 @@ tags: [Final, Cases, MockExam, MCQ, PCPD]
 ---
 # ISOM 6200C · Case Mock 案例模拟卷
 
-[全解析　](../final-review/)[课堂案例　](../final-cases/)[Mock Questions　](../final-mock/)[Case Mock · 案例卷](../final-case-mock/)
+[全解析　](../final-review/)[课堂案例　](../final-cases/)[Mock Questions　](../final-mock/)[Case Mock · 案例卷　](../final-case-mock/)[六讲题库　](../final-bank/)[期中原题重做](../final-midterm/)
 
 **闭卷 · 150 分钟 · 50 道英文单选**。每组先读 R1–R3，连续作答 5 题。中途可点「回看材料」。默认选完立即显示四个选项的中文解析，并记录首次作答。想在交卷前改选，答题前取消「选完立即看答案」。重新开始会打乱选项，本卷的进度与原模拟卷分别保存在当前浏览器。
 

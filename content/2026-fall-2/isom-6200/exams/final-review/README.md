@@ -10,7 +10,7 @@ tags: [Final, ClosedBook, AI Governance, Privacy, Audit, PCPD]
 ---
 # ISOM 6200C 期末复习 · 详细解析版
 
-[全解析　](../final-review/)[课堂案例　](../final-cases/)[Mock Questions　](../final-mock/)[Case Mock · 案例卷](../final-case-mock/)
+[全解析　](../final-review/)[课堂案例　](../final-cases/)[Mock Questions　](../final-mock/)[Case Mock · 案例卷　](../final-case-mock/)[六讲题库　](../final-bank/)[期中原题重做](../final-midterm/)
 
 **先看一道期中题的思路。** 银行打算让 AI 直接给顾客回信。主管想知道，取消人工复核会有多大风险。你手上有三份材料，分别是 AI 的原稿、员工改过的地方、顾客最终收到的回复。哪份最有用？
 
