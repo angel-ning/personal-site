@@ -5,7 +5,7 @@ import { MCQ } from "./mcq";
 
 export function FinalNav({active}:{active:string}) {
   return <nav aria-label="ISOM 6200 Final" className="not-prose my-5 flex flex-wrap gap-2">
-    {Object.entries({review:"全解析", cases:"课堂案例", mock:"Mock Questions"}).map(([key,label]) =>
+    {Object.entries({review:"全解析", cases:"课堂案例", mock:"Mock Questions", "case-mock":"Case Mock · 案例卷"}).map(([key,label]) =>
       <a key={key} href={`../final-${key}/`} aria-current={active===key?"page":undefined}
         className={`lab-btn ${active===key?"lab-btn-on":""}`}>{label}</a>)}
   </nav>;

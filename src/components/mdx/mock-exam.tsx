@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import mocks from "./data/final-mock.json";
+import originalPapers from "./data/final-mock.json";
+import case6200 from "./data/isom6200-case-paper.json";
+
+const mocks = { ...originalPapers, case6200 };
 
 type Q = { part: string; case?: string; tag: string; kind: string; q: string; a: string; b: string; c: string; d: string; answer: string; why: string };
-type Saved = { answers: Record<number, string>; remaining: number; running: boolean; endAt: number | null; submitted: boolean };
+type Saved = { round?: number; answers: Record<number, string>; remaining: number; running: boolean; endAt: number | null; submitted: boolean };
 
 const KEYS = ["a", "b", "c", "d"] as const;
 const storeKey = (id: string) => `mockexam:${id}`;
@@ -58,9 +61,33 @@ const subscribe = (f: () => void) => {
 // Timed mock paper: countdown, answer sheet kept in localStorage, explanations and scores only after submitting.
 export function MockExam({ set = "isom6200", id = "isom6200-final" }: { set?: keyof typeof mocks; id?: string }) {
   const data = mocks[set] ?? mocks.isom6200;
-  const qs = data.questions as Q[];
+
   const total = data.minutes * 60;
   const st = useSyncExternalStore(subscribe, () => get(id, data.minutes), () => blank(data.minutes));
+  const round = st.round ?? 0;
+  const qs = useMemo(() => {
+    const originals = data.questions as Q[];
+    if (set !== "case6200" || !round) return originals;
+    // Each attempt keeps its record groups intact and remaps the four rationale lines.
+    let seed = 6200 + round;
+    return originals.map((item) => {
+      const order = [...KEYS];
+      for (let i = 3; i > 0; i--) {
+        seed = (1664525 * seed + 1013904223) >>> 0;
+        const j = seed % (i + 1);
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      const lines = item.why.split("\n");
+      const copy = { ...item };
+      copy.why = order.map((key, i) => {
+        copy[KEYS[i]] = item[key];
+        const letter = KEYS[i].toUpperCase();
+        if (key.toUpperCase() === item.answer) copy.answer = letter;
+        return letter + lines[KEYS.indexOf(key)].slice(1);
+      }).concat(lines.slice(4)).join("\n");
+      return copy;
+    });
+  }, [data, set, round]);
   const setSt = (f: (s: Saved) => Saved) => put(id, f(get(id, data.minutes)));
   const [now, setNow] = useState(0);
   const [onlyWrong, setOnlyWrong] = useState(false);
@@ -94,7 +121,7 @@ export function MockExam({ set = "isom6200", id = "isom6200-final" }: { set?: ke
   };
   const reset = () => {
     if (!window.confirm("清空所有作答并把时间重置为 " + data.minutes + " 分钟？")) return;
-    setSt(() => blank(data.minutes));
+    setSt(() => ({ ...blank(data.minutes), round: set === "case6200" ? round + 1 : 0 }));
     setOnlyWrong(false);
   };
   const jump = (i: number) => document.getElementById(`mock-q${i + 1}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -241,6 +268,12 @@ export function MockExam({ set = "isom6200", id = "isom6200-final" }: { set?: ke
                 ) : null}
                 {st.submitted && onlyWrong && !wrong ? null : (
                   <div id={`mock-q${i + 1}`} className="mcq">
+                    {set === "case6200" && cs && !showCase && (
+                      <details className="mb-2 text-sm text-fg-2">
+                        <summary className="cursor-pointer">{cs.title} · 回看材料</summary>
+                        {cs.records.map((line) => <p key={line} className="mt-2">{line}</p>)}
+                      </details>
+                    )}
                     <p className="mcq-q">
                       Q{i + 1}. {x.q}
                     </p>
@@ -260,7 +293,7 @@ export function MockExam({ set = "isom6200", id = "isom6200-final" }: { set?: ke
                     {st.submitted ? (
                       <div className={`mcq-why ${wrong ? "lab-flood" : "lab-forward"}`}>
                         <b>{!st.answers[i] ? `没答，答案 ${x.answer}` : wrong ? `✗ 你选了 ${st.answers[i]}，答案 ${x.answer}` : `✓ ${x.answer}`}</b>
-                        <div className="mcq-body">{x.why}</div>
+                        <div className="mcq-body whitespace-pre-line">{x.why}</div>
                       </div>
                     ) : null}
                   </div>

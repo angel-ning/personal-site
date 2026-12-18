@@ -124,7 +124,7 @@ const lec5Quiz = readJson("src/components/mdx/data/lec5-quiz.json");
 const lec6Quiz = readJson("src/components/mdx/data/lec6-quiz.json");
 const finalQuiz = readJson("src/components/mdx/data/final-quiz.json");
 const clozeData = readJson("src/components/mdx/data/isom5100-cloze.json");
-const finalMock = readJson("src/components/mdx/data/final-mock.json");
+const finalMock = { ...readJson("src/components/mdx/data/final-mock.json"), case6200: readJson("src/components/mdx/data/isom6200-case-paper.json") };
 const note = (t) => para({ type: "emphasis", children: [text(t)] });
 const relTable = (r) => table(r.cols, r.rows.map((row) => row.map(String)));
 
@@ -1922,7 +1922,7 @@ const components = {
     return out;
   },
   FinalNav() {
-    return [para(...["review", "cases", "mock"].map((key, i) => ({ type: "link", url: "../final-" + key + "/", children: [text(["全解析　", "课堂案例　", "Mock Questions"][i])] })))];
+    return [para(...["review", "cases", "mock", "case-mock"].map((key, i) => ({ type: "link", url: "../final-" + key + "/", children: [text(["全解析　", "课堂案例　", "Mock Questions　", "Case Mock · 案例卷"][i])] })))];
   },
   AaiaPractice() {
     return [note("网页版支持导入本地 AAIA-6200.json，按章节、题号或乱序练习。")];
@@ -1944,7 +1944,7 @@ const components = {
       });
     }
     out.push(para(strong("答案与解析")));
-    out.push(table(["题", "主题", "答案", "解析"], d.questions.map((x, i) => [`Q${i + 1}`, x.tag, strong(x.answer), x.why])));
+    out.push(table(["题", "主题", "答案", "解析"], d.questions.map((x, i) => [`Q${i + 1}`, x.tag, strong(x.answer), x.why.replaceAll("\n", "  ")])));
     return out;
   },
   FinalSortQuiz(_node, a) {

@@ -10,7 +10,7 @@ tags: [Final, ClosedBook, MCQ, AAIA, AI Governance, Privacy, PDPO, PCPD, Testing
 ---
 # ISOM 6200C 期末复习 · 第 1–6 讲 + 嘉宾演讲
 
-[全解析　](../final-review/)[课堂案例　](../final-cases/)[Mock Questions](../final-mock/)
+[全解析　](../final-review/)[课堂案例　](../final-cases/)[Mock Questions　](../final-mock/)[Case Mock · 案例卷](../final-case-mock/)
 
 **配套页面**：[期末模拟卷（50 题计时版）](../final-mock/) · 各讲完整笔记 [L1](../../lectures/week-01/) · [L2](../../lectures/week-02/) · [L3](../../lectures/week-03/) · [L4](../../lectures/week-04/) · [L5](../../lectures/week-05/) · [L6](../../lectures/week-06/) · [Kent 嘉宾演讲](../../talks/speaker-1-kent-lung/) · [期中复习（L1–4 详细版）](../midterm-review/) · [期中模拟题](../midterm-mock/)
 

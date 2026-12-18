@@ -10,7 +10,7 @@ tags: [Final, Cases, MCQ, Audit, PCPD]
 ---
 # ISOM 6200C · 课堂案例与单选精练
 
-[全解析　](../final-review/)[课堂案例　](../final-cases/)[Mock Questions](../final-mock/)
+[全解析　](../final-review/)[课堂案例　](../final-cases/)[Mock Questions　](../final-mock/)[Case Mock · 案例卷](../final-case-mock/)
 
 ## 0. Part B 怎么读
 
