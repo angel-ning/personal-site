@@ -3,8 +3,8 @@ title:
   en: "Final Mock Paper · 50 Questions, Timed"
   zh: "期末模拟卷 · 50 题计时版"
 summary:
-  en: "A full mock paper in the final's format: 40 short single-best-answer questions (five per lecture, 4 on Kent's guest session, 6 on the PCPD session; 11 concept and 29 applied) and 10 case questions on two lecture cases (Harbourleaf and Northstar). A 150-minute countdown, an answer sheet saved in the browser, and scores by part and topic with explanations after submitting."
-  zh: "按期末格式出的一整套模拟卷：40 道短单选（每讲 5 题，Kent 嘉宾 4 题、PCPD 嘉宾 6 题；11 道概念题、29 道应用题）+ 两个讲义案例（Harbourleaf、Northstar）各 5 题。150 分钟倒计时，答题卡存在浏览器里，交卷后按部分和主题算分并显示解析。"
+  en: "A full mock paper in the final's format: 40 short single-best-answer questions (five per lecture, 4 on Kent's guest session, 6 on the PCPD session; 11 concept and 29 applied) and 10 case questions on two lecture cases (Harbourleaf and Northstar). A 150-minute countdown, an answer sheet saved in the browser, and scores by part and topic with optional instant feedback."
+  zh: "按期末格式出的一整套模拟卷：40 道短单选（每讲 5 题，Kent 嘉宾 4 题、PCPD 嘉宾 6 题；11 道概念题、29 道应用题）+ 两个讲义案例（Harbourleaf、Northstar）各 5 题。150 分钟倒计时，答题卡存在浏览器里，选完即看解析，交卷后按部分和主题算分。"
 date: 2026-12-12
 tags: [Final, MockExam, MCQ, Timed, AAIA, PDPO, PCPD]
 ---
@@ -26,8 +26,8 @@ tags: [Final, MockExam, MCQ, Timed, AAIA, PDPO, PCPD]
 ## 怎么练
 
 1. **像真考试一样**：闭卷，不看笔记，点「开始计时」，150 分钟。可以暂停，刷新页面或关掉再打开，作答和剩余时间都会保留（只存在这台设备的浏览器里）。
-2. 上面的数字格是答题卡：蓝色 = 已答，点数字跳到那一题。时间剩 15 分钟时变色；时间到自动交卷。
-3. **交卷后**才显示对错和解析，还有按 Part A / Part B 和按讲（L1–L6、Kent、PCPD、案例）的分数，低于 70% 的主题会标出来，回到 [期末复习](../final-review/) 对应的那一节看。勾选「只看做错 / 没答的题」可以集中复盘。
+2. 上面的数字格是答题卡：即时模式下绿对红错，考试模式下蓝色为已答，点数字跳到那一题。时间剩 15 分钟时变色；时间到自动交卷。
+3. **默认每题选完立即显示答案和解析，记录首次选择**。想模拟考试，答题前取消「选完立即看答案」，即可在交卷前改选。交卷后查看分部分、分主题（L1–L6、Kent、PCPD、案例）的分数，低于 70% 的主题会标出来，回到 [期末复习](../final-review/) 对应的那一节看。勾选「只看做错 / 没答的题」可以集中复盘。
 4. 错题对照六类错误选项：**推广过度 · 找错决定人 · 事后代替事前 · 交给模型自己管 · 用不相关的证据 · 反应过度**。
 5. 想再做一遍就点「重新开始」，会清空作答并把时间重置。
 
@@ -77,7 +77,7 @@ Q1–Q30 cover Lectures 1–6 (five per lecture). Q31–Q34 are on Kent's guest 
 - A. Identifiers are replaced, but a lookup table can re-link them, so it may still be personal data
 - B. It meets the anonymisation standard once names and ID numbers are removed from every record
 - C. It is the same as masking, because both techniques hide the original values from the people viewing them
-- D. It can be shared with suppliers without further approval
+- D. It can be shared with a supplier without checking the purpose of the proposed transfer
 
 **Q7. A supplier forecasting library visitor numbers asks for borrowers’ names and birth dates. A local test shows daily visit counts already meet the forecast target. What should happen first?**
 
@@ -119,7 +119,7 @@ Q1–Q30 cover Lectures 1–6 (five per lecture). Q31–Q34 are on Kent's guest 
 - A. Retrain the model on a larger set of past policies so it learns the pattern of changes
 - B. Use the current approved policy at run time or update the source, and retire old copies
 - C. Add a disclaimer to every answer asking users to check the policy date themselves
-- D. Ask users to report any answers that look out of date
+- D. Ask users to flag outdated answers so staff can review the source at month end
 
 **Q13. Most cat photos in a training set came from Camera X. The model performs poorly on cat photos from other cameras. What is the likely cause and next step?**
 
@@ -140,7 +140,7 @@ Q1–Q30 cover Lectures 1–6 (five per lecture). Q31–Q34 are on Kent's guest 
 - A. The service behaves exactly as it did in testing, in every scenario
 - B. The running files match the approved ones; behaviour still needs testing
 - C. No further change approval is needed for the next update to the service
-- D. The model’s accuracy is the same as at release
+- D. The model still achieves its original accuracy on current requests
 
 **Q16. What does integration testing check?**
 
@@ -189,7 +189,7 @@ Q1–Q30 cover Lectures 1–6 (five per lecture). Q31–Q34 are on Kent's guest 
 - A. Add the app to the inventory and audit scope, and assess its data handling
 - B. Leave it out, because unapproved tools fall outside the agreed audit scope
 - C. Rely on the interviews, because staff know best which tools they actually use
-- D. Recommend blocking all internet access for the team
+- D. Exclude the app from testing and block internet access for the team
 
 **Q23. The same prompt gives different eligibility explanations when it is rerun. How should the auditor test it?**
 
@@ -287,7 +287,7 @@ Q1–Q30 cover Lectures 1–6 (five per lecture). Q31–Q34 are on Kent's guest 
 - A. DPP 3 Use
 - B. DPP 1 Collection
 - C. DPP 5 Openness
-- D. DPP 6 Access and correction
+- D. DPP 6 Access rights
 
 **Q37. A customer asks a Hong Kong company to correct an AI-generated error in their profile. Within how many days must the data user comply with the request?**
 
@@ -470,10 +470,10 @@ Two cases from the lecture slides, five questions each. Read the records before 
 
 **AAIA 1 · A routing assistant must send every dispute to staff before advice. Which KPI most directly measures this objective?**
 
-- A. Total answers drafted
-- B. Average model latency
-- C. Share of independently identified disputes routed before advice
-- D. Share of users returning
+- A. Share of disputes closed within a day
+- B. Share of replies matching the policy
+- C. Share of true disputes routed before advice
+- D. Share of staff referrals involving disputes
 
 > **答案：C**
 >
@@ -481,10 +481,10 @@ Two cases from the lecture slides, five questions each. Read the records before 
 
 **AAIA 3 · A support team wants to train on past customer tickets. Which check comes before transferring the file?**
 
-- A. Whether the new use is permitted and which fields are necessary
-- B. Whether a larger model fits the budget
-- C. Whether the supplier can process all fields
-- D. Whether summaries are fluent
+- A. Check permission and required fields
+- B. Check the cost of model expansion
+- C. Check the supplier’s upload limits
+- D. Check fluency on historic tickets
 
 > **答案：A**
 >
@@ -493,9 +493,9 @@ Two cases from the lecture slides, five questions each. Read the records before 
 **AAIA 9 · A hospital removes names, but rare diagnoses plus dates identify patients. Which residual risk remains?**
 
 - A. Overfitting
-- B. Delayed inference
+- B. Inference delay
 - C. Missing labels
-- D. Re-identification through linked attributes
+- D. Re-identification
 
 > **答案：D**
 >
@@ -505,9 +505,9 @@ Two cases from the lecture slides, five questions each. Read the records before 
 
 **AAIA 380 · Historical requests carry verified decisions. A model learns to predict these decisions. Which method is used?**
 
-- A. Clustering
+- A. Cluster analysis
 - B. Supervised learning
-- C. Reward-only learning
+- C. Reward-based learning
 - D. Random sampling
 
 > **答案：B**
@@ -516,10 +516,10 @@ Two cases from the lecture slides, five questions each. Read the records before 
 
 **AAIA 398 · Which record BEST shows the approved change is actually running?**
 
-- A. A planned retraining date
-- B. A signed design diagram
-- C. A runtime version and configuration matched to the approved release
-- D. A screenshot of a test score
+- A. A retraining schedule signed by the supplier
+- B. A design record naming the approved model
+- C. A live configuration matched to the release
+- D. A test score from the approved build
 
 > **答案：C**
 >
@@ -527,10 +527,10 @@ Two cases from the lecture slides, five questions each. Read the records before 
 
 **AAIA 300 · Performance drops after retraining. What should audit do before attributing a cause?**
 
-- A. Declare deliberate data manipulation
-- B. Compare data lineage, labels and versions using the same independent tests
-- C. Accept the training score
-- D. Change the acceptance rule
+- A. Attribute the drop to deliberate changes
+- B. Retest versions and check label history
+- C. Use the latest training score as a baseline
+- D. Revise the acceptance rule for new data
 
 > **答案：B**
 >
@@ -538,10 +538,10 @@ Two cases from the lecture slides, five questions each. Read the records before 
 
 **AAIA 246 · A retrieved document tells an assistant to ignore policy. Which safeguard limits unauthorized action even if the model follows it?**
 
-- A. Independent authorization at the business service
-- B. A longer summary
-- C. A higher confidence threshold
-- D. Extra training examples alone
+- A. Service-side permission checks
+- B. More detailed document summaries
+- C. Higher model confidence cutoffs
+- D. More examples in training data
 
 > **答案：A**
 >
@@ -549,10 +549,10 @@ Two cases from the lecture slides, five questions each. Read the records before 
 
 **AAIA 506 · Which source BEST reconstructs tuning decisions?**
 
-- A. Production uptime
-- B. A policy approval
-- C. A supplier invoice
-- D. Versioned experiment logs linking settings and validation results
+- A. Production performance logs
+- B. Release approval records
+- C. Supplier billing records
+- D. Tuning and validation logs
 
 > **答案：D**
 >
@@ -562,10 +562,10 @@ Two cases from the lecture slides, five questions each. Read the records before 
 
 **AAIA 556 · The inventory omits translation. Which artifact should anchor an end-to-end scoping discussion?**
 
-- A. A list of model weights
-- B. A service map verified against actual data flows
-- C. The last incident count
-- D. One agent interview
+- A. The model parameter register
+- B. A verified service flow map
+- C. The latest incident summary
+- D. A service owner’s interview
 
 > **答案：B**
 >
@@ -573,10 +573,10 @@ Two cases from the lecture slides, five questions each. Read the records before 
 
 **AAIA 470 · An evidence tool halves collection time. Which additional result BEST supports reliance?**
 
-- A. More people installed it
-- B. More reports were generated
-- C. Matched IDs and values reconcile to authorized sources with fewer errors
-- D. The vendor demonstrates the tool
+- A. More teams adopt the audit tool
+- B. More reports are issued per day
+- C. Fewer errors against source records
+- D. The vendor repeats the collection
 
 > **答案：C**
 >
@@ -584,10 +584,10 @@ Two cases from the lecture slides, five questions each. Read the records before 
 
 **AAIA 526 · A sentiment model flags technical jargon as negative. Which test is MOST informative?**
 
-- A. Compare with independently labelled examples from the same domain
-- B. Increase the number of generic reviews
-- C. Count generated summaries
-- D. Check runtime cost
+- A. Test on expert-labelled technical comments
+- B. Add reviews from a general feedback site
+- C. Count negative summaries by department
+- D. Compare processing costs across models
 
 > **答案：A**
 >
@@ -595,10 +595,10 @@ Two cases from the lecture slides, five questions each. Read the records before 
 
 **AAIA 550 · An audit agent flags several small purchases. What BEST supports a finding of split procurement?**
 
-- A. The flag count
-- B. A more confident summary
-- C. The supplier name alone
-- D. Linked orders, timing and approvals tested against the purchasing rule
+- A. Flag counts by purchasing department
+- B. A second summary by the same agent
+- C. A list of payments to one supplier
+- D. Linked orders checked against approval rules
 
 > **答案：D**
 >

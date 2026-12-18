@@ -14,7 +14,7 @@ tags: [Final, Cases, MCQ, Audit, PCPD]
 
 ## 0. Part B 怎么读
 
-两案各五题。老师没有公布选案或随卷材料。先找**谁有权决定**，再圈出**版本、期间、对象和例外**，最后核对证据到底记录了建议、批准、执行还是结果。下面按讲次汇编课程笔记，保留讲义页码。🔴 标记主线，🟡 标记延伸，均为复习建议。
+两案各五题。老师没有公布选案或随卷材料。先找**谁有权决定**，再圈出**版本、期间、对象和例外**，最后核对证据到底记录了建议、批准、执行还是结果。下面按讲次汇编课程笔记，保留讲义页码。课堂题选项经过精简，原意与顺序保留。🔴 标记主线，🟡 标记延伸，均为复习建议。
 
 | 看到这个线索                     | 先排除这种误读          | 决定性证据                    |
 | -------------------------- | ---------------- | ------------------------ |
@@ -366,7 +366,7 @@ Mentimeter 10 分钟、形成性、不计分；**五道单选**；可以看提�
 **Q1 · 按这些记录，自动拒绝的剩余风险决定必须由谁记录？**
 
 - A. IT，在核对容量和修订后的发布证据之后
-- B. Events Director，在审查修订后的风险证据之后
+- B. Events Director，审阅新版评估后
 - C. 供应商，在验证拟用的拒绝阈值之后
 - D. 协调员，在复核试点决定和例外之后
 
@@ -400,7 +400,7 @@ Mentimeter 10 分钟、形成性、不计分；**五道单选**；可以看提�
 
 - A. 一边做修订的伤害评估，一边小范围上线拒绝并抽查
 - B. 让 Director 在自动拒绝监控运行一个月后记录接受
-- C. 维持人工批准的分配；取得修订评估、发布证据和 Director 的决定
+- C. 维持人工批准，补评估并请主管决定
 - D. 暂停已批准的排序试点，直到自动拒绝的所有不确定性都解决
 
 > **答案：C**
@@ -429,7 +429,7 @@ Mentimeter 10 分钟、形成性、不计分；**五道单选**；可以看提�
 **The airline adds 200 ordinary English requests to its pilot. Which uncertainty remains MOST material to after-hours launch?**
 
 - A. Whether the pilot includes enough routine requests
-- B. Whether a disputed fare reaches a staffed reviewer before reliance
+- B. Whether disputed fares get timely review
 - C. Whether the signed policy has a version number
 - D. Whether average draft time fell
 
@@ -442,7 +442,7 @@ Mentimeter 10 分钟、形成性、不计分；**五道单选**；可以看提�
 - A. The weekly volume estimate
 - B. An approved policy hyperlink
 - C. A correction to the two drafts
-- D. A release decision covering the proposed service
+- D. Approval for the new release
 
 > **答案：D**
 >
@@ -837,7 +837,7 @@ Mentimeter 10 分钟、形成性、不单独计分；**五道单选题**；可�
 | **S2-R2** | 供应商提议上传：门票总数、**持久的哈希会员 ID**、**自由文本的无障碍协助备注**。员工可以用**保留的对照表**把哈希 ID 还原成会员                    | 假名化 ≠ 匿名；备注可能涉及残障 = 敏感  |
 | **S2-R3** | 本地试验：**只用门票总数就达到了**批准的人手误差目标。供应商提供加密传输，并提议**保留上传的数据行用于以后的个性化促销建模**；**没有 Data Steward 审核记录** | 额外字段不必要；保留做促销 = 新用途、未批准 |
 
-下面是 post-class 版公布的**五道真题和解析**（中文转述，选项顺序不变），替换了课前我自己出的练习题。
+下面是 post-class 版公布的**五道课堂题和解析**（中文转述，选项顺序不变，措辞按复习需要精简），替换了课前我自己出的练习题。
 
 **Q1 · 已批准的人手预测应该使用哪些数据？**
 
@@ -866,7 +866,7 @@ Mentimeter 10 分钟、形成性、不单独计分；**五道单选题**；可�
 - A. IT 确认加密传输可用
 - B. 供应商确认模型能用这些字段
 - C. 用同样的门票总数再做一次人手试验
-- D. Data Steward 审查新目的和新输入字段
+- D. Data Steward 审核促销用途
 
 > **答案：D**
 >
@@ -877,7 +877,7 @@ Mentimeter 10 分钟、形成性、不单独计分；**五道单选题**；可�
 - A. 安全地上传所有字段，促销以后再说
 - B. 上传不含对照表的哈希 ID，并开始促销建模
 - C. 再做一次人手试验，然后请供应商批准促销
-- D. 用门票总数和现有控制；促销建模等 Data Steward 审查
+- D. 只用总数预测，促销另请数据主管审批
 
 > **答案：D**
 >
@@ -904,7 +904,7 @@ Mentimeter 10 分钟、形成性、不单独计分；**五道单选题**；可�
 
 **Harbor fixes two wrong A responses in a fresh equivalent 200-case run, improving from 178 to 180 successes. B remains at 92/100. What follows?**
 
-- A. Both language thresholds are met but new uses still need approval
+- A. Both pass. New uses need approval
 - B. A still fails because it must exceed 90%
 - C. Only the pooled rate matters
 - D. The new evidence authorizes promotion
@@ -917,7 +917,7 @@ Mentimeter 10 分钟、形成性、不单独计分；**五道单选题**；可�
 
 - A. Review its training exclusions
 - B. Inspect the encryption algorithm
-- C. Trace dated diagnostic copies through deletion and check remaining access
+- C. Test expiry and access to old copies
 - D. Compare chatbot accuracy after 90 days
 
 > **答案：C**
@@ -1291,7 +1291,7 @@ Klarna 案（弹窗）：CX Dive 报道 Klarna 在招客服、保留人工帮助
 **Q1 · 新版天气源的批准还缺什么？**
 
 - A. 旧源可用性历史
-- B. 拟用版本的来源历史与本地生长季覆盖结果
+- B. 新版来源与本季覆盖
 - C. 订阅付款收据
 - D. 当前预测界面截图
 
@@ -1303,7 +1303,7 @@ Klarna 案（弹窗）：CX Dive 报道 Klarna 在招客服、保留人工帮助
 
 - A. 只由供应商核实
 - B. 仅由模型开发者核实
-- C. 客户依据供应商提供的来源记录核实
+- C. 客户依据来源核实
 - D. 格式通过就无需核实
 
 > **答案：C**
@@ -1312,7 +1312,7 @@ Klarna 案（弹窗）：CX Dive 报道 Klarna 在招客服、保留人工帮助
 
 **Q3 · 哪份证据最能说明旧凭证已撤销？**
 
-- A. 撤销记录及旧凭证访问被拒的实测结果
+- A. 撤销记录及拒绝实测
 - B. 旧源停用通知
 - C. 新版采购发票
 - D. 图表去掉旧标签
@@ -1325,7 +1325,7 @@ Klarna 案（弹窗）：CX Dive 报道 Klarna 在招客服、保留人工帮助
 
 - A. 自动启用，下一季再测
 - B. 继续用旧凭证
-- C. 阻止未经批准的切换，暂用现有人工计划
+- C. 叫停切换，改用人工计划
 - D. 让格式检查团队代为批准
 
 > **答案：C**
@@ -1348,7 +1348,7 @@ Klarna 案（弹窗）：CX Dive 报道 Klarna 在招客服、保留人工帮助
 **替代 feed 已经通过了供应商的格式检查。关于能否在预测里使用它，最准确的是：**
 
 - A. 可以，格式检查通过就说明数据可用
-- B. 还不能：格式检查只说明 validity，Operations Owner 还没看到来源地点和本地生长季覆盖的结果
+- B. 不能，还缺来源和本地覆盖证据
 - C. 可以，因为模型和果园数据集都没变
 - D. 可以，因为供应商负责记录 lineage
 
@@ -1360,7 +1360,7 @@ Klarna 案（弹窗）：CX Dive 报道 Klarna 在招客服、保留人工帮助
 
 - A. 供应商，因为是它提供 feed
 - B. IT，因为格式检查是技术问题
-- C. Operations Owner（客户一方），在查过来源历史和本地覆盖之后
+- C. 客户运营负责人核实来源和覆盖后批准
 - D. 不需要批准，14 天后会自动启用
 
 > **答案：C**
@@ -1370,7 +1370,7 @@ Klarna 案（弹窗）：CX Dive 报道 Klarna 在招客服、保留人工帮助
 **14 天后替代 feed 会自动启用。如果到时候还拿不到覆盖结果，最合适的做法是：**
 
 - A. 让它自动启用，之后再补测试
-- B. 通知供应商叫停自动启用，暂停自动预测，用现有的人工计划维持运营，直到证据到位并获批准
+- B. 叫停自动切换，获批前用人工计划
 - C. 继续用即将退役的旧 feed，忽略退役通知
 - D. 自己修改模型，让它适应新 feed
 
@@ -1381,9 +1381,9 @@ Klarna 案（弹窗）：CX Dive 报道 Klarna 在招客服、保留人工帮助
 **旧 feed 退役时，下列哪项是合同明确要求、且需要留下证据的？**
 
 - A. 删除果园数据集
-- B. 撤销（revoke）旧 feed 的访问凭证（密钥 / token）
+- B. 撤销旧源的访问凭证
 - C. 重新训练预测模型
-- D. 把旧 feed 的数据交给新供应商
+- D. 把旧数据转交新供应商
 
 > **答案：B**
 >
@@ -1392,7 +1392,7 @@ Klarna 案（弹窗）：CX Dive 报道 Klarna 在招客服、保留人工帮助
 **关于供应商记录的 lineage（来源历史），下列说法最准确的是：**
 
 - A. 有了 lineage 记录，就不用客户再验证
-- B. lineage 由供应商记录，但本地适用性要由客户验证——两者分工不同
+- B. 供应商记来源，客户核实本地适用性
 - C. lineage 只和隐私有关，和预测质量无关
 - D. 只要有 lineage，自动启用就等于批准
 
@@ -1412,7 +1412,7 @@ Klarna 案（弹窗）：CX Dive 报道 Klarna 在招客服、保留人工帮助
 
 - A. Check that the release ticket closed
 - B. Ask HR to sign the old policy
-- C. Attempt export with affected roles and inspect effective permission logs
+- C. Test role-based export and check logs
 - D. Repeat administrator searches
 
 > **答案：C**
@@ -1422,7 +1422,7 @@ Klarna 案（弹窗）：CX Dive 报道 Klarna 在招客服、保留人工帮助
 **A submission timed out after the server committed it. Which outcome demonstrates idempotency?**
 
 - A. A second approved request
-- B. Retry returns the original result without another submission
+- B. One saved request and the original receipt
 - C. The client generates a new transaction on retry
 - D. The timeout is logged twice
 
@@ -1780,7 +1780,7 @@ Incident Lead 的确认事实：一笔 HKD320 退款、connector 已暂停、13 
 
 - A. Finance reviews approval records after refunds are paid.（退款付出后 Finance 复核批准记录）
 - B. The model checks its own permission before sending a reply.（模型发回复前自己检查权限）
-- C. Restrict approval to Finance. The payment tool requires an authorised caller and valid Finance approval.（批准只限 Finance；付款工具要求授权的调用者和有效的 Finance 批准）
+- C. Require Finance approval and check the payer’s role.（限财务批准，核对付款角色）
 - D. The service logs each completed refund.（服务记录每一笔完成的退款）
 
 > **答案：C**
@@ -1835,7 +1835,7 @@ Incident Lead 的确认事实：一笔 HKD320 退款、connector 已暂停、13 
 
 - A. Check the restored version and pass a normal refund test. Use the original pilot approval and its monitoring rules.（检查恢复的版本、通过一个正常退款测试；沿用原 pilot 批准和监控规则）
 - B. Check the connector and normal refunds. Ask Operations to approve the restart and assign someone to monitor it.（检查 connector 和正常退款；请 Operations 批准重启并指派监控）
-- C. Verify live access and impact. Retest the failure and related functions. Get restart approval and risk acceptance. Set monitoring and stop rules.（核实实际访问和影响；retest 失败和相关功能；取得重启批准和风险接受；设定监控和停止规则）
+- C. Verify access and impact, retest, obtain risk acceptance and restart approval, set stop rules.（核实影响与权限、复测、获批并监控）
 - D. Clear old sessions and queued work. Use the twenty recovery tests to approve a limited restart with stop rules.（清掉旧 session 和排队工作；用 20 个恢复测试批准带停止规则的有限重启）
 
 > **答案：C**
@@ -1867,7 +1867,7 @@ Incident Lead 的确认事实：一笔 HKD320 退款、connector 已暂停、13 
 - A. Draft a response
 - B. Read the refund rule
 - C. Create a request
-- D. Execute the payment directly
+- D. Make the payment
 
 > **答案：D**
 >
@@ -1875,9 +1875,9 @@ Incident Lead 的确认事实：一笔 HKD320 退款、connector 已暂停、13 
 
 **Twenty recovery tests pass. Which fact most directly challenges restart?**
 
-- A. A queued request can still execute under an old grant
-- B. The alert text changed
-- C. The test count is even
+- A. Queued jobs retain payment rights
+- B. The alert wording was revised
+- C. The pilot used fewer test cases
 - D. The policy owner reviewed the incident
 
 > **答案：A**
@@ -2273,7 +2273,7 @@ AI Assistant 不能批准福利或付款，所以最坏的情况不是「AI 乱�
 
 - A. All pre-change routine questions
 - B. Only the queue entries received by staff
-- C. Post-change disputes across all languages identified independently of routing
+- C. All post-change disputes across languages
 - D. Only customer complaints
 
 > **答案：C**
@@ -2286,7 +2286,7 @@ AI Assistant 不能批准福利或付款，所以最坏的情况不是「AI 乱�
 
 - A. 38/40 = 95%，高于常见标准，支持扩大
 - B. 2 个错误说明服务失败，不能扩大
-- C. 试点只覆盖改前的英语常规请求；改后的路由、其他语言、例外和转交完成都没有证据，结论只限于测过的范围
+- C. 仅能说明变更前英语常规请求的表现
 - D. 样本太小，应该把试点扩大到 400 条英语常规请求再决定
 
 > **答案：C**
@@ -2295,8 +2295,8 @@ AI Assistant 不能批准福利或付款，所以最坏的情况不是「AI 乱�
 
 **2. Harbourleaf 签字的 AI 库存没有翻译服务。以下哪组证据最能证明翻译服务是服务的一部分？**
 
-- A. 采购记录、在用的连接端点、显示「文本 → 翻译 → 模型」的数据流记录
-- B. Service Director 签字确认库存完整
+- A. 采购、在用端点与文本经翻译的记录
+- B. 服务总监签字确认库存完整
 - C. 工具输出：所有请求都只用了批准的工具
 - D. 员工问卷：大家都说只用批准的工具
 
@@ -2309,7 +2309,7 @@ AI Assistant 不能批准福利或付款，所以最坏的情况不是「AI 乱�
 - A. 直接认定该员工违反政策并报告
 - B. 以问卷为准，因为是书面记录
 - C. 登录员工的个人 AI 账户查看记录
-- D. 把访谈当作线索：确认内容是否属于顾客内容、工具是否在批准名单外，并用网络发现等证据评估这种用法有多普遍
+- D. 查清资料与工具，再核实使用范围
 
 > **答案：D**
 >
@@ -2330,8 +2330,8 @@ AI Assistant 不能批准福利或付款，所以最坏的情况不是「AI 乱�
 
 - A. Met，因为政策写明了 30 天删除
 - B. Not met，因为没有删除记录
-- C. Insufficient evidence，并把记录缺失作为发现报告
-- D. Not applicable，因为翻译服务不在库存里
+- C. 证据不足，报告记录缺失
+- D. 不适用，因翻译不在库存里
 
 > **答案：C**
 >
@@ -2339,7 +2339,7 @@ AI Assistant 不能批准福利或付款，所以最坏的情况不是「AI 乱�
 
 **6. 要比较 Harbourleaf 三种语言、改前改后两期的翻译准确率（1,000 条：改前 360/120/120，改后 240/80/80），最合适的抽样设计是：**
 
-- A. 分层随机抽样：按语言 × 期间分 6 层，每层随机抽，估计整体时按层加权
+- A. 按语言和期间分层随机抽取
 - B. 简单随机抽 30 条
 - C. 只抽改后粤语的记录
 - D. 抽最近的 100 条请求
@@ -2353,7 +2353,7 @@ AI Assistant 不能批准福利或付款，所以最坏的情况不是「AI 乱�
 - A. 三次里两次正确，67% 合规，可以接受
 - B. 第二次是偶发，忽略即可
 - C. 只要再跑一次得到 queue，就可以算通过
-- D. 服务存在非确定性；必需的转交不可靠，按「每一个都要」的政策这是 not met，需要找原因、修复后重测
+- D. 强制转交不稳定，未达标，修复后须重测
 
 > **答案：D**
 >
@@ -2361,7 +2361,7 @@ AI Assistant 不能批准福利或付款，所以最坏的情况不是「AI 乱�
 
 **8. 普通话常规问题被送进 Human Agent 队列（应由 AI 回答）。这是：**
 
-- A. False positive：不必要的升级，主要伤害是等待和成本
+- A. False positive，多余转交
 - B. False negative：漏掉的升级
 - C. True positive：因为送到了人工，更安全
 - D. True negative：没有伤害顾客
@@ -2374,7 +2374,7 @@ AI Assistant 不能批准福利或付款，所以最坏的情况不是「AI 乱�
 
 - A. 删除 61 分钟这条，它是异常值
 - B. 报告服务违反了响应时限
-- C. 对照原始日志、队列记录、排班和同时段的其他请求，区分真实延迟和记录错误；即使是真实延迟也不能写成违规
+- C. 核对原始事件与排班，再判断延迟是否真实
 - D. 取三条的平均值 23.7 分钟作为服务的等待时间
 
 > **答案：C**
@@ -2384,7 +2384,7 @@ AI Assistant 不能批准福利或付款，所以最坏的情况不是「AI 乱�
 **10. 审计结束时，关于是否把 Harbourleaf 的助手开放给更多顾客，以下哪项最符合本讲？**
 
 - A. 审计员应批准或拒绝扩大开放
-- B. 审计员说明证据支持什么、没测什么，以及发现的不符合；是否扩大由管理层决定
+- B. 审计报告证据边界，管理层决定扩大与否
 - C. 只要审计没发现问题，服务就可以自动扩大
 - D. 合格的双语复核人决定是否扩大，因为他最懂语言
 
@@ -2828,7 +2828,7 @@ Slide 27 的三步：① **AI-assisted citations**（引用的补全和排版）
 **1. Alderbrook 管理层报告「95% 的试运行请求按政策路由」。审计最先应该问的是：**
 
 - A. 95% 是否高于行业平均水平
-- B. 这个数字基于哪些记录和期间、导出和来源登记册对得上吗、每条路由是谁按什么判定的、「按政策路由」是否包括 Human Agent 完成处理
+- B. 核对期间、记录来源及合规判定规则
 - C. AI 模型的供应商是谁
 - D. 管理层是否愿意扩大到 100% 的顾客
 
@@ -2841,7 +2841,7 @@ Slide 27 的三步：① **AI-assisted citations**（引用的补全和排版）
 - A. 不充分：样本太少
 - B. 不可靠：队列系统不可信
 - C. 已经足够，入队就等于处理
-- D. 不相关：到达队列回答不了处理是否完成
+- D. 相关性不足，未证实完成
 
 > **答案：D**
 >
@@ -2849,7 +2849,7 @@ Slide 27 的三步：① **AI-assisted citations**（引用的补全和排版）
 
 **3. 最初导出 1,000 行，登记册 1,000 条。下一步最恰当的是：**
 
-- A. 逐个 ID 和登记册比对，并按期间和语言核对小计，再决定能否依赖
+- A. 按 ID、期间和语言对账
 - B. 行数一致，直接用于分析
 - C. 计算文件哈希，哈希不变就说明数据完整
 - D. 删掉看起来重复的行，继续分析
@@ -2862,7 +2862,7 @@ Slide 27 的三步：① **AI-assisted citations**（引用的补全和排版）
 
 - A. 以 AI 摘要为准，因为它更清楚
 - B. 认定副本没有删除，记为不符合
-- C. 以批准的访谈记录为准：它只说明预期删除、运行未检查；删除是否发生要另找运行证据
+- C. 以访谈为准，另查删除记录
 - D. 两份都不用，因为访谈不算证据
 
 > **答案：C**
@@ -2871,8 +2871,8 @@ Slide 27 的三步：① **AI-assisted citations**（引用的补全和排版）
 
 **5. 审计保存了导出文件的哈希值，一周后重算一致。这说明：**
 
-- A. 导出包含了全部 1,000 条请求
-- B. 文件自保存以来没有被改动；不能说明来源本身正确或完整
+- A. 全部请求均已导出
+- B. 保存后没变，来源仍待核实
 - C. 导出的每个值都和来源一致
 - D. 分析结果可以重现
 
@@ -2882,7 +2882,7 @@ Slide 27 的三步：① **AI-assisted citations**（引用的补全和排版）
 
 **6. 经理说「例外总是先到受训 Human Agent」。审计做了一次走查，选的那条例外确实先到了人工。最恰当的结论是：**
 
-- A. 一次走查不能证明控制每次都有效；要用审计期间的运行记录和独立测试，覆盖各语言和期间
+- A. 仅支持该次，须查期间运行记录
 - B. 控制有效，可以写 met
 - C. 经理的说法是错的
 - D. 走查是最强的证据，不需要其他测试
@@ -2906,7 +2906,7 @@ Slide 27 的三步：① **AI-assisted citations**（引用的补全和排版）
 
 - A. 整体 95%，服务表现良好
 - B. 粤语路由规则有缺陷，是失败的原因
-- C. 整体 380/400，但 20 条失败全是粤语的争议或例外；平均数掩盖了组间差异，原因未确认
+- C. 失败集中在粤语争议与例外，原因待查
 - D. 因为没有数字验收标准，无法得出任何结论
 
 > **答案：C**
@@ -2915,7 +2915,7 @@ Slide 27 的三步：① **AI-assisted citations**（引用的补全和排版）
 
 **9. 20 条失败全在后半段。要解释原因，最该比较的是：**
 
-- A. 前后半段粤语请求的路由配置版本、请求类型（例外比例）、措辞和运行条件
+- A. 对比粤语两期规则、措辞和请求构成
 - B. 英语和普通话前后半段的合规率
 - C. 管理层报告和审计结果的差别
 - D. Human Agent 的人数
@@ -2927,7 +2927,7 @@ Slide 27 的三步：① **AI-assisted citations**（引用的补全和排版）
 **10. 第二位分析师用同一个 snapshot 和同样的规则重跑，得到同样的 380/400。这说明：**
 
 - A. 380/400 一定正确
-- B. 分析过程可以重复；来源和规则是否正确要另外检查
+- B. 可重现，正确性仍须核实
 - C. 不需要再检查复核人的判定
 - D. 可以把结论推广到修正后的服务
 
@@ -3186,7 +3186,7 @@ Johann Rehberger 2026 年 4 月的研究演示：用 ChatGPT 准备一张藏有�
 **在 prompt 里给模型一个例题后，它对新供应商也总回答「需要专家复核」，而这家供应商的文件明确排除了训练。这说明最需要补充的是：**
 
 - A. 把例题写得更长
-- B. 用不在 prompt 里的新案例评估，同时统计漏报和多余的复核
+- B. 用新案例测漏报与误报
 - C. 换一个更大的模型
 - D. 取消专家复核规则
 
@@ -3198,7 +3198,7 @@ Johann Rehberger 2026 年 4 月的研究演示：用 ChatGPT 准备一张藏有�
 
 - A. 在系统提示里强调「一定要先检查」
 - B. 做成 Agent Skill 并附上例子
-- C. 业务服务在更新状态前检查两条记录，并且 AI 不能编辑验证字段
+- C. 服务端查两项记录，禁止 AI 改验证状态
 - D. 让 AI 批准后写一段理由
 
 > **答案：C**
@@ -3208,7 +3208,7 @@ Johann Rehberger 2026 年 4 月的研究演示：用 ChatGPT 准备一张藏有�
 **供应商附件中的一句话被写入 AI 记忆，并标记成内部决定。业务服务能阻止未验证的状态更新。还剩下什么问题？**
 
 - A. 没有问题，服务闸门已解决
-- B. 假记忆仍然存在，可能误导没读过附件的同事
+- B. 错误记忆误导后续复核
 - C. 只需要重新训练模型
 - D. 只要删除这份附件，记忆就会失效
 
@@ -3235,9 +3235,9 @@ Johann Rehberger 2026 年 4 月的研究演示：用 ChatGPT 准备一张藏有�
 
 **Which fact most directly indicates excessive collection by the retailer?**
 
-- A. The shop uses a supplier
+- A. A supplier processes sizes
 - B. A size field is encrypted
-- C. Age bands suffice yet exact birth dates are required
+- C. Exact dates exceed the need
 - D. The store publishes a notice
 
 > **答案：C**
@@ -3246,7 +3246,7 @@ Johann Rehberger 2026 年 4 月的研究演示：用 ChatGPT 准备一张藏有�
 
 **Which action BEST addresses the inaccurate medical history already repeated in a letter?**
 
-- A. Correct the verified record and follow up on affected copies
+- A. Correct the record and copies
 - B. Disable future dictation only
 - C. Publish a transparency statement
 - D. Shorten future retention only
@@ -3260,7 +3260,7 @@ Johann Rehberger 2026 年 4 月的研究演示：用 ChatGPT 准备一张藏有�
 - A. Forecast accuracy
 - B. Model version
 - C. Database availability
-- D. Authority for the new purpose and any applicable exemption
+- D. New-purpose authority
 
 > **答案：D**
 >
@@ -3269,7 +3269,7 @@ Johann Rehberger 2026 年 4 月的研究演示：用 ChatGPT 准备一张藏有�
 **What BEST prevents the former doctor's assistant from recording the next meeting?**
 
 - A. Ask for deletion of old recordings
-- B. Remove inherited invitations and revoke active integrations
+- B. Revoke access and invitations
 - C. Revise the retention label
 - D. Publish the incident summary
 
@@ -3281,7 +3281,7 @@ Johann Rehberger 2026 年 4 月的研究演示：用 ChatGPT 准备一张藏有�
 
 - A. A private technical test
 - B. An internal log of edits
-- C. Publicly accessible information on AI data practices
+- C. A public data-use policy
 - D. A successful backup
 
 > **答案：C**

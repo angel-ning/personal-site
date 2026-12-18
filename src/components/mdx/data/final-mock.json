@@ -105,7 +105,7 @@
     "a": "Identifiers are replaced, but a lookup table can re-link them, so it may still be personal data",
     "b": "It meets the anonymisation standard once names and ID numbers are removed from every record",
     "c": "It is the same as masking, because both techniques hide the original values from the people viewing them",
-    "d": "It can be shared with suppliers without further approval",
+    "d": "It can be shared with a supplier without checking the purpose of the proposed transfer",
     "answer": "A",
     "why": "假名化用代码替换标识，持有对照表就能连回人（复习页 7、11）。匿名化要达到「无法合理识别」的标准。"
    },
@@ -177,7 +177,7 @@
     "a": "Retrain the model on a larger set of past policies so it learns the pattern of changes",
     "b": "Use the current approved policy at run time or update the source, and retire old copies",
     "c": "Add a disclaimer to every answer asking users to check the policy date themselves",
-    "d": "Ask users to report any answers that look out of date",
+    "d": "Ask users to flag outdated answers so staff can review the source at month end",
     "answer": "B",
     "why": "这是 data lag（数据滞后）：更新来源或用 RAG 检索当前资料，并退役旧副本（复习页 12、17）。C、D 把问题推给用户。"
    },
@@ -213,7 +213,7 @@
     "a": "The service behaves exactly as it did in testing, in every scenario",
     "b": "The running files match the approved ones; behaviour still needs testing",
     "c": "No further change approval is needed for the next update to the service",
-    "d": "The model’s accuracy is the same as at release",
+    "d": "The model still achieves its original accuracy on current requests",
     "answer": "B",
     "why": "哈希一致帮助确认文件相同，但还要测服务的行为（复习页 16）。"
    },
@@ -297,7 +297,7 @@
     "a": "Add the app to the inventory and audit scope, and assess its data handling",
     "b": "Leave it out, because unapproved tools fall outside the agreed audit scope",
     "c": "Rely on the interviews, because staff know best which tools they actually use",
-    "d": "Recommend blocking all internet access for the team",
+    "d": "Exclude the app from testing and block internet access for the team",
     "answer": "A",
     "why": "用实际使用记录找出 Shadow AI，更新 inventory（复习页 26）。D 反应过度。"
    },
@@ -465,7 +465,7 @@
     "a": "DPP 3 Use",
     "b": "DPP 1 Collection",
     "c": "DPP 5 Openness",
-    "d": "DPP 6 Access and correction",
+    "d": "DPP 6 Access rights",
     "answer": "B",
     "why": "收集超乎适度 → DPP 1（PCPD Slide 11 情景 2 的同类）。"
    },
