@@ -1930,14 +1930,18 @@ const components = {
     const out = [];
     for (const [i,q] of rows.entries()) {
       if (q.group && q.group !== rows[i-1]?.group) {
-        out.push(para(strong("L"+q.lecture+" · "+q.group)));
+        out.push(para(strong(a.set==="midterm" ? q.group : "L"+q.lecture+" · "+q.group)));
         q.records.forEach((r,j)=>out.push(para(text("R"+(j+1)+" · "+r))));
       }
-      out.push(para(strong("Q"+q.id+". "+q.q)));
+      out.push(para(strong("Q"+q.id+". "+q.q.replaceAll("\n\n"," "))));
       q.options.forEach((v,j)=>out.push(para(text("ABCD"[j]+". "+v))));
     }
     out.push(para(strong("答案与解析")));
     out.push(table(["题号","答案","解析","复习位置"],rows.map(q=>["Q"+q.id,"ABCD"[q.key],q.why,q.ref])));
+    if (a.set === "midterm") for (const q of rows) {
+      out.push(para(strong("Q"+q.id+" · 英文逐项讲评")));
+      q.reasons.forEach((r,j)=>out.push(para(text("ABCD"[j]+". "+r))));
+    }
     return out;
   },
   AaiaPractice() {

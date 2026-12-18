@@ -40,7 +40,7 @@ function orderFor(id: number, round: number) {
 
 export function QuestionBank6200({ set }: {set: keyof typeof banks}) {
   const original = set === "midterm";
-  const all = banks[set];
+  const all: (typeof banks.practice[number] & { reasons?: string[] })[] = banks[set];
   const key = "isom6200:bank:v1:" + set;
   const history = useSyncExternalStore(subscribe, () => read(key), () => empty);
   const [lecture, setLecture] = useState(0);
@@ -48,7 +48,7 @@ export function QuestionBank6200({ set }: {set: keyof typeof banks}) {
   const [mode, setMode] = useState("all");
   const [session, setSession] = useState<number[]>([]);
   const pool = all.filter(q => (!lecture || q.lecture === lecture) &&
-    (kind === "all" || (kind === "case") === !!q.group));
+    (kind === "all" || (kind === "focus" ? q.topic === "高错率" : (kind === "case") === !!q.group)));
   const pending = pool.filter(q => history[q.id]?.pick == null);
   const wrong = pool.filter(q => history[q.id]?.missed);
   const list = mode === "all" ? pool : pool.filter(q => session.includes(q.id));
@@ -67,6 +67,11 @@ export function QuestionBank6200({ set }: {set: keyof typeof banks}) {
   }
   return <section className="not-prose my-5" aria-label="6200 练习">
     <div className="lab">
+      {original && <div className="flex flex-wrap gap-2 mb-3" role="group" aria-label="期中题型">
+        {Object.entries({all:"完整 20 题",single:"独立题 16 题",case:"案例题 4 题",focus:"高错率 6 题"}).map(([value,label]) =>
+          <button key={value} type="button" className={"lab-btn "+(kind===value?"lab-btn-on":"")}
+            aria-pressed={kind===value} onClick={()=>{ setKind(value); filter("all"); }}>{label}</button>)}
+      </div>}
       {!original && <div className="flex flex-wrap gap-2 mb-3">
         <select className="max-w-full bg-transparent border border-border rounded-md p-2 text-sm" aria-label="讲次" value={lecture} onChange={e=>{setLecture(+e.target.value);filter("all");}}>
           <option value={0}>全部六讲</option>
@@ -95,7 +100,7 @@ export function QuestionBank6200({ set }: {set: keyof typeof banks}) {
       const first = q.group && list[i-1]?.group !== q.group;
       const records = q.records.map((r,j)=><p key={r} className="mt-2"><b>R{j+1} · </b>{r}</p>);
       return <div key={q.id}>
-        {first && <div className="lab my-4"><b>L{q.lecture} · {q.group}</b>{records}</div>}
+        {first && <div className="lab my-4"><b>{original ? q.group : "L"+q.lecture+" · "+q.group}</b>{records}</div>}
         <div className="mcq" id={"bank-q"+q.id}>
           {q.group && !first && <details className="mb-3 text-sm"><summary className="cursor-pointer">{q.group} · 回看材料</summary>{records}</details>}
           <div className="text-xs text-fg-3 mb-2">{original?"Midterm":("L"+q.lecture+" · "+q.topic+" · "+(q.group?"共享案例":"独立情境"))}</div>
@@ -110,6 +115,10 @@ export function QuestionBank6200({ set }: {set: keyof typeof banks}) {
           {shown && <div role="status" className={"mcq-why "+(pick===q.key?"lab-forward":"lab-flood")}>
             <b>{pick===q.key?"✓ 正确":"你选了 "+letters[order.indexOf(pick)]+"，正确答案是"} {letters[order.indexOf(q.key)]}</b>
             <p className="mcq-body">{q.why}</p><p className="text-xs mt-2">{q.ref}</p>
+            {q.reasons && <details className="mt-3 text-sm">
+              <summary className="cursor-pointer">老师的英文逐项讲评 · A–D</summary>
+              {q.reasons.map((reason, j) => <p className="mt-2" key={j}><b>{letters[j]}.</b> {reason}</p>)}
+            </details>}
             <button type="button" className="mcq-retry" onClick={()=>retry([q.id])}>再做一次</button>
           </div>}
         </div>
