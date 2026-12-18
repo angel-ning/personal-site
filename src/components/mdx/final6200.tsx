@@ -15,8 +15,7 @@ export function FinalNav({active}:{active:string}) {
 
 export function FinalMCQ(props: ComponentProps<typeof MCQ>) {
   const t = useFinalText();
-  return <MCQ {...props} q={t(props.q)} a={props.a && t(props.a)} b={props.b && t(props.b)}
-    c={props.c && t(props.c)} d={props.d && t(props.d)} />;
+  return <MCQ {...props} renderText={t} />;
 }
 
 export function AaiaPractice(){

@@ -3,17 +3,20 @@
 import { useSyncExternalStore } from "react";
 import translations from "./data/final6200-zh.json";
 
+import english from "./data/final6200-en.json";
+
+const englishText: Record<string, string> = english;
 const dictionary: Record<string, string> = translations;
-const key = "isom6200:final:language";
+const key = "isom6200:final:bilingual";
 const listeners = new Set<() => void>();
-let chinese = false;
+let bilingual = true;
 
 function notify() {
   listeners.forEach(listener => listener());
 }
 function readLanguage() {
   try {
-    chinese = localStorage.getItem(key) === "zh";
+    bilingual = localStorage.getItem(key) !== "en";
   } catch { /* Keep the current selection when storage is unavailable. */ }
   notify();
 }
@@ -31,25 +34,40 @@ function subscribe(listener: () => void) {
 function onStorage(event: StorageEvent) {
   if (event.key === key || event.key === null) readLanguage();
 }
-const useChinese = () => useSyncExternalStore(subscribe, () => chinese, () => false);
-const translate = (text: string) => dictionary[text] ?? text;
-const original = (text: string) => text;
+const useBilingual = () => useSyncExternalStore(subscribe, () => bilingual, () => true);
+const original = (text: string) => englishText[text] ?? text;
+
+function paired(text: string) {
+  const en = original(text);
+  const zh = dictionary[text] ?? text;
+  if (en === zh) return en;
+  return <>
+    <span lang="en">{en}</span>
+    <span lang="zh-Hans" className="mt-1 block text-[0.94em] font-normal leading-relaxed opacity-90">
+      {zh.replace(/^(?:Q\d+ · |\d+\. |R\d+ · |C\d+ · |AAIA \d+ · )/, "")}
+    </span>
+  </>;
+}
+
+const unchanged = (text: string) => text;
 
 export function useFinalText(enabled = true) {
-  return useChinese() && enabled ? translate : original;
+  const active = useBilingual();
+  if (!enabled) return unchanged;
+  return active ? paired : original;
 }
 
 export function FinalLanguage() {
-  const active = useChinese();
+  const active = useBilingual();
   function toggle() {
-    chinese = !active;
+    bilingual = !active;
     try {
-      localStorage.setItem(key, chinese ? "zh" : "en");
+      localStorage.setItem(key, bilingual ? "both" : "en");
     } catch { /* The switch also works in memory. */ }
     notify();
   }
   return <button type="button" className="lab-btn lab-btn-on" onClick={toggle}
-    title={active ? "切换为英文原题" : "切换为中文题目"}>
-    {active ? "English" : "中文"}
+    aria-pressed={active}>
+    {active ? "隐藏中文" : "中英对照"}
   </button>;
 }

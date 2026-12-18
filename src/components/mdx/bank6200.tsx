@@ -103,9 +103,9 @@ export function QuestionBank6200({ set }: {set: keyof typeof banks}) {
       const first = q.group && list[i-1]?.group !== q.group;
       const records = q.records.map((r,j)=><p key={r} className="mt-2"><b>R{j+1} · </b>{t(r)}</p>);
       return <div key={q.id}>
-        {first && <div className="lab my-4"><b>{original ? t(q.group) : "L"+q.lecture+" · "+t(q.group)}</b>{records}</div>}
+        {first && <div className="lab my-4"><b>{!original && "L"+q.lecture+" · "}{t(q.group)}</b>{records}</div>}
         <div className="mcq" id={"bank-q"+q.id}>
-          {q.group && !first && <details className="mb-3 text-sm"><summary className="cursor-pointer">{t(q.group)} · 回看材料</summary>{records}</details>}
+          {q.group && !first && <details className="mb-3 text-sm"><summary className="cursor-pointer">回看材料 · {t(q.group)}</summary>{records}</details>}
           <div className="text-xs text-fg-3 mb-2">{original?"Midterm":("L"+q.lecture+" · "+q.topic+" · "+(q.group?"共享案例":"独立情境"))}</div>
           <p className="mcq-q whitespace-pre-line">Q{q.id}. {t(q.q)}</p>
           <div className="mcq-opts">

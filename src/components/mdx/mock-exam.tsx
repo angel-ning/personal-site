@@ -285,7 +285,7 @@ export function MockExam({ set = "isom6200", id = "isom6200-final" }: { set?: ke
                   <div id={`mock-q${i + 1}`} className="mcq">
                     {set === "case6200" && cs && !showCase && (
                       <details className="mb-2 text-sm text-fg-2">
-                        <summary className="cursor-pointer">{t(cs.title)} · 回看材料</summary>
+                        <summary className="cursor-pointer">回看材料 · {t(cs.title)}</summary>
                         {cs.records.map((line) => <p key={line} className="mt-2">{t(line)}</p>)}
                       </details>
                     )}

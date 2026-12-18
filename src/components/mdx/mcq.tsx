@@ -11,8 +11,9 @@ export function MCQ({
   q,
   answer,
   children,
+  renderText = (text) => text,
   ...opts
-}: { q: string; answer: string; children?: ReactNode } & Partial<Record<(typeof KEYS)[number], string>>) {
+}: { q: string; answer: string; children?: ReactNode; renderText?: (text: string) => ReactNode } & Partial<Record<(typeof KEYS)[number], string>>) {
   const correct = answer.toUpperCase().replace(/[^A-F]/g, "").split("");
   const multi = correct.length > 1;
   const [picked, setPicked] = useState<string[]>([]);
@@ -39,7 +40,7 @@ export function MCQ({
 
   return (
     <div className="mcq not-prose">
-      <p className="mcq-q">{q}</p>
+      <p className="mcq-q">{renderText(q)}</p>
       {multi && !shown && <p className="mcq-hint">多选：选 {correct.length} 项，再点「提交」</p>}
       <div className="mcq-opts">
         {options.map((o) => {
@@ -62,7 +63,7 @@ export function MCQ({
                 {multi ? (isPicked ? "☑ " : "☐ ") : ""}
                 {o.key}
               </b>
-              <span>{o.text}</span>
+              <span>{renderText(o.text)}</span>
             </button>
           );
         })}
