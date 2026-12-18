@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { FinalLanguage, useFinalText } from "./language6200";
+import { useState, type ComponentProps } from "react";
 import { MCQ } from "./mcq";
 
 export function FinalNav({active}:{active:string}) {
@@ -8,7 +9,14 @@ export function FinalNav({active}:{active:string}) {
     {Object.entries({review:"全解析", cases:"课堂案例", mock:"Mock Questions", "case-mock":"Case Mock · 案例卷", bank:"六讲题库", midterm:"期中原题重做"}).map(([key,label]) =>
       <a key={key} href={`../final-${key}/`} aria-current={active===key?"page":undefined}
         className={`lab-btn ${active===key?"lab-btn-on":""}`}>{label}</a>)}
+    {active !== "review" && <FinalLanguage />}
   </nav>;
+}
+
+export function FinalMCQ(props: ComponentProps<typeof MCQ>) {
+  const t = useFinalText();
+  return <MCQ {...props} q={t(props.q)} a={props.a && t(props.a)} b={props.b && t(props.b)}
+    c={props.c && t(props.c)} d={props.d && t(props.d)} />;
 }
 
 export function AaiaPractice(){

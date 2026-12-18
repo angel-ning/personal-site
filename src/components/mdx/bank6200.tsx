@@ -1,5 +1,7 @@
 "use client";
 
+import { useFinalText } from "./language6200";
+
 import { useState, useSyncExternalStore } from "react";
 import banks from "./data/bank6200.json";
 
@@ -39,6 +41,7 @@ function orderFor(id: number, round: number) {
 }
 
 export function QuestionBank6200({ set }: {set: keyof typeof banks}) {
+  const t = useFinalText();
   const original = set === "midterm";
   const all: (typeof banks.practice[number] & { reasons?: string[] })[] = banks[set];
   const key = "isom6200:bank:v1:" + set;
@@ -98,18 +101,18 @@ export function QuestionBank6200({ set }: {set: keyof typeof banks}) {
       const order = orderFor(q.id, original ? 0 : a?.round || 0);
       const shown = pick != null;
       const first = q.group && list[i-1]?.group !== q.group;
-      const records = q.records.map((r,j)=><p key={r} className="mt-2"><b>R{j+1} · </b>{r}</p>);
+      const records = q.records.map((r,j)=><p key={r} className="mt-2"><b>R{j+1} · </b>{t(r)}</p>);
       return <div key={q.id}>
-        {first && <div className="lab my-4"><b>{original ? q.group : "L"+q.lecture+" · "+q.group}</b>{records}</div>}
+        {first && <div className="lab my-4"><b>{original ? t(q.group) : "L"+q.lecture+" · "+t(q.group)}</b>{records}</div>}
         <div className="mcq" id={"bank-q"+q.id}>
-          {q.group && !first && <details className="mb-3 text-sm"><summary className="cursor-pointer">{q.group} · 回看材料</summary>{records}</details>}
+          {q.group && !first && <details className="mb-3 text-sm"><summary className="cursor-pointer">{t(q.group)} · 回看材料</summary>{records}</details>}
           <div className="text-xs text-fg-3 mb-2">{original?"Midterm":("L"+q.lecture+" · "+q.topic+" · "+(q.group?"共享案例":"独立情境"))}</div>
-          <p className="mcq-q whitespace-pre-line">Q{q.id}. {q.q}</p>
+          <p className="mcq-q whitespace-pre-line">Q{q.id}. {t(q.q)}</p>
           <div className="mcq-opts">
             {order.map((k,j)=><button key={k} type="button" disabled={shown}
               className={"mcq-opt "+(!shown?"":k===q.key?"mcq-right":k===pick?"mcq-wrong":"mcq-dim")}
               onClick={()=>save(key,{...read(key),[q.id]:{pick:k,round:a?.round||0,missed:k!==q.key}})}>
-              <b>{letters[j]}</b><span>{q.options[k]}</span>
+              <b>{letters[j]}</b><span>{t(q.options[k])}</span>
             </button>)}
           </div>
           {shown && <div role="status" className={"mcq-why "+(pick===q.key?"lab-forward":"lab-flood")}>

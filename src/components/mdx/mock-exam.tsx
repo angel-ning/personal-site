@@ -1,5 +1,7 @@
 "use client";
 
+import { useFinalText } from "./language6200";
+
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import originalPapers from "./data/final-mock.json";
 import case6200 from "./data/isom6200-case-paper.json";
@@ -60,6 +62,7 @@ const subscribe = (f: () => void) => {
 
 // Timed mock paper: countdown, answer sheet kept in localStorage, explanations and scores only after submitting.
 export function MockExam({ set = "isom6200", id = "isom6200-final" }: { set?: keyof typeof mocks; id?: string }) {
+  const t = useFinalText(set === "case6200" || set === "isom6200");
   const data = mocks[set] ?? mocks.isom6200;
 
   const total = data.minutes * 60;
@@ -258,8 +261,8 @@ export function MockExam({ set = "isom6200", id = "isom6200-final" }: { set?: ke
 
       {data.parts.map((p) => (
         <div key={p.id}>
-          <h3 className="mb-1 mt-4 text-[16px] font-semibold">{p.title}</h3>
-          <p className="mb-2 text-[13px] text-fg-2">{p.note}</p>
+          <h3 className="mb-1 mt-4 text-[16px] font-semibold">{t(p.title)}</h3>
+          <p className="mb-2 text-[13px] text-fg-2">{t(p.note)}</p>
           {qs.map((x, i) => {
             if (x.part !== p.id) return null;
             const revealed = st.submitted || (instant && !!st.answers[i]);
@@ -270,10 +273,10 @@ export function MockExam({ set = "isom6200", id = "isom6200-final" }: { set?: ke
               <div key={i}>
                 {showCase && cs ? (
                   <div className="my-3 rounded-lg border border-border p-3 text-[13.5px]">
-                    <b>{cs.title}</b>
+                    <b>{t(cs.title)}</b>
                     <ul className="mt-1 list-disc pl-5">
                       {cs.records.map((r) => (
-                        <li key={r}>{r}</li>
+                        <li key={r}>{t(r)}</li>
                       ))}
                     </ul>
                   </div>
@@ -282,12 +285,12 @@ export function MockExam({ set = "isom6200", id = "isom6200-final" }: { set?: ke
                   <div id={`mock-q${i + 1}`} className="mcq">
                     {set === "case6200" && cs && !showCase && (
                       <details className="mb-2 text-sm text-fg-2">
-                        <summary className="cursor-pointer">{cs.title} · 回看材料</summary>
-                        {cs.records.map((line) => <p key={line} className="mt-2">{line}</p>)}
+                        <summary className="cursor-pointer">{t(cs.title)} · 回看材料</summary>
+                        {cs.records.map((line) => <p key={line} className="mt-2">{t(line)}</p>)}
                       </details>
                     )}
                     <p className="mcq-q">
-                      Q{i + 1}. {x.q}
+                      Q{i + 1}. {t(x.q)}
                     </p>
                     <div className="mcq-opts">
                       {KEYS.map((k) => {
@@ -297,7 +300,7 @@ export function MockExam({ set = "isom6200", id = "isom6200-final" }: { set?: ke
                         return (
                           <button key={k} type="button" disabled={revealed} onClick={() => pick(i, K)} className={`mcq-opt ${cls}`}>
                             <b>{K}</b>
-                            <span>{x[k]}</span>
+                            <span>{t(x[k])}</span>
                           </button>
                         );
                       })}
