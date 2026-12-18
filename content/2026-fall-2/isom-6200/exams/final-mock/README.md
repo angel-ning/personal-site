@@ -10,6 +10,8 @@ tags: [Final, MockExam, MCQ, Timed, AAIA, PDPO, PCPD]
 ---
 # ISOM 6200C 期末模拟卷 · 50 题计时版
 
+[全解析　](../final-review/)[课堂案例　](../final-cases/)[Mock Questions](../final-mock/)
+
 **配套页面**：[期末复习（逐页解析）](../final-review/) · 各讲笔记 [L1](../../lectures/week-01/) · [L2](../../lectures/week-02/) · [L3](../../lectures/week-03/) · [L4](../../lectures/week-04/) · [L5](../../lectures/week-05/) · [L6](../../lectures/week-06/) · [Kent 嘉宾演讲](../../talks/speaker-1-kent-lung/)
 
 **说明**：这是**我出的模拟题**，不是老师的真题。格式和题量照考试说明：
@@ -459,3 +461,151 @@ Two cases from the lecture slides, five questions each. Read the records before 
 | Q48 | Case | **B** | 访问规则要在文本进入模型之前按用户检查（复习页 13）。A、D 靠模型；C 太迟。                                     |
 | Q49 | Case | **C** | 没有证据 ≠ 测试失败，只是还不能下结论（L3 检查点 3）。                                               |
 | Q50 | Case | **A** | 幂等：同一 request ID 重试，先查是否已存（复习页 17）。B 反应过度；C 只降低频率；D 是事后。                      |
+
+## AAIA 专项 · 对照 Review 选出最佳答案
+
+下列题按本地 AAIA 题号标注灵感来源，情境、干扰项和解释按课程重写。先做上方计时卷再练专项，专项不计入 50 题成绩。
+
+### L1–2 · Business purpose and privacy
+
+**AAIA 1 · A routing assistant must send every dispute to staff before advice. Which KPI most directly measures this objective?**
+
+- A. Total answers drafted
+- B. Average model latency
+- C. Share of independently identified disputes routed before advice
+- D. Share of users returning
+
+> **答案：C**
+>
+> Review 5、29。按真正的争议请求作分母。总体准确率可能被大量常规请求拉高。
+
+**AAIA 3 · A support team wants to train on past customer tickets. Which check comes before transferring the file?**
+
+- A. Whether the new use is permitted and which fields are necessary
+- B. Whether a larger model fits the budget
+- C. Whether the supplier can process all fields
+- D. Whether summaries are fluent
+
+> **答案：A**
+>
+> Review 7–11。先核对目的与最少资料，再讨论如何传输。
+
+**AAIA 9 · A hospital removes names, but rare diagnoses plus dates identify patients. Which residual risk remains?**
+
+- A. Overfitting
+- B. Delayed inference
+- C. Missing labels
+- D. Re-identification through linked attributes
+
+> **答案：D**
+>
+> Review 8。间接标识仍可能定位个人，去姓名不代表匿名。
+
+### L3–4 · Development and operation
+
+**AAIA 380 · Historical requests carry verified decisions. A model learns to predict these decisions. Which method is used?**
+
+- A. Clustering
+- B. Supervised learning
+- C. Reward-only learning
+- D. Random sampling
+
+> **答案：B**
+>
+> Review 2、12。训练目标来自已有标签，还要检查历史决定是否可靠。
+
+**AAIA 398 · Which record BEST shows the approved change is actually running?**
+
+- A. A planned retraining date
+- B. A signed design diagram
+- C. A runtime version and configuration matched to the approved release
+- D. A screenshot of a test score
+
+> **答案：C**
+>
+> Review 16。变更记录与运行状态必须能对上。
+
+**AAIA 300 · Performance drops after retraining. What should audit do before attributing a cause?**
+
+- A. Declare deliberate data manipulation
+- B. Compare data lineage, labels and versions using the same independent tests
+- C. Accept the training score
+- D. Change the acceptance rule
+
+> **答案：B**
+>
+> Review 14、18。下降能触发调查，不能据此断言原因。
+
+**AAIA 246 · A retrieved document tells an assistant to ignore policy. Which safeguard limits unauthorized action even if the model follows it?**
+
+- A. Independent authorization at the business service
+- B. A longer summary
+- C. A higher confidence threshold
+- D. Extra training examples alone
+
+> **答案：A**
+>
+> Review 23、37。文档没有授权效力，必须在动作发生前由业务服务检查。
+
+**AAIA 506 · Which source BEST reconstructs tuning decisions?**
+
+- A. Production uptime
+- B. A policy approval
+- C. A supplier invoice
+- D. Versioned experiment logs linking settings and validation results
+
+> **答案：D**
+>
+> Review 14、16。还要保留独立终测，不能不断拿最终测试集调参。
+
+### L5–6 · Audit evidence
+
+**AAIA 556 · The inventory omits translation. Which artifact should anchor an end-to-end scoping discussion?**
+
+- A. A list of model weights
+- B. A service map verified against actual data flows
+- C. The last incident count
+- D. One agent interview
+
+> **答案：B**
+>
+> Review 26。跟踪输入、第三方、工具与输出，并以运行记录核实边界。
+
+**AAIA 470 · An evidence tool halves collection time. Which additional result BEST supports reliance?**
+
+- A. More people installed it
+- B. More reports were generated
+- C. Matched IDs and values reconcile to authorized sources with fewer errors
+- D. The vendor demonstrates the tool
+
+> **答案：C**
+>
+> Review 31–32。节省时间不能证明资料完整准确。
+
+**AAIA 526 · A sentiment model flags technical jargon as negative. Which test is MOST informative?**
+
+- A. Compare with independently labelled examples from the same domain
+- B. Increase the number of generic reviews
+- C. Count generated summaries
+- D. Check runtime cost
+
+> **答案：A**
+>
+> Review 12、36。需要相同语境的独立参照，不能让工具自证。
+
+**AAIA 550 · An audit agent flags several small purchases. What BEST supports a finding of split procurement?**
+
+- A. The flag count
+- B. A more confident summary
+- C. The supplier name alone
+- D. Linked orders, timing and approvals tested against the purchasing rule
+
+> **答案：D**
+>
+> Review 30、34、36。异常先作为线索，回到原始记录核对门槛、业务目的和审批。
+
+## 完整题库 · 本地练习
+
+选择由个人 PDF 转换的 AAIA-6200.json，在浏览器内按原题号、章节或乱序作答。文件仅在本页内存中读取，刷新后需重新选择。这里的答案和英文解析来自原题库，未经老师确认。课程题优先按 Review 的情境和证据判断。
+
+*网页版支持导入本地 AAIA-6200.json，按章节、题号或乱序练习。*

@@ -11,6 +11,8 @@ tags: [Final, MockExam, MCQ, Timed, AAIA, PDPO, PCPD]
 
 # ISOM 6200C 期末模拟卷 · 50 题计时版
 
+<FinalNav active="mock" />
+
 **配套页面**：[期末复习（逐页解析）](../final-review/) · 各讲笔记 [L1](../../lectures/week-01/) · [L2](../../lectures/week-02/) · [L3](../../lectures/week-03/) · [L4](../../lectures/week-04/) · [L5](../../lectures/week-05/) · [L6](../../lectures/week-06/) · [Kent 嘉宾演讲](../../talks/speaker-1-kent-lung/)
 
 **说明**：这是**我出的模拟题**，不是老师的真题。格式和题量照考试说明：
@@ -31,3 +33,91 @@ tags: [Final, MockExam, MCQ, Timed, AAIA, PDPO, PCPD]
 5. 想再做一遍就点「重新开始」，会清空作答并把时间重置。
 
 <MockExam id="isom6200-final" />
+
+## AAIA 专项 · 对照 Review 选出最佳答案
+
+下列题按本地 AAIA 题号标注灵感来源，情境、干扰项和解释按课程重写。先做上方计时卷再练专项，专项不计入 50 题成绩。
+
+### L1–2 · Business purpose and privacy
+
+<MCQ q="AAIA 1 · A routing assistant must send every dispute to staff before advice. Which KPI most directly measures this objective?" a="Total answers drafted" b="Average model latency" c="Share of independently identified disputes routed before advice" d="Share of users returning" answer="C">
+
+Review 5、29。按真正的争议请求作分母。总体准确率可能被大量常规请求拉高。
+
+</MCQ>
+
+<MCQ q="AAIA 3 · A support team wants to train on past customer tickets. Which check comes before transferring the file?" a="Whether the new use is permitted and which fields are necessary" b="Whether a larger model fits the budget" c="Whether the supplier can process all fields" d="Whether summaries are fluent" answer="A">
+
+Review 7–11。先核对目的与最少资料，再讨论如何传输。
+
+</MCQ>
+
+<MCQ q="AAIA 9 · A hospital removes names, but rare diagnoses plus dates identify patients. Which residual risk remains?" a="Overfitting" b="Delayed inference" c="Missing labels" d="Re-identification through linked attributes" answer="D">
+
+Review 8。间接标识仍可能定位个人，去姓名不代表匿名。
+
+</MCQ>
+
+### L3–4 · Development and operation
+
+<MCQ q="AAIA 380 · Historical requests carry verified decisions. A model learns to predict these decisions. Which method is used?" a="Clustering" b="Supervised learning" c="Reward-only learning" d="Random sampling" answer="B">
+
+Review 2、12。训练目标来自已有标签，还要检查历史决定是否可靠。
+
+</MCQ>
+
+<MCQ q="AAIA 398 · Which record BEST shows the approved change is actually running?" a="A planned retraining date" b="A signed design diagram" c="A runtime version and configuration matched to the approved release" d="A screenshot of a test score" answer="C">
+
+Review 16。变更记录与运行状态必须能对上。
+
+</MCQ>
+
+<MCQ q="AAIA 300 · Performance drops after retraining. What should audit do before attributing a cause?" a="Declare deliberate data manipulation" b="Compare data lineage, labels and versions using the same independent tests" c="Accept the training score" d="Change the acceptance rule" answer="B">
+
+Review 14、18。下降能触发调查，不能据此断言原因。
+
+</MCQ>
+
+<MCQ q="AAIA 246 · A retrieved document tells an assistant to ignore policy. Which safeguard limits unauthorized action even if the model follows it?" a="Independent authorization at the business service" b="A longer summary" c="A higher confidence threshold" d="Extra training examples alone" answer="A">
+
+Review 23、37。文档没有授权效力，必须在动作发生前由业务服务检查。
+
+</MCQ>
+
+<MCQ q="AAIA 506 · Which source BEST reconstructs tuning decisions?" a="Production uptime" b="A policy approval" c="A supplier invoice" d="Versioned experiment logs linking settings and validation results" answer="D">
+
+Review 14、16。还要保留独立终测，不能不断拿最终测试集调参。
+
+</MCQ>
+
+### L5–6 · Audit evidence
+
+<MCQ q="AAIA 556 · The inventory omits translation. Which artifact should anchor an end-to-end scoping discussion?" a="A list of model weights" b="A service map verified against actual data flows" c="The last incident count" d="One agent interview" answer="B">
+
+Review 26。跟踪输入、第三方、工具与输出，并以运行记录核实边界。
+
+</MCQ>
+
+<MCQ q="AAIA 470 · An evidence tool halves collection time. Which additional result BEST supports reliance?" a="More people installed it" b="More reports were generated" c="Matched IDs and values reconcile to authorized sources with fewer errors" d="The vendor demonstrates the tool" answer="C">
+
+Review 31–32。节省时间不能证明资料完整准确。
+
+</MCQ>
+
+<MCQ q="AAIA 526 · A sentiment model flags technical jargon as negative. Which test is MOST informative?" a="Compare with independently labelled examples from the same domain" b="Increase the number of generic reviews" c="Count generated summaries" d="Check runtime cost" answer="A">
+
+Review 12、36。需要相同语境的独立参照，不能让工具自证。
+
+</MCQ>
+
+<MCQ q="AAIA 550 · An audit agent flags several small purchases. What BEST supports a finding of split procurement?" a="The flag count" b="A more confident summary" c="The supplier name alone" d="Linked orders, timing and approvals tested against the purchasing rule" answer="D">
+
+Review 30、34、36。异常先作为线索，回到原始记录核对门槛、业务目的和审批。
+
+</MCQ>
+
+## 完整题库 · 本地练习
+
+选择由个人 PDF 转换的 AAIA-6200.json，在浏览器内按原题号、章节或乱序作答。文件仅在本页内存中读取，刷新后需重新选择。这里的答案和英文解析来自原题库，未经老师确认。课程题优先按 Review 的情境和证据判断。
+
+<AaiaPractice />

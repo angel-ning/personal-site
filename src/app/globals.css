@@ -797,3 +797,8 @@ body {
 .cloze-ref::before { content: "→ "; }
 .cloze-full { border-radius: 8px; padding: .5em .8em; background: var(--subtle); line-height: 1.7; }
 .cloze-full mark { background: color-mix(in oklab, var(--c-tip) 18%, transparent); color: inherit; padding: 0 .15em; border-radius: 3px; }
+
+/* Keep wide interactive evidence tables within the ISOM 6200 final notes. */
+.prose:has(nav[aria-label="ISOM 6200 Final"]) .lab:has(.lab-table) { overflow-x: auto; }
+.prose nav[aria-label="ISOM 6200 Final"] a { text-decoration: none; }
+.prose nav[aria-label="ISOM 6200 Final"] a[aria-current] { font-weight: 700; border-color: var(--accent); }

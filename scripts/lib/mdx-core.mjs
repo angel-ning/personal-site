@@ -1921,6 +1921,12 @@ const components = {
     }
     return out;
   },
+  FinalNav() {
+    return [para(...["review", "cases", "mock"].map((key, i) => ({ type: "link", url: "../final-" + key + "/", children: [text(["全解析　", "课堂案例　", "Mock Questions"][i])] })))];
+  },
+  AaiaPractice() {
+    return [note("网页版支持导入本地 AAIA-6200.json，按章节、题号或乱序练习。")];
+  },
   MockExam(_node, a) {
     const d = finalMock[a.set] ?? finalMock.isom6200;
     const out = [note(`（网页版此处是计时模拟卷：${d.minutes} 分钟倒计时、答题卡、交卷后按部分和主题算分并显示解析。下面先列全部题目，答案和解析在最后）`)];
